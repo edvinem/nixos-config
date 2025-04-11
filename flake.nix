@@ -29,7 +29,7 @@
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
-              home-manager.users.nixos = import ./hosts/lenovo/home.nix;
+              home-manager.users.elliot = import ./hosts/lenovo/home.nix;
             }
           ];
         };
