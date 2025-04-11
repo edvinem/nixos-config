@@ -79,7 +79,7 @@
   vscode
   kitty
   stow
-    
+  tree 
   ];
   
   # SSH Daemon

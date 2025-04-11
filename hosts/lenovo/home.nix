@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 {
-  home.username = "nixos";
-  home.homeDirectory = "/home/nixos";
+  home.username = "elliot";
+  home.homeDirectory = "/home/elliot";
   home.stateVersion = "23.11";
 
   programs.home-manager.enable = true;
