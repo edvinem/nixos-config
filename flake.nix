@@ -20,16 +20,16 @@
       in {
         packages.default = pkgs.hello;
       }) // {
-        nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        nixosConfigurations.lenovo = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
 
           modules = [
-            ./hosts/nixos/configuration.nix
+            ./hosts/lenovo/configuration.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
-              home-manager.users.nixos = import ./hosts/nixos/home.nix;
+              home-manager.users.nixos = import ./hosts/lenovo/home.nix;
             }
           ];
         };
