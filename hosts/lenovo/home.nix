@@ -1,4 +1,5 @@
 { config, pkgs, ... }:
+
 {
   home.username = "elliot";
   home.homeDirectory = "/home/elliot";
@@ -10,15 +11,15 @@
     kitty
     zoxide
     fzf
-    powerlevel10k
+    zsh-powerlevel10k
   ];
 
   programs.zsh = {
     enable = true;
+    # promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-    initExtraBeforeCompInit = "export ZSH_COMPDUMP=$XDG_CACHE_HOME/zsh/zcompdump-$HOST";
     initExtra = ''
       bindkey -e
       bindkey '^p' history-search-backward
@@ -36,7 +37,6 @@
     '';
     oh-my-zsh = {
       enable = true;
-      theme = "powerlevel10k/powerlevel10k";
       plugins = [ "git" "sudo" "aws" "kubectl" "kubectx" "command-not-found" ];
     };
   };

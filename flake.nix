@@ -6,11 +6,13 @@
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+      
     };
+    stylix.url = "github:danth/stylix";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, home-manager, flake-utils, ... }:
+  outputs = { self, nixpkgs, home-manager, flake-utils, stylix, ... }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs {
@@ -25,11 +27,13 @@
 
           modules = [
             ./hosts/lenovo/configuration.nix
+            stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.users.elliot = import ./hosts/lenovo/home.nix;
+	            home-manager.backupFileExtension = "backup";
             }
           ];
         };

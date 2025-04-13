@@ -67,7 +67,7 @@
   services.getty.autologinUser = "elliot";
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = false;
  
   programs.firefox.enable = true;
   programs.git.enable = true;
@@ -79,7 +79,9 @@
   vscode
   kitty
   stow
-  tree 
+  tree
+  hyprpaper
+  file
   ];
   
   # SSH Daemon
@@ -88,7 +90,19 @@
   services.openssh.settings.PasswordAuthentication = false;
   programs.ssh.startAgent = true;
 
-  programs.zsh.enable = true;
+  # ZSH
+  programs.zsh.enable = true; 
+
+  # Stylix
+  stylix = {
+    enable = true;
+    image = ./wallpaper/red_waves.png;
+    polarity = "dark";
+  };
+
+
+
+
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
