@@ -6,7 +6,7 @@
   home.stateVersion = "23.11";
 
   # Hyprland dotfiles
-  home.file.".config/hypr".source = /home/elliot/nixos-config/dotfiles/hypr;
+  home.file.".config/hypr".source = ./dotfiles/hypr;
 
   programs.home-manager.enable = true;
   programs.firefox.enable = true;
