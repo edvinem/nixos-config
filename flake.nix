@@ -46,8 +46,12 @@
               {
                 home-manager.useUserPackages = true;
                 home-manager.useGlobalPkgs = true;
-                home-manager.users.elliot = import ./hosts/nvidiahost/home.nix;
                 home-manager.backupFileExtension = "backup";
+                home-manager.users.elliot = import ./hosts/nvidiahost/home.nix {
+                  inherit pkgs;
+                  config = {}; # or pass real config if needed
+                  hyprDotfiles = ./hosts/nvidiahost/dotfiles/hypr;
+                };
               }
             ];
           };
