@@ -67,17 +67,13 @@
   services.getty.autologinUser = "elliot";
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = false;
- 
-  programs.firefox.enable = true;
-  programs.git.enable = true;
+  nixpkgs.config.allowUnfree = true; # vscode
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
   wget
   vscode
-  kitty
   stow
   tree
   hyprpaper
@@ -90,19 +86,42 @@
   services.openssh.settings.PasswordAuthentication = false;
   programs.ssh.startAgent = true;
 
-  # ZSH
-  programs.zsh.enable = true; 
+  # FONTS
+  fonts.fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font" ];
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+  ];
 
   # Stylix
   stylix = {
     enable = true;
     image = ./wallpaper/red_waves.png;
     polarity = "dark";
+    fonts.monospace = {
+      package = pkgs.nerd-fonts.fira-code;
+      name = "FiraCode Nerd Font";
+    };
+
   };
 
-
-
-
+  # GreetD for Hyprland
+  services.greetd = {
+    enable = true;
+    settings = {
+      initial_session = {
+        command = "${pkgs.hyprland}/bin/Hyprland";
+        user = "elliot";
+      };
+      default_session = {
+        command = ''${pkgs.greetd.tuigreet}/bin/tuigreet \
+                    --remember \
+                    --remember-session \
+                    --asterisks \
+                    --time '';
+        user = "greeter";
+      };
+    };
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

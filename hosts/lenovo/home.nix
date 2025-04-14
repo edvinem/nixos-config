@@ -5,7 +5,17 @@
   home.homeDirectory = "/home/elliot";
   home.stateVersion = "23.11";
 
+  # Hyprland dotfiles
+  home.file.".config/hypr".source = ./dotfiles/hypr;
+
   programs.home-manager.enable = true;
+  programs.firefox.enable = true;
+
+  programs.git = {
+    enable = true;
+    userName = "Elliot Marcusson";
+    userEmail = "git@emarcusson.se";
+  };
 
   home.packages = with pkgs; [
     kitty
