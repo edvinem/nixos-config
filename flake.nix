@@ -20,10 +20,10 @@
         };
       in {
         packages.default = pkgs.hello;
-      }) // {
+  
         nixosConfigurations = {
           lenovo = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
+            inherit system;
             modules = [
               ./hosts/lenovo/configuration.nix
               stylix.nixosModules.stylix
@@ -31,14 +31,14 @@
               {
                 home-manager.useUserPackages = true;
                 home-manager.useGlobalPkgs = true;
-                home-manager.users.elliot = import ./hosts/lenovo/home.nix;
                 home-manager.backupFileExtension = "backup";
+                home-manager.users.elliot = import ./hosts/lenovo/home.nix;
               }
             ];
           };
-
+  
           nvidiahost = nixpkgs.lib.nixosSystem {
-            system = "x86_64-linux";
+            inherit system;
             modules = [
               ./hosts/nvidiahost/configuration.nix
               stylix.nixosModules.stylix
@@ -49,12 +49,13 @@
                 home-manager.backupFileExtension = "backup";
                 home-manager.users.elliot = import ./hosts/nvidiahost/home.nix {
                   inherit pkgs;
-                  config = {}; # or pass real config if needed
+                  config = {}; # optionally forward real config
                   hyprDotfiles = ./hosts/nvidiahost/dotfiles/hypr;
                 };
               }
             ];
           };
         };
-      };
+      });
+
 }
