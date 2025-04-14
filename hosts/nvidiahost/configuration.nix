@@ -67,7 +67,7 @@
   services.getty.autologinUser = "elliot";
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = false;
+  nixpkgs.config.allowUnfree = true;
  
   programs.firefox.enable = true;
   programs.git.enable = true;
