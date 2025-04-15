@@ -12,7 +12,9 @@
   home.file.".config/hypr/keybinds.conf".source = ./dotfiles/hypr/keybinds.conf;
 
   programs.home-manager.enable = true;
+  
   programs.firefox.enable = true;
+  stylix.targets.firefox.profileNames = [ "default" ];
 
   programs.git = {
     enable = true;

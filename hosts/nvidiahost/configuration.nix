@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      #home-manager.nixosModules.home-manager
     ];
 
   # HYPRLAND
@@ -20,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "lenovo"; # Define your hostname.
+  networking.hostName = "nvidiahost"; # Define your hostname.
  
   # NETWORK
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -82,6 +83,7 @@
   tree
   hyprpaper
   file
+  htop
   ];
   
   # SSH Daemon
