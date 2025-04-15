@@ -16,6 +16,25 @@
  
   # NIXOS FLAKES
   nix.settings.experimental-features = [ "nix-command" "flakes" ];	
+  
+  # NVIDIA
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    open = false;
+    nvidiaSettings = true;
+  };
+
+  environment.variables = {
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+    WLR_NO_HARDWARE_CURSORS = "1";
+    GMB_BACKEND = "nvidia-drm";
+    LIBVA_DRIVER_NAME = "nvidida";
+    XDG_SESSION_TYPE = "wayland";
+  };
+  
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
