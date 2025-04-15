@@ -25,7 +25,7 @@
   };
 
   boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.legacy_535 ];
 
   environment.variables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
