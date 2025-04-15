@@ -10,6 +10,9 @@
       ./hardware-configuration.nix
       #home-manager.nixosModules.home-manager
     ];
+  
+  # Force boot
+  system.nixos.tags = [ "force-rebuild-002" ];
 
   # HYPRLAND
   programs.hyprland.enable = true;
@@ -17,7 +20,12 @@
   # NIXOS FLAKES
   nix.settings.experimental-features = [ "nix-command" "flakes" ];	
   
-  # NVIDIA
+  # NVIDIA	
+  # OpenGL  
+  hardware.graphics = {
+    enable = true;
+  };
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
