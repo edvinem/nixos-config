@@ -66,6 +66,17 @@
   # Enable automatic login for the user.
   services.getty.autologinUser = "elliot";
 
+  hardware.pulseaudio.enable = false;
+
+  services.pipewire = {
+    enable = true;
+    audio.enable = true;
+    pulse.enable = true;
+    alsa.enable = true;
+    jack.enable = true;
+  };  
+
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true; # vscode
 
@@ -76,8 +87,10 @@
   vscode
   stow
   tree
+  pavucontrol
   hyprpaper
   file
+  spotify
   ];
   
   # SSH Daemon
