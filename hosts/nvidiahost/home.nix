@@ -6,7 +6,10 @@
   home.stateVersion = "23.11";
 
   # Hyprland dotfiles
-  home.file.".config/hypr".source = hyprDotfiles;
+  # home.file.".config/hypr".source = hyprDotfiles;
+  home.file.".config/hypr/hyprland.conf".source = ./dotfiles/hypr/hyprland.conf;
+  home.file.".config/hypr/hyprpaper.conf".source = ./dotfiles/hypr/hyprpaper.conf;
+  home.file.".config/hypr/keybinds.conf".source = ./dotfiles/hypr/keybinds.conf;
 
   programs.home-manager.enable = true;
   programs.firefox.enable = true;
