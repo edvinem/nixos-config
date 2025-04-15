@@ -49,7 +49,7 @@
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./hosts/nvidiahost/home.nix
+              home-manager.users.elliot = import ./hosts/nvidiahost/home.nix;
             }
           ];
         };
