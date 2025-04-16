@@ -9,18 +9,30 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Hyprland
-  
-  programs.hyprland.enable = true;
+  # Hyprland med NVIDIA-patchad wlroots
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+    nvidiaPatches = true; # KRITISK för att få Hyprland + NVIDIA att funka
+  };
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Fixar electron-appar i Wayland
 
   # NVIDIA driver for GTX 1070 (Pascal)
+  services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.opengl = {
+    enable = true;
+    driSupport = true;
+    driSupport32Bit = true;
+  };
 
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;
     powerManagement.finegrained = false;
-    open = false; # GTX 1070 is not supported by open modules
+    open = false; # GTX 1070 = ej stödd för open
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.beta;
   };
@@ -45,13 +57,17 @@
 
   hardware.pulseaudio.enable = false;
 
+  sound.enable = true;
   services.pipewire = {
     enable = true;
     audio.enable = true;
     pulse.enable = true;
-    alsa.enable = true;
+    alsa = {
+      enable = true;
+      support32Bit = true;
+    };
     jack.enable = true;
-  };  
+  };
 
   networking.hostName = "nvidiahost";
   networking.networkmanager.enable = true;
@@ -105,6 +121,7 @@
     hyprpaper
     file
     htop
+    waybar
   ];
 
   services.openssh = {
