@@ -51,35 +51,6 @@
     };
   };
 
-  # Shell
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    oh-my-zsh = {
-      enable = true;
-      plugins = [ "git" "sudo" "aws" "kubectl" "kubectx" "command-not-found" ];
-    };
-    initExtra = ''
-      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-      eval "$(zoxide init zsh)"
-      bindkey -e
-      bindkey '^p' history-search-backward
-      bindkey '^n' history-search-forward
-      alias ls='ls -la --color'
-      alias vim='nvim'
-      alias c='clear'
-      alias icat='kitten icat'
-      alias nano='nano -c'
-      alias home='cd ~'
-      alias wifi='nmtui'
-      alias rm='rm -rf'
-      alias lsblk='lsblk -mf'
-    '';
-  };
-
   # Git config
   programs.git = {
     enable = true;
