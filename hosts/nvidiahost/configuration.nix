@@ -27,7 +27,7 @@
 
   boot.kernelParams = [ "nvidia_drm.modeset=1" "nvidia-drm.fbdev=1" ];
   boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.beta:];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.beta ];
 
   environment.variables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
