@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   home.username = "elliot";
@@ -30,7 +30,7 @@
   # Kitty terminal
   programs.kitty = {
     enable = true;
-    font.name = "FiraCode Nerd Font";
+    font.name = lib.mkForce "FiraCode Nerd Font";
     shellIntegration.enableZshIntegration = true;
   };
 
