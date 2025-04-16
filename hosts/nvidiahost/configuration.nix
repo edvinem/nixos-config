@@ -55,7 +55,6 @@
 
   hardware.pulseaudio.enable = false;
 
-  sound.enable = true;
   services.pipewire = {
     enable = true;
     audio.enable = true;
