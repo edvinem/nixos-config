@@ -19,11 +19,17 @@
         config.allowUnfree = true;
       };
 
-      myCommonModules = [
-        ./modules/firewall.nix
-        stylix.nixosModules.stylix
-        home-manager.nixosModules.home-manager
-      ];
+    myCommonModules = [
+      ./modules/firewall.nix
+      ./modules/ssh.nix
+      ./modules/selinux.nix
+      ./modules/hyprland.nix
+      ./modules/common-packages.nix
+      ./modules/zsh.nix
+      stylix.nixosModules.stylix
+      home-manager.nixosModules.home-manager
+    ];
+
     in
     {
       packages.x86_64-linux.default = pkgs.hello;

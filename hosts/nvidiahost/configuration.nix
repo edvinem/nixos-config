@@ -6,18 +6,9 @@
   ];
 
   system.nixos.tags = [ "force-rebuild-003" ];
-
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Hyprland med NVIDIA-patchad wlroots
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
-  environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Fixar electron-appar i Wayland
-
-  # NVIDIA driver for GTX 1070 (Pascal)
+  # NVIDIA
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
 
@@ -25,19 +16,6 @@
     enable = true;
     driSupport32Bit = true;
   };
-
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    powerManagement.finegrained = false;
-    open = false; # GTX 1070 = ej stödd för open
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
-  };
-
-  boot.kernelParams = [ "nvidia_drm.modeset=1" "nvidia-drm.fbdev=1" ];
-  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.beta ];
 
   environment.variables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
@@ -49,6 +27,19 @@
     __GL_VRR_ALLOWED = "0";
     WLR_RENDERER_ALLOW_SOFTWARE = "1";
   };
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = false;
+    open = false;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.beta;
+  };
+
+  boot.kernelParams = [ "nvidia_drm.modeset=1" "nvidia-drm.fbdev=1" ];
+  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.beta ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -103,32 +94,8 @@
   nixpkgs.config.allowUnfree = true;
 
   programs = {
-    firefox.enable = true;
     git.enable = true;
-    zsh.enable = true;
     ssh.startAgent = true;
-  };
-
-  environment.systemPackages = with pkgs; [
-    wget
-    vscode
-    kitty
-    stow
-    tree
-    hyprpaper
-    htop
-    waybar
-    pavucontrol
-    file
-    spotify
-  ];
-
-  services.openssh = {
-    enable = false;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-    };
   };
 
   stylix = {
