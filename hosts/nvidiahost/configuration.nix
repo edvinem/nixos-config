@@ -10,7 +10,15 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Hyprland
-  programs.hyprland.enable = true;
+  
+  programs.hyprland = {
+    enable = true;
+    package = pkgs.hyprland.override {
+      wlroots = pkgs.wlroots.override {
+        nvidiaPatches = true;
+      };
+    };
+  };
 
   # NVIDIA driver for GTX 1070 (Pascal)
   services.xserver.videoDrivers = [ "nvidia" ];
