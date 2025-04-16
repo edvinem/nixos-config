@@ -13,7 +13,6 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
-    nvidiaPatches = true; # KRITISK för att få Hyprland + NVIDIA att funka
   };
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Fixar electron-appar i Wayland
@@ -24,7 +23,6 @@
 
   hardware.opengl = {
     enable = true;
-    driSupport = true;
     driSupport32Bit = true;
   };
 
