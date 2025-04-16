@@ -116,9 +116,11 @@
     stow
     tree
     hyprpaper
-    file
     htop
     waybar
+    pavucontrol
+    file
+    spotify
   ];
 
   services.openssh = {

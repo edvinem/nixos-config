@@ -18,18 +18,21 @@
         inherit system;
         config.allowUnfree = true;
       };
+
+      myCommonModules = [
+        ./modules/firewall.nix
+        stylix.nixosModules.stylix
+        home-manager.nixosModules.home-manager
+      ];
     in
     {
-      # Optional default package
       packages.x86_64-linux.default = pkgs.hello;
 
       nixosConfigurations = {
         lenovo = nixpkgs.lib.nixosSystem {
           inherit system;
-          modules = [
+          modules = myCommonModules ++ [
             ./hosts/lenovo/configuration.nix
-            stylix.nixosModules.stylix
-            home-manager.nixosModules.home-manager
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
@@ -41,10 +44,8 @@
 
         nvidiahost = nixpkgs.lib.nixosSystem {
           inherit system;
-          modules = [
+          modules = myCommonModules ++ [
             ./hosts/nvidiahost/configuration.nix
-            stylix.nixosModules.stylix
-            home-manager.nixosModules.home-manager
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
