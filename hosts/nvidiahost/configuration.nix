@@ -80,6 +80,8 @@
     variant = "";
   };
 
+  services.mullvad-vpn.enable = true;
+
   console.keyMap = "sv-latin1";
 
   users.users.elliot = {

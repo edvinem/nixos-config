@@ -48,6 +48,11 @@
 
         # Optional: NTP (for time sync)
         udp dport 123 accept
+
+        # Git SSH
+        tcp dport 22 accept  
+
+        #
       }
     }
   '';
