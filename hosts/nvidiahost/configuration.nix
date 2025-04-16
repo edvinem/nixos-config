@@ -29,12 +29,12 @@
     powerManagement.finegrained = false;
     open = false; # GTX 1070 is not supported by open modules
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_535;
+    package = config.boot.kernelPackages.nvidiaPackages.beta;
   };
 
   boot.kernelParams = [ "nvidia_drm.modeset=1" ];
   boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.legacy_535 ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.beta:];
 
   environment.variables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
