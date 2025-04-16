@@ -25,7 +25,6 @@
       ./modules/selinux.nix
       ./modules/hyprland.nix
       ./modules/common-packages.nix
-      ./modules/zsh.nix
       stylix.nixosModules.stylix
       home-manager.nixosModules.home-manager
     ];
