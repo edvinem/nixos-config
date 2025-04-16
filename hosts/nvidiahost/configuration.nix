@@ -111,11 +111,13 @@
     shell = pkgs.zsh;
   };
 
+  
   services.getty.autologinUser = "elliot";
 
   nixpkgs.config.allowUnfree = true;
 
   programs = {
+    zsh.enable = true;
     git.enable = true;
     ssh.startAgent = true;
   };
