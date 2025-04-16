@@ -11,7 +11,7 @@
 
   # Hyprland
   
-  programs.hyprland = enable = true;
+  programs.hyprland.enable = true;
 
   # NVIDIA driver for GTX 1070 (Pascal)
   services.xserver.videoDrivers = [ "nvidia" ];
