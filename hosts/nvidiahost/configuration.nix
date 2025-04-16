@@ -24,6 +24,7 @@
     package = config.boot.kernelPackages.nvidiaPackages.legacy_535;
   };
 
+  boot.kernelParams = [ "nvidia_drm.modeset=1" ];
   boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.legacy_535 ];
 
@@ -32,6 +33,10 @@
     LIBVA_DRIVER_NAME = "nvidia";
     WLR_NO_HARDWARE_CURSORS = "1";
     XDG_SESSION_TYPE = "wayland";
+    GBM_BACKEND = "nvidia-drm";
+    __GL_GSYNC_ALLOWED = "0";
+    __GL_VRR_ALLOWED = "0";
+    WLR_RENDERER_ALLOW_SOFTWARE = "1";
   };
 
   boot.loader.systemd-boot.enable = true;
