@@ -50,6 +50,7 @@
         nvidiahost = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
+            ./modules/cpu.nix
             ./hosts/nvidiahost/configuration.nix
             {
               home-manager.useUserPackages = true;

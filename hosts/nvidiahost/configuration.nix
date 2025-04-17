@@ -7,7 +7,7 @@
 
   system.nixos.tags = [ "force-rebuild-003" ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
+  
   # NVIDIA
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
