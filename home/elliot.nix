@@ -6,12 +6,6 @@
     home.homeDirectory = "/home/elliot";
     home.stateVersion = "23.11";
 
-    imports = [
-      ./zsh.nix
-      ./kitty.nix
-      ./hyprland.nix
-    ];
-
     stylix.targets.firefox.profileNames = [ "default" ];
 
     programs.home-manager.enable = true;
@@ -32,4 +26,10 @@
       pkgs.nvidia-settings
     ];
   };
+
+  imports = [
+    ./zsh.nix
+    ./kitty.nix
+    ./hyprland.nix
+  ];
 }
