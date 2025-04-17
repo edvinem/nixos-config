@@ -17,17 +17,16 @@
         config.allowUnfree = true;
       };
 
-  myCommonModules = [
-    ./home/elliot.nix
-    ./home/kitty.nix
-    ./home/hyprland.nix
-    ./modules/firewall.nix
-    ./modules/ssh.nix
-    ./modules/selinux.nix
-    ./modules/common-packages.nix
-    stylix.nixosModules.stylix
-    home-manager.nixosModules.home-manager
-  ];
+      lib = pkgs.lib;
+
+      myCommonModules = [
+        ./modules/firewall.nix
+        ./modules/ssh.nix
+        ./modules/selinux.nix
+        ./modules/common-packages.nix
+        stylix.nixosModules.stylix
+        home-manager.nixosModules.home-manager
+      ];
 
     in {
       packages.x86_64-linux.default = pkgs.hello;
@@ -41,7 +40,10 @@
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./home/elliot.nix { hostname = "lenovo"; };
+              home-manager.users.elliot = import ./home/elliot.nix {
+                inherit pkgs lib;
+                hostname = "lenovo";
+              };
             }
           ];
         };
@@ -55,7 +57,10 @@
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./home/elliot.nix { hostname = "nvidiahost"; };
+              home-manager.users.elliot = import ./home/elliot.nix {
+                inherit pkgs lib;
+                hostname = "nvidiahost";
+              };
             }
           ];
         };

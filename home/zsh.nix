@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  home.file.".p10k.zsh".source ../dotfiles/zsh/.p10k.zsh;
+  home.file.".p10k.zsh".source = ../dotfiles/zsh/.p10k.zsh;
 
   programs.zsh = {
     enable = true;
@@ -26,7 +26,7 @@
       [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
       # Shell tools
-      eval \"$(zoxide init zsh)\"
+      eval "$(zoxide init zsh)"
 
       # Keybindings
       bindkey -e

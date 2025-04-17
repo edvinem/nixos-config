@@ -1,26 +1,6 @@
-🧠 Optional Next-Level Refinements
-1. Parameterize your elliot.nix
 
-So you can later do:
+🧠 Bonus: dynamic overlays for more power?
 
-home-manager.users.elliot = import ./home/elliot.nix { hostname = "nvidiahost"; };
+If you want to dynamically layer dotfiles and configs per host without duplication, you can even factor out common parts into a shared Nix function.
 
-Inside elliot.nix:
-
-{ config, pkgs, lib, hostname ? null, ... }: {
-  # ...
-  home.packages = with pkgs; [
-    # shared
-  ] ++ lib.optionals (hostname == "nvidiahost") [ nvidia-settings ];
-}
-
-2. Use dotfiles/ at root instead of inside each host
-
-E.g.:
-
-dotfiles/
-├── hypr/
-├── zsh/
-└── git/
-
-…and reference them relative to ${flakeRoot}.
+Let me know if you want that setup too — it’s the next-level dotfiles layering game.
