@@ -7,7 +7,10 @@
 
   system.nixos.tags = [ "force-rebuild-003" ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
+
+  # CPU
+  powerManagement.cpuFreqGovernor = "performance";
+
   # NVIDIA
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
