@@ -24,6 +24,7 @@
     tcpdump
     whois
     dig
+    
 
     # Audio/UI/Desktop
     pavucontrol
@@ -35,6 +36,9 @@
     hyprpaper
     waybar
     kitty
+    kdePackages.kio-extras #extra protocols support (sftp, fish and more)
+    kdePackages.qtsvg
+
 
     # Dev
     git
