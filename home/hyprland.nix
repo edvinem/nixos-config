@@ -6,6 +6,8 @@
     xwayland.enable = true;
   };
 
+  
+
   # GreetD for Hyprland
   services.greetd = {
     enable = true;

@@ -27,13 +27,6 @@
     zsh-powerlevel10k
   ];
 
-  # Kitty terminal
-  programs.kitty = {
-    enable = true;
-    font.name = lib.mkForce "FiraCode Nerd Font";
-    shellIntegration.enableZshIntegration = true;
-  };
-
   # Wallpaper fix: run hyprpaper automatically
   systemd.user.services.hyprpaper = {
     Unit = {

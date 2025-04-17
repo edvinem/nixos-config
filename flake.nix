@@ -20,6 +20,9 @@
       };
 
     myCommonModules = [
+      ./home/elliot.nix
+      ./home/kitty.nix
+      ./home/hyprland.nix
       ./modules/firewall.nix
       ./modules/ssh.nix
       ./modules/selinux.nix
@@ -50,6 +53,7 @@
         nvidiahost = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
+            ./home/auth/auto-login-elliot.nix
             ./hosts/nvidiahost/configuration.nix
             {
               home-manager.useUserPackages = true;
