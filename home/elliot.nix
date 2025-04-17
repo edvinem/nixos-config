@@ -1,35 +1,35 @@
-{ config, pkgs, lib, hostname ? null, ... }:
+{ pkgs, lib, hostname ? null, ... }:
 
 {
-  home.username = "elliot";
-  home.homeDirectory = "/home/elliot";
-  home.stateVersion = "23.11";
+  config = {
+    home.username = "elliot";
+    home.homeDirectory = "/home/elliot";
+    home.stateVersion = "23.11";
 
-  programs.home-manager.enable = true;
+    imports = [
+      ./zsh.nix
+      ./kitty.nix
+      ./hyprland.nix
+    ];
 
-  stylix.targets.firefox.profileNames = [ "default" ];
+    stylix.targets.firefox.profileNames = [ "default" ];
 
-  imports = [
-    ./kitty.nix
-    ./hyprland.nix
-    ./zsh.nix
-  ];
+    programs.home-manager.enable = true;
 
-  # Git config
-  programs.git = {
-    enable = true;
-    userName = "Elliot Marcusson";
-    userEmail = "git@emarcusson.se";
+    programs.git = {
+      enable = true;
+      userName = "Elliot Marcusson";
+      userEmail = "git@emarcusson.se";
+    };
+
+    programs.firefox.enable = true;
+
+    home.packages = with pkgs; [
+      zoxide
+      fzf
+      zsh-powerlevel10k
+    ] ++ lib.optionals (hostname == "nvidiahost") [
+      pkgs.nvidia-settings
+    ];
   };
-
-  # Firefox
-  programs.firefox.enable = true;
-
-  home.packages = with pkgs; [
-    zoxide
-    fzf
-    zsh-powerlevel10k
-  ] ++ lib.optionals (hostname == "nvidiahost") [
-    nvidia-settings
-  ];
 }
