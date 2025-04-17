@@ -2,11 +2,6 @@
 
 {
   config = {
-    programs.hyprland = {
-      enable = true;
-      xwayland.enable = true;
-    };
-
     home.sessionVariables = {
       XDG_SESSION_TYPE = "wayland";
       XDG_CURRENT_DESKTOP = "Hyprland";

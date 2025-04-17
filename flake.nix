@@ -20,6 +20,7 @@
       lib = pkgs.lib;
 
       myCommonModules = [
+        ./modules/hyprland.nix
         ./modules/firewall.nix
         ./modules/ssh.nix
         ./modules/selinux.nix
@@ -66,4 +67,3 @@
         };
       };
     };
-}
