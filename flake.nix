@@ -1,6 +1,4 @@
 {
-  description = "my nixos+hm by elliot";
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
@@ -19,21 +17,19 @@
         config.allowUnfree = true;
       };
 
-    myCommonModules = [
-      ./home/elliot.nix
-      ./home/kitty.nix
-      ./home/hyprland.nix
-      ./modules/firewall.nix
-      ./modules/ssh.nix
-      ./modules/selinux.nix
-      ./modules/hyprland.nix
-      ./modules/common-packages.nix
-      stylix.nixosModules.stylix
-      home-manager.nixosModules.home-manager
-    ];
+  myCommonModules = [
+    ./home/elliot.nix
+    ./home/kitty.nix
+    ./home/hyprland.nix
+    ./modules/firewall.nix
+    ./modules/ssh.nix
+    ./modules/selinux.nix
+    ./modules/common-packages.nix
+    stylix.nixosModules.stylix
+    home-manager.nixosModules.home-manager
+  ];
 
-    in
-    {
+    in {
       packages.x86_64-linux.default = pkgs.hello;
 
       nixosConfigurations = {
@@ -45,7 +41,7 @@
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./hosts/lenovo/home.nix;
+              home-manager.users.elliot = import ./home/elliot.nix { hostname = "lenovo"; };
             }
           ];
         };
@@ -59,7 +55,7 @@
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
               home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./hosts/nvidiahost/home.nix;
+              home-manager.users.elliot = import ./home/elliot.nix { hostname = "nvidiahost"; };
             }
           ];
         };
