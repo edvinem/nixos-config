@@ -105,11 +105,5 @@
     ssh.startAgent = true;
   };
 
-  stylix = {
-    enable = true;
-    image = ./wallpaper/red_waves.png;
-    polarity = "dark";
-  };
-
   system.stateVersion = "24.11";
 }
