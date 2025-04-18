@@ -59,25 +59,6 @@
     jack.enable = true;
   };
 
-  # GreetD for Hyprland
-  services.greetd = {
-    enable = true;
-    settings = {
-      initial_session = {
-        command = "${pkgs.hyprland}/bin/Hyprland";
-        user = "elliot";
-      };
-      default_session = {
-        command = ''${pkgs.greetd.tuigreet}/bin/tuigreet \
-                    --remember \
-                    --remember-session \
-                    --asterisks \
-                    --time '';
-        user = "greeter";
-      };
-    };
-  };
-
   networking.hostName = "nvidiahost";
   networking.networkmanager.enable = true;
 

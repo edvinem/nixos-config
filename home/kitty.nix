@@ -5,8 +5,8 @@
     enable = true;
     font.name = lib.mkForce "FiraCode Nerd Font";
     shellIntegration.enableZshIntegration = true;
+    extraConfig = builtins.readFile ./dotfiles/kitty/kitty.conf;
     settings = {
-      background_opacity = "0.9";
       confirm_os_window_close = false;
     };
   };
