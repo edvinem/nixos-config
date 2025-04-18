@@ -22,8 +22,6 @@
       zoxide
       fzf
       zsh-powerlevel10k
-    ] ++ lib.optionals (hostname == "nvidiahost") [
-      pkgs.nvidia-settings
     ];
   };
 
