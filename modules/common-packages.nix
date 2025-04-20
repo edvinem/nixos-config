@@ -55,6 +55,7 @@
     flavours
     # GUI/övrigt
     spotify
+    pywalfox
     vlc
   ];
 }
