@@ -1,14 +1,50 @@
 { config, pkgs, ... }:
 
 {
+  # Link your p10k config
   home.file.".p10k.zsh".source = ../dotfiles/zsh/.p10k.zsh;
 
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    enableBashCompletion = true;
+    enableLsColors = true;
+    enableGlobalCompInit = false;
+    vteIntegration = true; # needed for terminal color + tmux compat
+
+    autosuggestions = {
+      enable = true;
+      async = true;
+      highlightStyle = "fg=8";
+    };
+
+    syntaxHighlighting = {
+      enable = true;
+      highlighters = [ "main" "brackets" "pattern" ];
+      styles = {
+        alias = "fg=magenta";
+        builtin = "fg=green";
+        function = "fg=blue";
+        command = "fg=cyan";
+        path = "fg=yellow";
+        globs = "fg=red";
+      };
+    };
+
+    shellAliases = {
+      ls = "ls -la --color=auto";
+      vim = "nvim";
+      c = "clear";
+      icat = "kitten icat";
+      nano = "nano -c";
+      home = "cd ~";
+      wifi = "nmtui";
+      rm = "rm -rf";
+      lsblk = "lsblk -mf";
+    };
 
     initExtra = ''
-      # Zinit install if missing
+      # Zinit install
       if [[ ! -f ~/.zinit/bin/zinit.zsh ]]; then
         mkdir -p ~/.zinit
         git clone https://github.com/zdharma-continuum/zinit ~/.zinit/bin
@@ -25,24 +61,20 @@
       zinit light romkatv/powerlevel10k
       [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
-      # Shell tools
+      # Shell Tools
       eval "$(zoxide init zsh)"
 
-      # Keybindings
+      # Keybindings (emacs style)
       bindkey -e
       bindkey '^p' history-search-backward
       bindkey '^n' history-search-forward
 
-      # Aliases
-      alias ls='ls -la --color'
-      alias vim='nvim'
-      alias c='clear'
-      alias icat='kitten icat'
-      alias nano='nano -c'
-      alias home='cd ~'
-      alias wifi='nmtui'
-      alias rm='rm -rf'
-      alias lsblk='lsblk -mf'
+      # History config
+      HISTFILE=~/.zsh_history
+      HISTSIZE=5000
+      SAVEHIST=5000
+      setopt HIST_IGNORE_DUPS
+      setopt SHARE_HISTORY
     '';
   };
 }

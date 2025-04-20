@@ -6,13 +6,6 @@
     home.homeDirectory = "/home/elliot";
     home.stateVersion = "23.11";
 
-    stylix.targets.firefox.profileNames = [ "default" ];
-    stylix = {
-      enable = true;
-      image = ../wallpapers/red_waves.png;
-      polarity = "dark";
-    };
-
     programs.home-manager.enable = true;
 
     programs.git = {
@@ -33,6 +26,7 @@
   imports = [
     ./zsh.nix
     ./kitty.nix
+    ./stylix.nix
     ./hyprland.nix
   ];
 }
