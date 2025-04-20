@@ -1,38 +1,37 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
-  # HYPRLAND
-  programs.hyprland.enable = true;
- 
-  # NIXOS FLAKES
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];	
+  system.nixos.tags = [ "force-rebuild-003" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Bootloader.
+  # CPU
+  powerManagement.cpuFreqGovernor = "performance";
+  services.xserver.enable = true;
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "lenovo"; # Define your hostname.
- 
-  # NETWORK
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  services.pulseaudio.enable = false;
+  services.pipewire = {
+    enable = true;
+    audio.enable = true;
+    pulse.enable = true;
+    alsa = {
+      enable = true;
+      support32Bit = true;
+    };
+    jack.enable = true;
+  };
+
+  networking.hostName = "lenovo";
   networking.networkmanager.enable = true;
 
-  # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "sv_SE.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "sv_SE.UTF-8";
@@ -46,117 +45,30 @@
     LC_TIME = "sv_SE.UTF-8";
   };
 
-  # KEYBOARD X11
   services.xserver.xkb = {
     layout = "se";
     variant = "";
   };
-
-  # KEYBOARD CONSOLE
+  
   console.keyMap = "sv-latin1";
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.elliot = {
     isNormalUser = true;
     description = "elliot";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    packages = with pkgs; [ ];
+    shell = pkgs.zsh;
   };
-
-  # Enable automatic login for the user.
+  
   services.getty.autologinUser = "elliot";
 
-  hardware.pulseaudio.enable = false;
+  nixpkgs.config.allowUnfree = true;
 
-  services.pipewire = {
-    enable = true;
-    audio.enable = true;
-    pulse.enable = true;
-    alsa.enable = true;
-    jack.enable = true;
-  };  
-
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true; # vscode
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-  wget
-  vscode
-  stow
-  tree
-  pavucontrol
-  hyprpaper
-  file
-  spotify
-  ];
-  
-  # SSH Daemon
-  services.openssh.enable = false;
-  services.openssh.settings.PermitRootLogin = "no";
-  services.openssh.settings.PasswordAuthentication = false;
-  programs.ssh.startAgent = true;
-
-  # FONTS
-  fonts.fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font" ];
-  fonts.packages = with pkgs; [
-    nerd-fonts.fira-code
-  ];
-
-  # Stylix
-  stylix = {
-    enable = true;
-    image = ./wallpaper/red_waves.png;
-    polarity = "dark";
-    fonts.monospace = {
-      package = pkgs.nerd-fonts.fira-code;
-      name = "FiraCode Nerd Font";
-    };
-
+  programs = {
+    zsh.enable = true;
+    git.enable = true;
+    ssh.startAgent = true;
   };
 
-  # GreetD for Hyprland
-  services.greetd = {
-    enable = true;
-    settings = {
-      initial_session = {
-        command = "${pkgs.hyprland}/bin/Hyprland";
-        user = "elliot";
-      };
-      default_session = {
-        command = ''${pkgs.greetd.tuigreet}/bin/tuigreet \
-                    --remember \
-                    --remember-session \
-                    --asterisks \
-                    --time '';
-        user = "greeter";
-      };
-    };
-  };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "24.11"; # Did you read the comment?
-
+  system.stateVersion = "24.11";
 }
