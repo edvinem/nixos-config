@@ -40,6 +40,8 @@
     kdePackages.dolphin
 
     # Dev
+    python3Full
+    (python3.withPackages (ps: with ps; [ pyyaml yaml ]))
     git
     vscode
     helix                 # snabb terminalbaserad editor
