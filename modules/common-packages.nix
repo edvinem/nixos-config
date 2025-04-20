@@ -1,6 +1,11 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
+    # övrigt
+    spotify
+    vlc
+    steam
+
     # Terminalverktyg
     wget
     curl
@@ -40,8 +45,6 @@
     kdePackages.dolphin
 
     # Dev
-    python3Full
-    (python3.withPackages (ps: with ps; [ pyyaml yaml ]))
     git
     vscode
     helix                 # snabb terminalbaserad editor
@@ -53,9 +56,13 @@
     pkg-config
     hellwal
     flavours
-    # GUI/övrigt
-    spotify
-    vlc
-    steam
+
+    # Python 3
+    (python3.withPackages (ps: with ps; [
+      pyyaml
+      requests
+      matplotlib
+      numpy
+    ]))
   ];
 }

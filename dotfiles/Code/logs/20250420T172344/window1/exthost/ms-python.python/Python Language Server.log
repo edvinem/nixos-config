@@ -1,0 +1,23 @@
+2025-04-20 21:45:50.781 [info] (Client) Pylance async client (2025.4.1) started with python extension (2025.4.0)
+2025-04-20 21:45:50.933 [info] [Info  - 21:45:50] (32121) Server root directory: file:///home/elliot/.vscode/extensions/ms-python.vscode-pylance-2025.4.1/dist
+2025-04-20 21:45:50.934 [info] [Info  - 21:45:50] (32121) Pylance language server 2025.4.1 (pyright version 1.1.398, commit 4f24eccc) starting
+2025-04-20 21:45:50.939 [info] [Info  - 21:45:50] (32121) Starting service instance "nixos-config" for workspace "/home/elliot/nixos-config"
+2025-04-20 21:45:50.995 [info] [Info  - 21:45:50] (32121) Setting environmentName for service "nixos-config": "python"
+2025-04-20 21:45:50.995 [info] [Info  - 21:45:50] (32121) No include entries specified; assuming /home/elliot/nixos-config
+2025-04-20 21:45:50.996 [info] [Info  - 21:45:50] (32121) Auto-excluding **/node_modules
+2025-04-20 21:45:50.996 [info] [Info  - 21:45:50] (32121) Auto-excluding **/__pycache__
+2025-04-20 21:45:50.996 [info] [Info  - 21:45:50] (32121) Auto-excluding **/.*
+2025-04-20 21:45:51.092 [info] [Info  - 21:45:51] (32121) Found 1 source file
+2025-04-20 21:45:51.131 [info] [Info  - 21:45:51] (32121) Setting environmentName for service "nixos-config": "python"
+2025-04-20 21:45:51.131 [info] [Info  - 21:45:51] (32121) No include entries specified; assuming /home/elliot/nixos-config
+2025-04-20 21:45:51.131 [info] [Info  - 21:45:51] (32121) Auto-excluding **/node_modules
+2025-04-20 21:45:51.132 [info] [Info  - 21:45:51] (32121) Auto-excluding **/__pycache__
+2025-04-20 21:45:51.132 [info] [Info  - 21:45:51] (32121) Auto-excluding **/.*
+2025-04-20 21:45:51.179 [info] [Info  - 21:45:51] (32121) Found 1 source file
+2025-04-20 21:45:51.893 [info] [Info  - 21:45:51] (32121) BG: Priority queue background worker(2) root directory: file:///home/elliot/.vscode/extensions/ms-python.vscode-pylance-2025.4.1/dist
+2025-04-20 21:45:51.894 [info] [Info  - 21:45:51] (32121) BG: Priority queue background worker(2) started
+2025-04-20 21:45:52.025 [info] [Info  - 21:45:52] (32121) BG: Indexer background runner(3) root directory: file:///home/elliot/.vscode/extensions/ms-python.vscode-pylance-2025.4.1/dist (index)
+2025-04-20 21:45:52.025 [info] [Info  - 21:45:52] (32121) BG: Indexing(3) started
+2025-04-20 21:45:52.424 [info] [Info  - 21:45:52] (32121) BG: scanned(3) 1 files over 1 exec env
+2025-04-20 21:45:52.874 [info] [Info  - 21:45:52] (32121) BG: indexed(3) 1 files over 1 exec env
+2025-04-20 21:45:52.890 [info] [Info  - 21:45:52] (32121) BG: Indexing finished(3).

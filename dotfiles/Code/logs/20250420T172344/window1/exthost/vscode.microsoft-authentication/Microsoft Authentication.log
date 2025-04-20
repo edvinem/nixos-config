@@ -1,0 +1,8 @@
+2025-04-20 18:32:26.673 [info] Acquired MSAL enablement value from default. Value: false
+2025-04-20 18:32:26.678 [info] [getSessions] [all] starting
+2025-04-20 18:32:26.678 [info] [getSessions] [all] returned 0 session(s)
+2025-04-20 18:32:26.678 [info] [getSessions] [all] starting
+2025-04-20 18:32:26.678 [info] [getSessions] [all] returned 0 session(s)
+2025-04-20 18:32:26.680 [info] [getSessions] [email offline_access openid profile] starting
+2025-04-20 18:32:26.680 [warning] [Sun, 20 Apr 2025 16:32:26 GMT] : [aebc6443-996d-45c2-90f0-388ff96faa56] : @azure/msal-node@2.16.2 : Warning - NativeBroker implementation was provided but the broker is unavailable.
+2025-04-20 18:32:30.250 [info] [getSessions] [email offline_access openid profile] returned 0 session(s)

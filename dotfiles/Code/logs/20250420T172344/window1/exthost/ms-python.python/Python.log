@@ -1,0 +1,48 @@
+2025-04-20 21:45:49.272 [info] Experiment 'pythonRecommendTensorboardExt' is active
+2025-04-20 21:45:49.272 [info] Experiment 'pythonTerminalEnvVarActivation' is active
+2025-04-20 21:45:49.286 [warning] Dir "/home/elliot/nixos-config/.pixi/envs" is not watchable (directory does not exist)
+2025-04-20 21:45:49.314 [info] Starting Environment refresh
+2025-04-20 21:45:49.314 [info] Searching for interpreters in posix paths locator
+2025-04-20 21:45:49.320 [info] Searching for pyenv environments
+2025-04-20 21:45:49.320 [info] Searching for conda environments
+2025-04-20 21:45:49.320 [info] Searching for global virtual environments
+2025-04-20 21:45:49.320 [info] Searching for custom virtual environments
+2025-04-20 21:45:49.326 [info] pyenv is not installed
+2025-04-20 21:45:49.326 [info] Finished searching for pyenv environments: 11 milliseconds
+2025-04-20 21:45:49.326 [info] Finished searching for custom virtual envs: 10 milliseconds
+2025-04-20 21:45:49.333 [info] > conda info --json
+2025-04-20 21:45:49.340 [info] > hatch env show --json
+2025-04-20 21:45:49.340 [info] cwd: .
+2025-04-20 21:45:49.350 [info] > pyenv which python
+2025-04-20 21:45:49.350 [info] cwd: .
+2025-04-20 21:45:49.350 [info] Finished searching for global virtual envs: 34 milliseconds
+2025-04-20 21:45:49.842 [info] Finished searching for interpreters in posix paths locator: 530 milliseconds
+2025-04-20 21:45:49.845 [info] Environments refresh paths discovered (event): 534 milliseconds
+2025-04-20 21:45:49.845 [info] Environments refresh finished (event): 534 milliseconds
+2025-04-20 21:45:49.845 [info] Environments refresh paths discovered: 534 milliseconds
+2025-04-20 21:45:49.848 [info] Environment refresh took 537 milliseconds
+2025-04-20 21:45:49.859 [info] > python -c "import sys;print(sys.executable)"
+2025-04-20 21:45:49.867 [error] [Error: Command failed: python -c "import sys;print(sys.executable)"
+/bin/sh: rad 1: python: kommandot finns inte
+
+	at genericNodeError (node:internal/errors:984:15)
+	at wrappedFn (node:internal/errors:538:14)
+	at ChildProcess.exithandler (node:child_process:423:12)
+	at ChildProcess.emit (node:events:530:35)
+	at maybeClose (node:internal/child_process:1104:16)
+	at Socket.<anonymous> (node:internal/child_process:456:11)
+	at Socket.emit (node:events:518:28)
+	at Pipe.<anonymous> (node:net:343:12)] {
+  code: 127,
+  killed: false,
+  signal: null,
+  cmd: 'python -c "import sys;print(sys.executable)"'
+}
+2025-04-20 21:45:49.874 [info] > pyenv which python
+2025-04-20 21:45:49.874 [info] cwd: .
+2025-04-20 21:45:50.628 [info] Shell integration status changed, can confirm it's working.
+2025-04-20 21:45:50.958 [info] Starting Pylance language server.
+2025-04-20 21:58:21.849 [info] Discover tests for workspace name: nixos-config - uri: /home/elliot/nixos-config/colors/colors.py
+2025-04-20 22:04:49.578 [info] Discover tests for workspace name: nixos-config - uri: /home/elliot/nixos-config/colors/apply.py
+2025-04-20 22:05:08.762 [info] Discover tests for workspace name: nixos-config - uri: /home/elliot/nixos-config/colors/apply.py
+2025-04-20 22:05:28.342 [info] Discover tests for workspace name: nixos-config - uri: /home/elliot/nixos-config/colors/apply.py

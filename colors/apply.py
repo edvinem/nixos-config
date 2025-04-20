@@ -7,8 +7,8 @@ from pathlib import Path
 YAML_PATH = Path(__file__).parent / "red_waves.yaml"
 FILES_TO_EDIT = {
     "../dotfiles/hypr/hyprland.conf": {
-        "col.active_border": "base0F",   # ← pull this color
-        "col.inactive_border": "base0C"  # ← and this
+        "col.active_border": "base08",   # ← pull this color
+        "col.inactive_border": "base00"  # ← and this
     },
     # Add more files here later
 }
