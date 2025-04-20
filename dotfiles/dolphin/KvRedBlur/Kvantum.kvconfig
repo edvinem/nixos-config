@@ -1,0 +1,11 @@
+[General]
+blur=true
+compositing=true
+translucent-windows=true
+
+[Transparency]
+transparent=true
+menu-opacity=0.85
+window-opacity=0.85
+combobox-popup-opacity=0.9
+tooltip-opacity=0.9

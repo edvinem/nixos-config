@@ -2,11 +2,16 @@
 
 {
   config = {
+
     home.username = "elliot";
     home.homeDirectory = "/home/elliot";
     home.stateVersion = "23.11";
 
     programs.home-manager.enable = true;
+
+    # Dolphin dots
+    home.file.".config/kdeglobals".source = ../dotfiles/dolphin/kdeglobals;
+    home.file.".config/Kvantum/KvRedBlur/Kvantum.kvconfig".source = ../dotfiles/dolphin/kvantum/KvRedBlur/Kvantum.kvconfig;
 
     programs.git = {
       enable = true;
@@ -20,6 +25,10 @@
       zoxide
       fzf
       zsh-powerlevel10k
+      dolphin
+      qt6ct
+      kvantum
+      papirus-icon-theme
     ];
   };
 
