@@ -1,11 +1,15 @@
+{ config, pkgs, ... }:
+
 {
   stylix = {
     enable = true;
     autoEnable = true;
 
-    image = ../wallpapers/red_waves.png
+    image = ../wallpapers/red_waves.png;
     base16Scheme = ../colors/red_waves.yaml;
-
+    
+    targets.firefox.profileNames = [ "default" ];
+    
     polarity = "dark"; # Options: "dark", "light", or "either"
 
     fonts = {
@@ -48,9 +52,5 @@
       popups = 0.95;
     };
 
-    homeManagerIntegration = {
-      autoImport = true;
-      followSystem = true;
-    };
   };
 }

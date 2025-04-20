@@ -26,7 +26,7 @@
   imports = [
     ./zsh.nix
     ./kitty.nix
-
+    ./stylix.nix
     ./hyprland.nix
   ];
 }
