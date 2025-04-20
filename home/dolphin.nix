@@ -3,8 +3,8 @@
 {
     # Dolphin dots
     home.file.".config/kdeglobals".source = ../dotfiles/dolphin/kdeglobals;
-    home.file.".config/Kvantum/KvRedBlur/KvRedBlur.kvconfig".source = ../dotfiles/dolphin/kvantum/KvRedBlur/KvRedBlur.kvconfig;
-    home.file.".config/Kvantum/KvRedBlur/KvanKvRedBlurtum.kvstyle".source = ../dotfiles/dolphin/kvantum/KvRedBlur/KvRedBlur.kvstyle;
+    home.file.".config/Kvantum/Fluent-Dark/Fluent-Dark.kvconfig".source = ../dotfiles/dolphin/kvantum/Fluent-Dark/Fluent-Dark.kvconfig;
+    home.file.".config/Kvantum/Fluent-Dark/Fluent-Dark.kvstyle".source = ../dotfiles/dolphin/kvantum/Fluent-Dark/Fluent-Dark.kvstyle;
 
     # Set environment for qt theming
     home.sessionVariables = {
