@@ -9,10 +9,6 @@
 
     programs.home-manager.enable = true;
 
-    # Dolphin dots
-    home.file.".config/kdeglobals".source = ../dotfiles/dolphin/kdeglobals;
-    home.file.".config/Kvantum/KvRedBlur/Kvantum.kvconfig".source = ../dotfiles/dolphin/kvantum/KvRedBlur/Kvantum.kvconfig;
-
     programs.git = {
       enable = true;
       userName = "Elliot Marcusson";
@@ -25,9 +21,9 @@
       zoxide
       fzf
       zsh-powerlevel10k
-      dolphin
+      kdePackages.dolphin
       qt6ct
-      kvantum
+      qt6Packages.qtstyleplugin-kvantum
       papirus-icon-theme
     ];
   };
@@ -36,6 +32,7 @@
     ./zsh.nix
     ./kitty.nix
     ./stylix.nix
+    ./dolphin.nix
     ./hyprland.nix
   ];
 }
