@@ -9,4 +9,3 @@ menu-opacity=0.85
 window-opacity=0.85
 combobox-popup-opacity=0.9
 tooltip-opacity=0.9
-QWidget { background: rgba(30,30,30,180); }

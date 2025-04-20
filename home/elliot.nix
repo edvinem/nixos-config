@@ -21,10 +21,6 @@
       zoxide
       fzf
       zsh-powerlevel10k
-      kdePackages.dolphin
-      qt6ct
-      qt6Packages.qtstyleplugin-kvantum
-      papirus-icon-theme
     ];
   };
 
