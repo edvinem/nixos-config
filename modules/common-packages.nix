@@ -37,8 +37,7 @@
     waybar
     kitty
     kdePackages.kio-extras #extra protocols support (sftp, fish and more)
-    kdePackages.qtsvg
-    dolphin
+    kdePackages.dolphin
 
     # Dev
     git
