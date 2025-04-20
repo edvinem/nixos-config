@@ -38,7 +38,7 @@
     kitty
     kdePackages.kio-extras #extra protocols support (sftp, fish and more)
     kdePackages.qtsvg
-    
+    dolphin
 
     # Dev
     git
@@ -50,11 +50,11 @@
     gnumake
     cmake
     pkg-config
-    pywal
     hellwal
     flavours
     # GUI/övrigt
     spotify
     vlc
+    steam
   ];
 }
