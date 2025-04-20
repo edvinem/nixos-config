@@ -52,6 +52,7 @@
     pkg-config
     pywal
     hellwal
+    flavours
     # GUI/övrigt
     spotify
     vlc

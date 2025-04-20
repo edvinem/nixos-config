@@ -1,71 +1,56 @@
-{ config, pkgs, lib, ... }:
-
-let
-  raw = builtins.fromJSON (builtins.readFile ../colors/red_waves.json);
-  colorMap = {
-    base00 = raw.colors.color0;
-    base01 = raw.colors.color1;
-    base02 = raw.colors.color2;
-    base03 = raw.colors.color3;
-    base04 = raw.colors.color4;
-    base05 = raw.colors.color5;
-    base06 = raw.colors.color6;
-    base07 = raw.colors.color7;
-    base08 = raw.colors.color8;
-    base09 = raw.colors.color9;
-    base0A = raw.colors.color10;
-    base0B = raw.colors.color11;
-    base0C = raw.colors.color12;
-    base0D = raw.colors.color13;
-    base0E = raw.colors.color14;
-    base0F = raw.colors.color15;
-  };
-  redWavesScheme = {
-    name = "red-waves";
-    scheme = "red-waves"; # Top-level
-    colors = colorMap // {
-      slug = "red-waves"; # Correct location
-      special = raw.special;
-      alpha = raw.alpha;
-      wallpaper = raw.wallpaper;
-    };
-  };
-in {
+{
   stylix = {
     enable = true;
-    image = /nixos-config/wallpapers/red_waves.png;
-    base16Scheme = redWavesScheme;
+    autoEnable = true;
+
+    image = ../wallpapers/red_waves.png
+    base16Scheme = ../colors/red_waves.yaml;
+
+    polarity = "dark"; # Options: "dark", "light", or "either"
 
     fonts = {
-      monospace = {
-        package = pkgs.nerdfonts.override { fonts = [ "FiraCode" ]; };
-        name = "FiraCode Nerd Font";
+      serif = {
+        name = "DejaVu Serif";
+        package = pkgs.dejavu_fonts;
       };
       sansSerif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Sans";
+        name = "DejaVu Sans";
+        package = pkgs.dejavu_fonts;
       };
-      serif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Serif";
+      monospace = {
+        name = "DejaVu Sans Mono";
+        package = pkgs.dejavu_fonts;
       };
       emoji = {
-        package = pkgs.noto-fonts-emoji;
         name = "Noto Color Emoji";
+        package = pkgs.noto-fonts-emoji;
+      };
+      sizes = {
+        applications = 12;
+        desktop = 10;
+        popups = 10;
+        terminal = 12;
       };
     };
 
     cursor = {
-      package = pkgs.vanilla-dmz;
-      name = "Vanilla-DMZ";
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 24;
     };
+
+    imageScalingMode = "fill"; # Options: "stretch", "fill", "fit", "center", "tile"
 
     opacity = {
-      terminal = 0.8;
+      applications = 0.95;
+      terminal = 0.9;
+      desktop = 1.0;
       popups = 0.95;
-      applications = 1.0;
+    };
+
+    homeManagerIntegration = {
+      autoImport = true;
+      followSystem = true;
     };
   };
-
-  programs.starship.enable = true;
 }
