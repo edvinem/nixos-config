@@ -63,6 +63,12 @@
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/Stockholm";
+  
+  qt = {
+    enable = true;
+    platformTheme = "qt6ct";
+    style = "kvantum";
+  };
 
   i18n.defaultLocale = "sv_SE.UTF-8";
   i18n.extraLocaleSettings = {
