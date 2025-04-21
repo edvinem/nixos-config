@@ -19,7 +19,7 @@
       fzf
       zsh-powerlevel10k
       wofi
-      rsync
+      home-manager
     ];
   };
 

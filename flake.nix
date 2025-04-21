@@ -53,7 +53,6 @@
           inherit system;
           modules = myCommonModules ++ [
             ./home/auth/auto-login-elliot.nix
-            ./modules/apply-firefox.nix
             ./hosts/nvidiahost/configuration.nix
             {
               home-manager.useUserPackages = true;
