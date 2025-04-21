@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 import fnmatch
 
-HOME = "/home/elliot/"
-SOURCE = HOME / ".mozilla/"
-DEST = HOME / "nixos-config/dotfiles/firefox/"
+HOME = Path("/home/elliot")
+SOURCE = HOME / ".mozilla"
+DEST = HOME / "nixos-config/dotfiles/firefox"
 
 EXCLUDES = [
     "cache2/*",
@@ -52,7 +52,7 @@ def copy_filtered(src: Path, dst: Path):
 
         for file in files:
             file_path = root_path / file
-            if should_exclude(file_path):
+            if should_exclude(file_path) or not file_path.exists():
                 continue
 
             dest_file_path = dest_root / file
