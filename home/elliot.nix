@@ -2,7 +2,6 @@
 
 {
   config = {
-
     home.username = "elliot";
     home.homeDirectory = "/home/elliot";
     home.stateVersion = "23.11";
@@ -17,15 +16,26 @@
 
     # Firefox
     programs.firefox.enable = true;
+
+    # Restore Firefox profile (excluding userChrome.css and readonly extension data)
     home.activation.restoreFirefoxProfile = lib.mkAfter ''
       PROFILE_DIR="$HOME/.mozilla/firefox/default"
 
       mkdir -p "$PROFILE_DIR"
-      cp -rT ${./../dotfiles/firefox/profile} "$PROFILE_DIR"
+
+      # Copy profile (but skip any broken IndexedDB files)
+      rsync -av --delete \
+        --exclude='chrome/' \
+        --exclude='storage/default/moz-extension+++*/idb/*' \
+        ${../../dotfiles/firefox/profile}/ "$PROFILE_DIR"
 
       echo "✔ Restored Firefox profile to $PROFILE_DIR"
     '';
-    home.file.".mozilla/firefox/default/chrome/userChrome.css".source =  ./../dotfiles/firefox/profile/chrome/userChrome.css;
+
+    # Symlink the userChrome.css from inside the flake
+    home.file.".mozilla/firefox/default/chrome/userChrome.css" = lib.mkForce {
+      source = ../../dotfiles/firefox/profile/chrome/userChrome.css;
+    };
 
     home.packages = with pkgs; [
       zoxide
