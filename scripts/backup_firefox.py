@@ -4,8 +4,9 @@ import os
 from pathlib import Path
 import fnmatch
 
-SOURCE = Path.home() / ".mozilla/firefox/default"
-DEST = Path.home() / "nixos-config/dotfiles/firefox/"
+HOME = "/home/elliot/"
+SOURCE = HOME / ".mozilla/"
+DEST = HOME / "nixos-config/dotfiles/firefox/"
 
 EXCLUDES = [
     "cache2/*",
