@@ -1,0 +1,41 @@
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* TRANSPARENT TABS BAR + TOOLBAR */
+#nav-bar,
+#TabsToolbar,
+#PersonalToolbar {
+  background-color: rgba(30, 30, 30, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  border: none !important;
+}
+
+/* ROUND TABS */
+.tabbrowser-tab {
+  border-radius: 8px !important;
+  margin-inline: 2px !important;
+  padding-inline: 4px !important;
+  background-color: rgba(60, 60, 60, 0.4) !important;
+}
+
+/* SELECTED TAB COLOR */
+.tabbrowser-tab[selected] {
+  background-color: rgba(120, 120, 120, 0.4) !important;
+}
+
+/* REMOVE TAB LINE */
+.tab-line {
+  display: none !important;
+}
+
+/* URL BAR ROUNDED */
+#urlbar,
+.searchbar-textbox {
+  border-radius: 6px !important;
+  background-color: rgba(50, 50, 50, 0.3) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* NO TAB SHADOWS */
+#TabsToolbar:not(:-moz-lwtheme) {
+  box-shadow: none !important;
+}

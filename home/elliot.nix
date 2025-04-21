@@ -25,6 +25,7 @@
 
       echo "✔ Restored Firefox profile to $PROFILE_DIR"
     '';
+    home.file.".mozilla/firefox/default/chrome/userChrome.css".source =  ./../dotfiles/firefox/profile/chrome/userChrome.css;
 
     home.packages = with pkgs; [
       zoxide
