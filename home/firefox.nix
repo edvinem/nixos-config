@@ -5,9 +5,4 @@ let
 in
 {
   programs.firefox.enable = true;
-
-  home.activation.applyFirefoxConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    echo "▶ Running apply_firefox.py..."
-    ${pkgs.python3}/bin/python3 ${scriptPath}
-  '';
 }
