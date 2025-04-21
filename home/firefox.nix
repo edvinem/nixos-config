@@ -4,6 +4,11 @@
     # Firefox
     programs.firefox.enable = true;
 
+    home.activation.applyFirefoxScript = lib.mkAfter ''
+        echo "▶ Running apply_firefox.py..."
+        ${pkgs.python3}/bin/python3 /home/elliot/nixos-config/scripts/apply_firefox.py
+    '';
+
     # Restore Firefox profile (excluding chrome/ and broken IDB)
     #home.activation.restoreFirefoxProfile = lib.mkAfter ''
     #  PROFILE_DIR="$HOME/.mozilla/firefox/default"

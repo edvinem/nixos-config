@@ -5,7 +5,7 @@ from pathlib import Path
 import fnmatch
 
 SOURCE = Path.home() / ".mozilla/firefox/default"
-DEST = Path.home() / "nixos-config/dotfiles/firefox/profile"
+DEST = Path.home() / "nixos-config/dotfiles/firefox/"
 
 EXCLUDES = [
     "cache2/*",
