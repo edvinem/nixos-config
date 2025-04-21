@@ -14,34 +14,12 @@
       userEmail = "git@emarcusson.se";
     };
 
-    # Firefox
-    programs.firefox.enable = true;
-
-    # Restore Firefox profile (excluding userChrome.css and readonly extension data)
-    home.activation.restoreFirefoxProfile = lib.mkAfter ''
-      PROFILE_DIR="$HOME/.mozilla/firefox/default"
-
-      mkdir -p "$PROFILE_DIR"
-
-      # Copy profile (but skip any broken IndexedDB files)
-      ${pkgs.rsync}/bin/rsync -av --delete \
-        --exclude='chrome/' \
-        --exclude='storage/default/moz-extension+++*/idb/*' \
-        ${../dotfiles/firefox/profile}/ "$PROFILE_DIR"
-
-      echo "✔ Restored Firefox profile to $PROFILE_DIR"
-    '';
-
-    # Symlink the userChrome.css from inside the flake
-    home.file.".mozilla/firefox/default/chrome/userChrome.css" = lib.mkForce {
-      source = ../dotfiles/firefox/profile/chrome/userChrome.css;
-    };
-
     home.packages = with pkgs; [
       zoxide
       fzf
       zsh-powerlevel10k
       wofi
+      rsync
     ];
   };
 
@@ -49,6 +27,7 @@
     ./zsh.nix
     ./kitty.nix
     ./stylix.nix
+    ./firefox.nix
     ./dolphin.nix
     ./hyprland.nix
   ];

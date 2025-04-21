@@ -4,7 +4,7 @@
 #nav-bar,
 #TabsToolbar,
 #PersonalToolbar {
-  background-color: rgba(237, 24, 24, 0.3) !important;
+  background-color: rgba(30, 30, 30, 0.3) !important;
   backdrop-filter: blur(10px) !important;
   border: none !important;
 }
