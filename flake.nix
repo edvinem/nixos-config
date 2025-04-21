@@ -60,6 +60,7 @@
               home-manager.backupFileExtension = "backup";
               home-manager.users.elliot = import ./home/elliot.nix {
                 inherit pkgs lib;
+                hmLib = home-manager.lib;
                 hostname = "nvidiahost";
               };
             }

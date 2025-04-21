@@ -17,18 +17,14 @@
 
     # Firefox
     programs.firefox.enable = true;
-    home.activation.restoreFirefoxProfile = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      PROFILE_DIR="${HOME}/.mozilla/firefox/default"
+    home.activation.restoreFirefoxProfile = lib.mkAfter ''
+      PROFILE_DIR="$HOME/.mozilla/firefox/default"
 
-      # Create if missing
       mkdir -p "$PROFILE_DIR"
-
-      # Copy profile contents from tracked dotfiles
       cp -rT ${./../dotfiles/firefox/profile} "$PROFILE_DIR"
 
       echo "✔ Restored Firefox profile to $PROFILE_DIR"
     '';
-
 
     home.packages = with pkgs; [
       zoxide
