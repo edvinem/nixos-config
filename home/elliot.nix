@@ -24,17 +24,17 @@
       mkdir -p "$PROFILE_DIR"
 
       # Copy profile (but skip any broken IndexedDB files)
-      rsync -av --delete \
+      ${pkgs.rsync}/bin/rsync -av --delete \
         --exclude='chrome/' \
         --exclude='storage/default/moz-extension+++*/idb/*' \
-        ${../../dotfiles/firefox/profile}/ "$PROFILE_DIR"
+        ${../dotfiles/firefox/profile}/ "$PROFILE_DIR"
 
       echo "✔ Restored Firefox profile to $PROFILE_DIR"
     '';
 
     # Symlink the userChrome.css from inside the flake
     home.file.".mozilla/firefox/default/chrome/userChrome.css" = lib.mkForce {
-      source = ../../dotfiles/firefox/profile/chrome/userChrome.css;
+      source = ../dotfiles/firefox/profile/chrome/userChrome.css;
     };
 
     home.packages = with pkgs; [

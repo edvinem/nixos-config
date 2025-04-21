@@ -20,6 +20,8 @@
     stow
     unzip
     zip
+    gdu
+    rsync
 
     # Nätverk/övervakning
     nmap
