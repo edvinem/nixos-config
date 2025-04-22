@@ -1,4 +1,6 @@
 from pathlib import Path
+import subprocess
+import time
 
 def apply(colors: dict):
     firefox_chrome_dir = Path.home() / "nixos-config/dotfiles/firefox/default/chrome"
@@ -10,7 +12,7 @@ def apply(colors: dict):
     :root {{
         --toolbar-bgcolor: #{colors.get('base00')};
         --lwt-accent-color: #{colors.get('base06')};
-        --lwt-text-color: #{colors.get('base05')};
+        --lwt-text-color: #{colors.get('base07')};
         --chrome-content-separator-color: #{colors.get('base01')};
 
         --tab-selected-bg: #{colors.get('base02')};
@@ -21,7 +23,7 @@ def apply(colors: dict):
         --urlbar-bg: #{colors.get('base01')};
         --urlbar-text: #{colors.get('base07')};
         --autocomplete-bg: #{colors.get('base00')};
-        --autocomplete-text: #{colors.get('base05')};
+        --autocomplete-text: #{colors.get('base07')};
 
         --sidebar-bg: #{colors.get('base00')};
         --context-bg: #{colors.get('base01')};
@@ -29,10 +31,101 @@ def apply(colors: dict):
 
         --button-hover-bg: #{colors.get('base02')};
         --button-active-bg: #{colors.get('base03')};
-        --close-button-fill: #ff0000;
+        --close-button-fill: #{colors.get('base07')};
     }}
-    /* actual CSS rules... */
+
+    #navigator-toolbox {{
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }}
+
+    .tabbrowser-tab[selected="true"] .tab-background {{
+        background-color: var(--tab-selected-bg) !important;
+    }}
+
+    .tabbrowser-tab:not([selected="true"]) .tab-background {{
+        background-color: var(--tab-inactive-bg) !important;
+    }}
+
+    .tabbrowser-tab:hover .tab-background {{
+        background-color: var(--tab-hover-bg) !important;
+    }}
+
+    .tab-label {{
+        color: var(--tab-text-color) !important;
+    }}
+
+    .tab-close-button {{
+        fill: var(--close-button-fill) !important;
+    }}
+
+    #urlbar {{
+        background-color: var(--urlbar-bg) !important;
+        color: var(--urlbar-text) !important;
+    }}
+
+    #urlbar .autocomplete-rich-result {{
+        background-color: var(--autocomplete-bg) !important;
+        color: var(--autocomplete-text) !important;
+    }}
+
+    #sidebar-box {{
+        background-color: var(--sidebar-bg) !important;
+        color: var(--tab-text-color) !important;
+    }}
+
+    menupopup, popup {{
+        background-color: var(--context-bg) !important;
+        color: var(--context-text) !important;
+    }}
+
+    toolbarbutton {{
+        background: transparent !important;
+        color: var(--tab-text-color) !important;
+    }}
+
+    toolbarbutton:hover {{
+        background-color: var(--button-hover-bg) !important;
+    }}
+
+    toolbarbutton:active {{
+        background-color: var(--button-active-bg) !important;
+    }}
+
+    .findbar {{
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }}
+
+    #PersonalToolbar {{
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }}
+
+    #navigator-toolbox::after,
+    .tabbrowser-tab::after {{
+        border-color: var(--chrome-content-separator-color) !important;
+    }}
+
+    scrollbar {{
+        -moz-appearance: none !important;
+        background-color: var(--toolbar-bgcolor) !important;
+    }}
+
+    scrollbar thumb {{
+        background-color: var(--tab-hover-bg) !important;
+    }}
+
+    scrollbar thumb:hover {{
+        background-color: var(--tab-selected-bg) !important;
+    }}
     """.strip()
 
     userchrome_path.write_text(css)
     print(f"🎨 Firefox theme written to {userchrome_path}")
+
+def restart():
+    print("🔁 Restarting Firefox...")
+    subprocess.run(["pkill", "firefox"], check=False)
+    time.sleep(1)
+    subprocess.Popen(["firefox"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

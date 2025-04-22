@@ -1,9 +1,9 @@
 from pathlib import Path
 import subprocess
+import time
 
 SCRIPT_DIR = Path(__file__).parent.parent.resolve()
 DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
-FLAKE_HOST = "nvidiahost"
 
 def format_color(hex_color: str, fmt: str, alpha: str = "ee") -> str:
     if fmt == "rgba":
@@ -12,7 +12,7 @@ def format_color(hex_color: str, fmt: str, alpha: str = "ee") -> str:
         return f"#{hex_color}"
     return hex_color
 
-def apply(colors: dict, wallpaper_path: Path, do_build: bool):
+def apply(colors: dict, wallpaper_path: Path):
     config = {
         SCRIPT_DIR / "../dotfiles/hypr/hyprland.conf": {
             "col.active_border": {"color": "base04", "format": "rgba"},
@@ -35,13 +35,7 @@ def apply(colors: dict, wallpaper_path: Path, do_build: bool):
         path.write_text("\n".join(new_lines) + "\n")
         print(f"✔ Updated Hyprland config: {path}")
 
-    # Wallpaper path
     update_hyprpaper_conf(wallpaper_path)
-
-    if do_build:
-        rebuild_system()
-    else:
-        restart_hyprpaper()
 
 def update_hyprpaper_conf(wallpaper_path: Path):
     conf_path = DOTFILES_DIR / "hypr/hyprpaper.conf"
@@ -60,14 +54,10 @@ def update_hyprpaper_conf(wallpaper_path: Path):
             new_lines.append(line)
 
     conf_path.write_text("\n".join(new_lines) + "\n")
-    print(f"🖼 Wallpaper path updated in: {conf_path}")
+    print(f"✅  Wallpaper path updated in: {conf_path}")
 
-def restart_hyprpaper():
+def restart():
     print("🔁 Restarting Hyprpaper...")
-    subprocess.run(["pkill", "hyprpaper"], check=False)
-    subprocess.Popen(["hyprpaper"])
-
-def rebuild_system():
-    print("🔨 Rebuilding system...")
-    subprocess.run(["sudo", "nixos-rebuild", "switch", "--flake", f".#{FLAKE_HOST}", "--show-trace"], check=True)
-    restart_hyprpaper()
+    subprocess.run(["pkill", "-f", "hyprpaper"], check=False)
+    time.sleep(1)
+    subprocess.Popen(["hyprpaper"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
