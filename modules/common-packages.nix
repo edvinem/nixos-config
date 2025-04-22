@@ -64,6 +64,9 @@
       requests
       matplotlib
       numpy
+      scikit-learn
+      numpy
+      pillow
     ]))
   ];
 }
