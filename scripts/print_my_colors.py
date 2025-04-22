@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-
 import sys
 import yaml
 from pathlib import Path
 from PIL import Image
 import numpy as np
-from sklearn.cluster import KMeans
+from sklearn.cluster import KMeans # type: ignore
 
 def extract_dominant_colors(image_path: Path, num_colors: int = 8) -> list:
     image = Image.open(image_path).convert('RGB')
@@ -53,8 +52,7 @@ if __name__ == "__main__":
 
     output_dir = Path.home() / "nixos-config/colors"
     output_dir.mkdir(parents=True, exist_ok=True)
-    yaml_path = output_dir / f"{image_path.stem}.yaml"
-
+    yaml_path = output_dir / f"my{image_path.stem}.yaml"
     colors = extract_dominant_colors(image_path)
     generate_base16_yaml(colors, yaml_path)
 

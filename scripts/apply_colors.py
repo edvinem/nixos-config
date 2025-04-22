@@ -184,5 +184,6 @@ if __name__ == "__main__":
 
     if do_build:
         rebuild_system()
+        restart_hyprpaper()
     else:
         restart_hyprpaper()

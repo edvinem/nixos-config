@@ -57,6 +57,7 @@
     pkg-config
     hellwal
     flavours
+    nsxiv
 
     # Python 3
     (python3.withPackages (ps: with ps; [
