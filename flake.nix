@@ -16,7 +16,6 @@
         inherit system;
         config.allowUnfree = true;
       };
-
       lib = pkgs.lib;
 
       myCommonModules = [
@@ -29,6 +28,10 @@
         ./modules/common-packages.nix
         stylix.nixosModules.stylix
         home-manager.nixosModules.home-manager
+        {
+          home-manager.useUserPackages = true;
+          home-manager.useGlobalPkgs = true;
+        }
       ];
 
     in {
@@ -40,15 +43,6 @@
           modules = myCommonModules ++ [
             ./home/auth/auto-login-elliot.nix
             ./hosts/lenovo/configuration.nix
-            {
-              home-manager.useUserPackages = true;
-              home-manager.useGlobalPkgs = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./home/elliot.nix {
-                inherit pkgs lib;
-                hostname = "lenovo";
-              };
-            }
           ];
         };
 
@@ -58,21 +52,19 @@
             ./modules/nvidia.nix
             ./home/auth/auto-login-elliot.nix
             ./hosts/nvidiahost/configuration.nix
-            {
-              home-manager.useUserPackages = true;
-              home-manager.useGlobalPkgs = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.users.elliot = import ./home/elliot.nix {
-                inherit pkgs lib;
-                hmLib = home-manager.lib;
-                hostname = "nvidiahost";
-              };
-            }
           ];
         };
       };
+
+      homeConfigurations = {
+        elliot = home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          modules = [ ./home/elliot.nix ];
+          extraSpecialArgs = {
+            inherit lib;
+            hostname = "nvidiahost"; # or dynamically assign this
+          };
+        };
+      };
     };
-
-
-
 }
