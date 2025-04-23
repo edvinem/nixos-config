@@ -52,6 +52,7 @@
         nvidiahost = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
+            ./modules/nvidia.nix
             ./home/auth/auto-login-elliot.nix
             ./hosts/nvidiahost/configuration.nix
             {

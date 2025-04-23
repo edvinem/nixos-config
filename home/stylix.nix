@@ -5,29 +5,16 @@
     enable = true;
     autoEnable = true;
 
-    image = ../wallpapers/red_waves.png;
-    base16Scheme = ../colors/red_waves.yaml;
-    
+    image = ../wallpapers/my-neighbor-totoro-sunflowers.png;
+    base16Scheme = ../colors/my-neighbor-totoro-sunflowers.yaml;
+
+    polarity = "dark";
     targets.firefox.profileNames = [ "default" ];
-    
-    polarity = "dark"; # Options: "dark", "light", or "either"
 
     fonts = {
-      serif = {
-        name = "DejaVu Serif";
-        package = pkgs.dejavu_fonts;
-      };
-      sansSerif = {
-        name = "DejaVu Sans";
-        package = pkgs.dejavu_fonts;
-      };
       monospace = {
-        name = "DejaVu Sans Mono";
-        package = pkgs.dejavu_fonts;
-      };
-      emoji = {
-        name = "Noto Color Emoji";
-        package = pkgs.noto-fonts-emoji;
+        name = "JetBrainsMono Nerd Font";
+        package = pkgs.nerd-fonts.jetbrains-mono;
       };
       sizes = {
         applications = 12;
@@ -43,14 +30,13 @@
       size = 24;
     };
 
-    imageScalingMode = "fill"; # Options: "stretch", "fill", "fit", "center", "tile"
-
+    imageScalingMode = "fill";
     opacity = {
       applications = 0.95;
       terminal = 0.9;
       desktop = 1.0;
       popups = 0.95;
     };
-
   };
+
 }

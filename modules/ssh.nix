@@ -8,4 +8,6 @@
       PasswordAuthentication = false;
     };
   };
+
+  programsssh.startAgent = true;
 }
