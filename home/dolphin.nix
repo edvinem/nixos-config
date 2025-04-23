@@ -37,8 +37,4 @@ in {
     QT_PLUGIN_PATH = "${pkgs.qt6Packages.qtstyleplugin-kvantum}/lib/qt-6/plugins";
   };
 
-  # Ensure wrapper is prioritized
-  programs.zsh.sessionVariables = {
-    PATH = "${config.home.profileDirectory}/bin:$PATH";
-  };
 }

@@ -1,6 +1,9 @@
-{ config, ... }:
+{ config, pkgs, ...};
 
 {
+  # NMTUI
+  networking.networkmanager.enable = true;
+
   # Time Zone
   time.timeZone = "Europe/Stockholm";
 
@@ -18,6 +21,6 @@
     style = "kvantum";
   };
 
-
+  services.mullvad-vpn.enable = true;
 
 }

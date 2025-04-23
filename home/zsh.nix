@@ -6,7 +6,9 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
-
+    sessionVariables = {
+      PATH = "${config.home.profileDirectory}/bin:$PATH";
+    };
     initExtra = ''
       # Zinit install if missing
       if [[ ! -f ~/.zinit/bin/zinit.zsh ]]; then

@@ -20,6 +20,8 @@
       lib = pkgs.lib;
 
       myCommonModules = [
+        ./modules/default-system.nix
+        ./modules/sound.nix
         ./modules/hyprland.nix
         ./modules/firewall.nix
         ./modules/ssh.nix
@@ -36,6 +38,7 @@
         lenovo = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
+            ./home/auth/auto-login-elliot.nix
             ./hosts/lenovo/configuration.nix
             {
               home-manager.useUserPackages = true;
