@@ -1,3 +1,0 @@
-2025-04-18 13:42:50.700 [info] Log level: Info
-2025-04-18 13:42:50.924 [warning] [GitHubBranchProtectionProvider][updateRepositoryBranchProtection] Failed to update repository branch protection: No GitHub authentication session available.
-2025-04-18 15:49:36.828 [warning] [GitHubSourceControlHistoryItemDetailsProvider][_loadAssignableUsers] Failed to load assignable user(s) for edvinem/nixos-config: Error: No GitHub authentication session available.

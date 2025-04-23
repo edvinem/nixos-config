@@ -6,7 +6,7 @@
     autoEnable = true;
 
     image = ../wallpapers/my-neighbor-totoro-sunflowers.png;
-    base16Scheme = ../colors/my-neighbor-totoro-sunflowers.yaml;
+    base16Scheme = ../colors/my16my-neighbor-totoro-sunflowers.yaml;
 
     polarity = "dark";
     targets.firefox.profileNames = [ "default" ];

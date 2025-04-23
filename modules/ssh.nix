@@ -9,5 +9,5 @@
     };
   };
 
-  programsssh.startAgent = true;
+  programs.ssh.startAgent = true;
 }

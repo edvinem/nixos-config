@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from sklearn.cluster import KMeans  # type: ignore
 
-from apps import firefox, hyprland  # Modular scripts
+from apps import firefox, hyprland, vscode  # Modular scripts
 
 # Define paths
 THEME_DIR = Path.home() / "nixos-config/colors"
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     # Apply themes to each app
     firefox.apply(base16_colors)
     hyprland.apply(base16_colors, wallpaper_path)
-
+    vscode.apply(base16_colors)
     # Rebuild system if requested
     if do_build:
         rebuild_system()

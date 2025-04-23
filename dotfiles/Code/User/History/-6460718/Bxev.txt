@@ -1,9 +1,0 @@
-Use a good firewall.
-
-Use SElinux or apparmor
-
-Close any open ports that are not absolutely necessary 4.disable root login and replace it with sudo(I am a hypocrite on this one)
-
-Follow good browsing practices. Using a hardened Firefox and not being dumb will bring you 90% of the way.
-
-If you are worried about your files being stolen if your computer is stolen then you can use full disk encryption.

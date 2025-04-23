@@ -8,6 +8,7 @@
 
     programs.home-manager.enable = true;
 
+    home.file.".config/Code/User/settings.json".source = ../dotfiles/Code/User/settings.json;
     programs.git = {
       enable = true;
       userName = "Elliot Marcusson";
@@ -23,7 +24,7 @@
     ];
   };
 
-  
+
 
   imports = [
     ./zsh.nix

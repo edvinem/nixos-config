@@ -1,4 +1,32 @@
 {
-    "explorer.confirmDragAndDrop": false,
-    "explorer.confirmDelete": false
+  "workbench.colorCustomizations": {
+    "editor.background": "#373734",
+    "editor.foreground": "#658d65",
+    "editorCursor.foreground": "#658d65",
+    "editor.lineHighlightBackground": "#076678",
+    "editor.selectionBackground": "#475a47",
+    "editor.selectionHighlightBackground": "#48785880",
+    "editorWhitespace.foreground": "#487858",
+    "editorIndentGuide.background1": "#076678",
+    "editorIndentGuide.activeBackground1": "#487858",
+    "activityBar.background": "#373734",
+    "sideBar.background": "#373734",
+    "statusBar.background": "#373734",
+    "tab.activeBackground": "#076678",
+    "tab.inactiveBackground": "#373734",
+    "tab.activeForeground": "#60928d",
+    "tab.inactiveForeground": "#367c7f",
+    "terminal.background": "#373734",
+    "terminal.foreground": "#658d65",
+    "terminal.ansiBlack": "#373734",
+    "terminal.ansiRed": "#82a597",
+    "terminal.ansiGreen": "#adb793",
+    "terminal.ansiYellow": "#8aad78",
+    "terminal.ansiBlue": "#d7c9a3",
+    "terminal.ansiMagenta": "#ebdcb5",
+    "terminal.ansiCyan": "#f1b930",
+    "terminal.ansiWhite": "#658d65",
+    "terminal.ansiBrightBlack": "#487858",
+    "terminal.ansiBrightWhite": "#60928d"
+  }
 }
