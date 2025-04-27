@@ -5,7 +5,7 @@
     ./hardware-configuration.nix
   ];
   
-  #system.nixos.tags = [ "force-rebuild-003" ];
+  system.nixos.tags = [ "force-new-build-001" ];
 
   system.stateVersion = "24.11";
 
