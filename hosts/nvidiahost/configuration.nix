@@ -5,7 +5,7 @@
     ./hardware-configuration.nix
   ];
   
-  system.nixos.tags = [ "force-new-build-001" ];
+  system.nixos.tags = [ "force-new-build-002" ];
 
   system.stateVersion = "24.11";
 
@@ -15,6 +15,8 @@
 
   # Hostname
   networking.hostName = "nvidiahost";
+ 
+  programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 

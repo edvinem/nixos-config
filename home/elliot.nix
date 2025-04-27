@@ -3,7 +3,7 @@
 {
   config = {
     home.username = "elliot";
-    home.homeDirectory = "/home/elliot";
+    home.homeDirectory = lib.mkForce "/home/elliot";
     home.stateVersion = "23.11";
 
     programs.home-manager.enable = true;

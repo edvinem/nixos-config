@@ -28,6 +28,17 @@
   services.dbus.enable = true;
   security.polkit.enable = true;
 
+  users.users.elliot = {
+    isNormalUser = true;
+    home = "/home/elliot";
+    description = "Elliot Marcusson";
+    shell = pkgs.zsh;
+    group = "elliot";
+    extraGroups = [ "wheel" "networkmanager" ]; # optional but useful
+  };
+
+  users.groups.elliot = {};
+
   #security.wrapperDir = "/run/wrappers";
 
   #systemd.tmpfiles.rules = [
