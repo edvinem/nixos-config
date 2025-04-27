@@ -18,7 +18,6 @@
   outputs = inputs@{ self, nixpkgs, home-manager, stylix, sops-nix, flake-utils, ... }:
     let
       system = "x86_64-linux";
-
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
@@ -41,43 +40,44 @@
         sops-nix.nixosModules.sops
       ];
 
-    detectHostname = hostName:
-      home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          stylix.homeManagerModules.stylix
-          ./home/elliot.nix
-        ];
-        extraSpecialArgs = {
-          hostname = hostName;
-        };
-      };
-
     in {
-      packages.${system}.default = pkgs.hello;
+      packages.x86_64-linux.default = pkgs.hello;
 
       nixosConfigurations = {
         lenovo = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
-            ./home/auth/auto-login-elliot.nix
             ./hosts/lenovo/configuration.nix
+            {
+              home-manager.useUserPackages = true;
+              home-manager.useGlobalPkgs = true;
+              home-manager.backupFileExtension = "backup";
+              home-manager.users.elliot = import ./home/elliot.nix {
+                inherit pkgs lib;
+                hostname = "lenovo";
+              };
+            }
           ];
         };
 
         nvidiahost = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
-            ./modules/nvidia.nix
             ./home/auth/auto-login-elliot.nix
             ./hosts/nvidiahost/configuration.nix
+            {
+              home-manager.useUserPackages = true;
+              home-manager.useGlobalPkgs = true;
+              home-manager.backupFileExtension = "backup";
+              home-manager.users.elliot = import ./home/elliot.nix {
+                inherit pkgs lib;
+                hmLib = home-manager.lib;
+                hostname = "nvidiahost";
+              };
+            }
           ];
         };
       };
-
-      homeConfigurations = {
-        lenovo = detectHostname "lenovo";
-        nvidiahost = detectHostname "nvidiahost";
-      };
     };
+
 }
