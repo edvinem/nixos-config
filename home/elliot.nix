@@ -20,11 +20,8 @@
       fzf
       zsh-powerlevel10k
       wofi
-      home-manager
     ];
   };
-
-
 
   imports = [
     ./zsh.nix

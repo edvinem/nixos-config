@@ -5,6 +5,7 @@
     spotify
     vlc
     steam
+    sops
 
     # Terminalverktyg
     wget
@@ -32,7 +33,6 @@
     whois
     dig
     
-
     # Audio/UI/Desktop
     pavucontrol
     alsa-utils
@@ -58,6 +58,7 @@
     hellwal
     flavours
     nsxiv
+
 
     # Python 3
     (python3.withPackages (ps: with ps; [

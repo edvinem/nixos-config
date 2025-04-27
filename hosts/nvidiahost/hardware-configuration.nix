@@ -18,11 +18,17 @@
       fsType = "ext4";
     };
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/3BE3-5497";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/3BE3-5497";
+    fsType = "vfat";
+    options = [
+      "nofail"
+      "noauto"
+      "x-systemd.automount"
+      "x-systemd.device-timeout=1"
+      "x-systemd.mount-timeout=1"
+    ];
+  };
 
   swapDevices =
     [ { device = "/dev/disk/by-uuid/92f62985-94b1-454f-af68-1e1786bcf002"; }
