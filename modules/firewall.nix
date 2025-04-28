@@ -25,11 +25,17 @@
         ct state established,related accept
         ip protocol icmp accept
         tcp dport 22 accept # SSH
+
+        counter log prefix "nftables-input-drop: " flags all
+        drop
       }
 
       chain forward {
         type filter hook forward priority 0;
         policy drop;
+
+        counter log prefix "nftables-forward-drop: " flags all
+        drop
       }
 
       chain output {
@@ -52,7 +58,9 @@
         # Git SSH
         tcp dport 22 accept  
 
-        #
+        # Log
+        counter log prefix "nftables-output-drop: " flags all
+        drop
       }
     }
   '';

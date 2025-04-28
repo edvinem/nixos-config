@@ -3,12 +3,12 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./lenovo.nix
   ];
   
-  #system.nixos.tags = [ "force-rebuild-003" ];
+  system.nixos.tags = [ "force-new-build-002" ];
 
   system.stateVersion = "24.11";
-
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
@@ -16,6 +16,9 @@
 
   # Hostname
   networking.hostName = "lenovo";
+  
+  # Enable zsh 
+  programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 
