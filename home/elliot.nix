@@ -1,14 +1,15 @@
-{ pkgs, lib, hostname ? null, ... }:
+{ pkgs, lib, hmLib, hostname, ... }:
 
 {
   config = {
     home.username = "elliot";
-    home.homeDirectory = lib.mkForce "/home/elliot";
+    home.homeDirectory = "/home/elliot";
     home.stateVersion = "23.11";
 
     programs.home-manager.enable = true;
 
     home.file.".config/Code/User/settings.json".source = ../dotfiles/Code/User/settings.json;
+
     programs.git = {
       enable = true;
       userName = "Elliot Marcusson";
@@ -31,7 +32,8 @@
     ./dolphin.nix
     ./hyprland.nix
 
-    # hosts
+    # Host-specifik import
     ./hosts/lenovo.nix
   ];
 }
+

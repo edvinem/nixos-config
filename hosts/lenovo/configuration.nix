@@ -3,7 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./lenovo.nix
   ];
   
   system.nixos.tags = [ "force-new-build-002" ];
