@@ -30,5 +30,8 @@
     ./firefox.nix
     ./dolphin.nix
     ./hyprland.nix
+
+    # hosts
+    ./hosts/lenovo.nix
   ];
 }

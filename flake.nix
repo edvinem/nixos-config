@@ -46,6 +46,7 @@
       nixosConfigurations = {
         lenovo = nixpkgs.lib.nixosSystem {
           inherit system;
+          extraSpecialArgs = { hostname = "lenovo"; };
           modules = myCommonModules ++ [
             ./hosts/lenovo/configuration.nix
             {
