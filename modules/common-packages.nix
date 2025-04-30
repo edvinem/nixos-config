@@ -1,11 +1,12 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    # övrigt
+    # elliot
     spotify
     vlc
     steam
     sops
+    loupe
 
     # Terminalverktyg
     wget

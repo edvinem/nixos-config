@@ -1,10 +1,13 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, hostname, ... }:
 
 {
-  config = {
-    home.file = lib.mkIf (config.networking.hostName or "" == "lenovo") {
-      ".config/hypr/hyprpaper.conf".source = ../../hosts/lenovo/dotfiles/hypr/hyprpaper.conf;
-    };
+  stylix = {
+    image = lib.mkForce ../../wallpapers/fire-skull.jpg;
+    base16Scheme = lib.mkForce ../../colors/my16fire-skull.yaml;
+  };
+
+  home.file = {
+    ".config/hypr/hyprpaper.conf".source = lib.mkForce ../../hosts/lenovo/dotfiles/hypr/hyprpaper.conf;
+    ".config/hypr/colors.conf".source = lib.mkForce ../../hosts/lenovo/dotfiles/hypr/colors.conf;
   };
 }
-2

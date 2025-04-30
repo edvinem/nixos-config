@@ -4,104 +4,58 @@ import sys
 import subprocess
 import yaml
 from pathlib import Path
-from typing import Dict
 import numpy as np
 from PIL import Image
-from sklearn.cluster import KMeans  # type: ignore
+from sklearn.cluster import KMeans
 
-from apps import firefox, hyprland, vscode  # Modular scripts
+from apps import firefox, hyprland, vscode
 
-# Define paths
+# Paths
 THEME_DIR = Path.home() / "nixos-config/colors"
-WALLPAPER_DIR = Path.home() / "nixos-config/wallpapers"
 DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
-SCRIPT_DIR = Path(__file__).parent.resolve()
-FLAKE_HOST = "nvidiahost"
+HOSTS_DIR = Path.home() / "nixos-config/hosts"
 
-def extract_dominant_colors(image_path: Path, num_colors: int = 8) -> list:
+def extract_dominant_colors(image_path: Path, num_colors: int = 8):
     image = Image.open(image_path).convert('RGB')
-    image = image.resize((100, 100))  # Resize for faster processing
-    pixels = np.array(image).reshape(-1, 3)
+    pixels = np.array(image.resize((100, 100))).reshape(-1, 3)
+    colors = KMeans(n_clusters=num_colors, random_state=42).fit(pixels).cluster_centers_.astype(int)
+    return sorted(colors, key=lambda c: 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2])
 
-    kmeans = KMeans(n_clusters=num_colors, random_state=42)
-    kmeans.fit(pixels)
-    colors = kmeans.cluster_centers_.astype(int)
+def generate_base16_yaml(colors, output_path):
+    yaml.dump({f'base{i:02X}': ''.join(f'{c:02x}' for c in color) for i, color in enumerate(colors)}, open(output_path, 'w'))
 
-    def luminance(color):
-        r, g, b = color
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+def load_base16_colors(yaml_path):
+    return yaml.safe_load(open(yaml_path))
 
-    return sorted(colors, key=luminance)
-
-def generate_base16_yaml(colors: list, output_path: Path):
-    base16 = {}
-    for i, color in enumerate(colors):
-        hex_color = ''.join(f'{c:02x}' for c in color)
-        base16[f'base{i:02X}'] = hex_color
-
-    with open(output_path, 'w') as f:
-        yaml.dump(base16, f)
-    print(f"✅ Saved Base16 YAML to: {output_path}")
-
-def print_colors(base16: dict):
-    print("\n🎨 Theme colors:")
-    for name, hex_color in sorted(base16.items()):
-        r = int(hex_color[0:2], 16)
-        g = int(hex_color[2:4], 16)
-        b = int(hex_color[4:6], 16)
-        print(f"\033[48;2;{r};{g};{b}m  \033[0m {name} #{hex_color}")
-
-def load_base16_colors(yaml_path: Path) -> dict:
-    with open(yaml_path, 'r', encoding="utf-8") as f:
-        return yaml.safe_load(f)
-
-def rebuild_system():
-    print("🔨 Rebuilding system...")
-    try:
-        subprocess.run(
-            ["sudo", "nixos-rebuild", "switch", "--flake", f".#{FLAKE_HOST}", "--show-trace"],
-            check=True
-        )
-        print("✅ System rebuild complete.")
-    except subprocess.CalledProcessError:
-        print("❌ Failed to rebuild system.")
+def rebuild_system(hostname):
+    subprocess.run(["sudo", "nixos-rebuild", "switch", "--flake", f".#{hostname}"], check=True)
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: apply_my_colors.py path/to/wallpaper.png [--build]")
+    if len(sys.argv) < 3:
+        print("Usage: apply_my_16_colors.py path/to/wallpaper.png hostname [--build] [--restart]")
         sys.exit(1)
 
-    wallpaper_path = Path(sys.argv[1]).expanduser().resolve()
-    if not wallpaper_path.exists():
-        print(f"🚫 Wallpaper file not found: {wallpaper_path}")
-        sys.exit(1)
-
-    do_build = "--build" in sys.argv
-    do_restart= "--restart" in sys.argv
-
-
-    THEME_DIR.mkdir(parents=True, exist_ok=True)
+    wallpaper_path = Path(sys.argv[1]).resolve()
+    hostname = sys.argv[2]
     yaml_file = THEME_DIR / f"my{wallpaper_path.stem}.yaml"
+    THEME_DIR.mkdir(parents=True, exist_ok=True)
 
-    if yaml_file.exists():
-        print(f"💾 Using cached YAML theme: {yaml_file}")
-    else:
-        print(f"🌈 Generating theme for wallpaper: {wallpaper_path.name}")
+    if not yaml_file.exists():
         colors = extract_dominant_colors(wallpaper_path)
         generate_base16_yaml(colors, yaml_file)
 
     base16_colors = load_base16_colors(yaml_file)
-    print_colors(base16_colors)
 
-    # Apply themes to each app
-    firefox.apply(base16_colors)
-    hyprland.apply(base16_colors, wallpaper_path)
-    vscode.apply(base16_colors)
-    # Rebuild system if requested
-    if do_build:
-        rebuild_system()
+    host_dotfiles_dir = HOSTS_DIR / hostname / "dotfiles"
 
-    # Rebuild system if requested
-    if do_restart:
+    # Apply themes with optional host overrides
+    firefox.apply(base16_colors, host_dotfiles_dir)
+    hyprland.apply(base16_colors, wallpaper_path, host_dotfiles_dir)
+    vscode.apply(base16_colors, host_dotfiles_dir)
+
+    if "--build" in sys.argv:
+        rebuild_system(hostname)
+
+    if "--restart" in sys.argv:
         hyprland.restart()
         firefox.restart()

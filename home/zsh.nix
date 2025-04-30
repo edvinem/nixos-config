@@ -9,7 +9,7 @@
     sessionVariables = {
       PATH = "${config.home.profileDirectory}/bin:$PATH";
     };
-    initExtra = ''
+    initContent = ''
       # Zinit install if missing
       if [[ ! -f ~/.zinit/bin/zinit.zsh ]]; then
         mkdir -p ~/.zinit
