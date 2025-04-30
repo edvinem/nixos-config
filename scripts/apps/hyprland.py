@@ -8,8 +8,8 @@ def format_color(hex_color: str, fmt: str, alpha: str = "ee") -> str:
     return f"rgba({hex_color}{alpha})" if fmt == "rgba" else f"#{hex_color}"
 
 def apply(colors: dict, wallpaper_path: Path, host_dotfiles: Path):
-    config_path = host_dotfiles / "hypr/hyprland.conf"
-    default_path = SCRIPT_DIR / "../dotfiles/hypr/hyprland.conf"
+    config_path = host_dotfiles / "hypr/hyprcolors.conf"
+    default_path = SCRIPT_DIR / "../dotfiles/hypr/hyprcolors.conf"
     target_path = config_path if config_path.exists() else default_path
 
     lines = target_path.read_text().splitlines()

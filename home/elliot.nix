@@ -13,7 +13,7 @@
       ".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
       ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
       ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
-      ".config/hypr/colors.conf".source = lib.mkDefault ../dotfiles/hypr/colors.conf; # default colors
+      ".config/hypr/colors.conf".source =  ../dotfiles/hypr/colors.conf;
     };
 
     programs.git = {
