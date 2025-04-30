@@ -1,0 +1,15 @@
+:root {
+        --toolbar-bgcolor: #444250;
+        --lwt-accent-color: #a7a1b4;
+        --lwt-text-color: #f3c0e7;
+        --chrome-content-separator-color: #f3c0e7;
+        --tab-selected-bg: #a7a1b4;
+        --tab-inactive-bg: #9d7ead;
+        --tab-hover-bg: #d2a6d1;
+        --urlbar-bg: #69687d;
+        --sidebar-bg: #444250;
+        --context-bg: #565667;
+        --button-hover-bg: #d2a6d1;
+        --button-active-bg: #837194;
+        --close-button-fill: #f3c0e7;
+    }
