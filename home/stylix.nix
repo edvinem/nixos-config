@@ -5,11 +5,11 @@
     enable = true;
     autoEnable = true;
 
-    image = ../wallpapers/my-neighbor-totoro-sunflowers.png;
-    base16Scheme = ../colors/my16my-neighbor-totoro-sunflowers.yaml;
+    image = ../wallpapers/my-neighbor-totoro-sunflowers;
+    base16Scheme = ../colors/flavours_my-neighbor-totoro-sunflowers;
 
     polarity = "dark";
-    
+
     targets.firefox.enable = false;
 
     fonts = {
@@ -39,5 +39,4 @@
       popups = 0.95;
     };
   };
-
 }
