@@ -1,0 +1,125 @@
+1745232260573	Sync.Status	INFO	Resetting Status.
+1745232260573	Sync.Status	DEBUG	Status.service: undefined => success.status_ok
+1745232260573	FirefoxAccounts	TRACE	initializing new storage manager
+1745232260573	FirefoxAccounts	TRACE	starting fetch of json user data
+1745232260573	Sync.SyncScheduler	TRACE	Setting SyncScheduler policy values to defaults.
+1745232260573	Sync.SyncScheduler	DEBUG	Clearing sync triggers and the global score.
+1745232260574	Sync.Service	INFO	Loading Weave 1.139.0
+1745232260574	Sync.Engine.Clients	DEBUG	Engine constructed
+1745232260574	Sync.Engine.Clients	DEBUG	Resetting clients last sync time
+1745232260575	Sync.Engine.Addons	DEBUG	Engine constructed
+1745232260576	FirefoxAccounts	TRACE	finished fetch of json user data - took: 3
+1745232260577	FirefoxAccounts	DEBUG	reading secure storage with existing: []
+1745232260577	FirefoxAccounts	TRACE	starting fetch of user data from the login manager
+1745232260577	FirefoxAccounts	DEBUG	secure read fetched items: ["scopedKeys"]
+1745232260578	FirefoxAccounts	TRACE	initializing of new storage manager done
+1745232260578	Sync.Engine.Addons	DEBUG	SyncEngine initialized: addons
+1745232260579	Sync.Engine.Passwords	DEBUG	Engine constructed
+1745232260580	Sync.Engine.Passwords	DEBUG	SyncEngine initialized: passwords
+1745232260580	Sync.Engine.Prefs	DEBUG	Engine constructed
+1745232260581	Sync.Engine.Prefs	DEBUG	SyncEngine initialized: prefs
+1745232260590	Sync.Engine.Bookmarks	DEBUG	Engine constructed
+1745232260594	Sync.Engine.Bookmarks	DEBUG	SyncEngine initialized: bookmarks
+1745232260595	Sync.Engine.Forms	DEBUG	Engine constructed
+1745232260596	Sync.Engine.Forms	DEBUG	SyncEngine initialized: forms
+1745232260598	Sync.Engine.History	DEBUG	Engine constructed
+1745232260604	Sync.Engine.History	DEBUG	SyncEngine initialized: history
+1745232260606	Sync.Engine.Tabs	DEBUG	Engine constructed
+1745232260609	Sync.Engine.Tabs	DEBUG	SyncEngine initialized: tabs
+1745232260614	Sync.Engine.Tabs	INFO	Got a bridged engine!
+1745232260615	Sync.Engine.Addresses	DEBUG	Engine constructed
+1745232260616	Sync.Engine.Addresses	DEBUG	SyncEngine initialized: addresses
+1745232260617	Sync.Engine.CreditCards	DEBUG	Engine constructed
+1745232260620	Sync.Engine.CreditCards	DEBUG	SyncEngine initialized: creditcards
+1745232260621	Sync.Engine.Extension-Storage	DEBUG	Engine constructed
+1745232260621	Sync.Engine.Extension-Storage	DEBUG	SyncEngine initialized: extension-storage
+1745232260637	FirefoxAccounts	DEBUG	FxAccountsWebChannel registered: account_updates with origin https://accounts.firefox.com
+1745232260685	FirefoxAccounts	DEBUG	FxAccountsProfileClient: Initialized
+1745232260685	FirefoxAccounts	DEBUG	FxAccountsProfileClient: Requested profile
+1745232260685	FirefoxAccounts	DEBUG	getOAuthToken enter
+1745232260685	FirefoxAccounts	TRACE	getCachedToken returning cached token
+1745232260685	FirefoxAccounts	DEBUG	getOAuthToken returning a cached token
+1745232260685	Services.Common.RESTRequest	DEBUG	GET request to https://profile.accounts.firefox.com/v1/profile
+1745232260697	FirefoxAccounts	INFO	fetching updated device list
+1745232260714	Services.Common.RESTRequest	DEBUG	GET request to https://api.accounts.firefox.com/v1/account/attached_clients
+1745232260715	Services.Common.RESTRequest	DEBUG	GET request to https://api.accounts.firefox.com/v1/account/devices?filterIdleDevicesTimestamp=1743417860699
+1745232260909	Sync.Engine.Extension-Storage	INFO	Got a bridged engine!
+1745232260909	Sync.Service	INFO	Mozilla/5.0 (X11; Linux x86_64; rv:137.0) Gecko/20100101 Firefox/137.0
+1745232260910	Sync.AddonsReconciler	INFO	Registering as Add-on Manager listener.
+1745232260910	Sync.AddonsReconciler	DEBUG	Adding change listener.
+1745232260910	Sync.Engine.History.Tracker	INFO	Adding Places observer.
+1745232260912	FirefoxAccounts	TRACE	Command queue observer created
+1745232260912	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/open-uri
+1745232260912	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/close-uri/v1
+1745232260913	FirefoxAccounts	INFO	Already fetching device list, return existing promise
+1745232260914	Sync.Service	DEBUG	User-Agent: Firefox/137.0.2 (Linux x86_64) FxSync/1.139.0.20250414091429.desktop
+1745232260914	Sync.Service	INFO	Starting sync at 2025-04-21 12:44:20 in browser session nlcGTf5rsLM6
+1745232260914	Sync.Service	DEBUG	In sync: should login.
+1745232260914	Sync.Service	INFO	User logged in successfully - verifying login.
+1745232260914	Sync.SyncAuthManager	DEBUG	unlockAndVerifyAuthState already has (or can fetch) sync keys
+1745232260914	Sync.Status	DEBUG	Status.login: success.login => success.status_ok
+1745232260914	Sync.Status	DEBUG	Status.service: success.status_ok => error.login.failed
+1745232260914	Sync.Service	DEBUG	Fetching unlocked auth state returned success.status_ok
+1745232260915	Sync.SyncAuthManager	INFO	Getting sync key
+1745232260915	FirefoxAccounts	DEBUG	getOAuthToken enter
+1745232260915	FirefoxAccounts	TRACE	getCachedToken returning cached token
+1745232260915	FirefoxAccounts	DEBUG	getOAuthToken returning a cached token
+1745232260915	Sync.SyncAuthManager	INFO	Getting a sync token from: https://token.services.mozilla.com/1.0/sync/1.5
+1745232260915	Sync.SyncAuthManager	DEBUG	Getting a token using OAuth
+1745232260915	Services.Common.TokenServerClient	DEBUG	Beginning OAuth token exchange: https://token.services.mozilla.com/1.0/sync/1.5
+1745232260915	Services.Common.RESTRequest	DEBUG	GET request to https://token.services.mozilla.com/1.0/sync/1.5
+1745232260916	Services.Common.RESTRequest	DEBUG	GET request to https://api.accounts.firefox.com/v1/account/attached_clients
+1745232260929	Services.Common.RESTRequest	DEBUG	GET https://profile.accounts.firefox.com/v1/profile 304
+1745232260956	Services.Common.RESTRequest	DEBUG	GET https://api.accounts.firefox.com/v1/account/attached_clients 200
+1745232260956	Hawk	DEBUG	(Response) /account/attached_clients: code: 200 - Status text: 
+1745232260957	Hawk	DEBUG	Clock offset vs https://api.accounts.firefox.com/v1: -957
+1745232260961	Services.Common.RESTRequest	DEBUG	GET https://api.accounts.firefox.com/v1/account/devices?filterIdleDevicesTimestamp=1743417860699 200
+1745232260961	Hawk	DEBUG	(Response) /account/devices?filterIdleDevicesTimestamp=1743417860699: code: 200 - Status text: 
+1745232260961	Hawk	DEBUG	Clock offset vs https://api.accounts.firefox.com/v1: -961
+1745232260961	FirefoxAccounts	INFO	Got new device list: 05cc3017bcd772e942866192e3eb1e1d, 3d74f0e72cb39b62285db5154ad7b0ed, e26058d6f451adb437bdbb049be134e2, ee94d53f77d650e9b22554925cdbd881, fb643c56c8ec6ddb94d48ec22301f40d
+1745232260962	FirefoxAccounts	DEBUG	FxAccountsPush loading service
+1745232260962	FirefoxAccounts	DEBUG	FxAccountsPush initialized
+1745232260963	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/open-uri
+1745232260963	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/close-uri/v1
+1745232260963	FirefoxAccounts	TRACE	Our push subscription looks OK
+1745232260963	FirefoxAccounts	INFO	updating the cache
+1745232261117	Services.Common.RESTRequest	DEBUG	GET https://api.accounts.firefox.com/v1/account/attached_clients 200
+1745232261117	Hawk	DEBUG	(Response) /account/attached_clients: code: 200 - Status text: 
+1745232261117	Hawk	DEBUG	Clock offset vs https://api.accounts.firefox.com/v1: -1117
+1745232261159	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261164	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261165	Services.Common.RESTRequest	DEBUG	GET https://token.services.mozilla.com/1.0/sync/1.5 200
+1745232261165	Services.Common.TokenServerClient	DEBUG	Got token response: 200
+1745232261166	Services.Common.TokenServerClient	DEBUG	Successful token response
+1745232261166	Sync.BulkKeyBundle	INFO	BulkKeyBundle being created for undefined
+1745232261166	Sync.Status	DEBUG	Status.login: success.status_ok => success.login
+1745232261166	Sync.Status	DEBUG	Status.service: error.login.failed => success.status_ok
+1745232261166	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/open-uri
+1745232261166	Sync.SyncAuthManager	DEBUG	_findCluster returning https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/
+1745232261166	Sync.SyncAuthManager	DEBUG	Cluster value = https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/
+1745232261166	Sync.SyncAuthManager	DEBUG	Setting cluster to https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/
+1745232261166	Sync.Service	DEBUG	Caching URLs under storage user base: https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/
+1745232261166	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261166	FirefoxAccounts	TRACE	Getting command keys: https://identity.mozilla.com/cmd/close-uri/v1
+1745232261166	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261425	Sync.Resource	DEBUG	GET success 200 https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/info/collections
+1745232261426	Sync.Service	DEBUG	Fetching server configuration: https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/info/configuration
+1745232261426	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261581	FirefoxAccounts	DEBUG	CommandQueue shutdown is flushing the queue with a timer=false
+1745232261625	Sync.Resource	DEBUG	GET success 200 https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/info/configuration
+1745232261625	Sync.Service	DEBUG	Fetching global metadata record
+1745232261625	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261626	Sync.Resource	WARN	GET request to https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/storage/meta/global failed: [Exception... "<no message>"  nsresult: "0x8046001e (<unknown>)"  location: "<unknown>"  data: no] No traceback available
+1745232261627	Sync.RecordManager	DEBUG	Failed to import record: [Exception... "<no message>"  nsresult: "0x8046001e (<unknown>)"  location: "<unknown>"  data: no] No traceback available
+1745232261627	Sync.Service	DEBUG	Clearing cached meta record. metaModified is undefined, setting to 1744894556.21
+1745232261627	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent
+1745232261628	Sync.Resource	WARN	GET request to https://sync-1-us-west1-g.sync.services.mozilla.com/1.5/203041606/storage/meta/global failed: [Exception... "Component is not available"  nsresult: "0x80040111 (NS_ERROR_NOT_AVAILABLE)"  location: "JS frame :: resource://services-sync/resource.sys.mjs :: _doRequest :: line 172"  data: no] Stack trace: _doRequest()@resource://services-sync/resource.sys.mjs:172
+1745232261628	Sync.RecordManager	DEBUG	Failed to import record: [Exception... "Component is not available"  nsresult: "0x80040111 (NS_ERROR_NOT_AVAILABLE)"  location: "JS frame :: resource://services-sync/resource.sys.mjs :: _doRequest :: line 172"  data: no] Stack trace: _doRequest()@resource://services-sync/resource.sys.mjs:172
+1745232261628	Sync.Service	WARN	Unable to get meta/global. Failing remote setup.
+1745232261628	Sync.Service	WARN	Remote setup failed.
+1745232261628	Sync.ErrorHandler	ERROR	Sync encountered a login error
+1745232261628	Sync.SyncScheduler	DEBUG	Clearing sync triggers and the global score.
+1745232261629	Sync.SyncScheduler	DEBUG	Clearing sync triggers and the global score.
+1745232261629	Sync.Service	DEBUG	Exception calling WrappedLock: Error: Login failed: success.login(resource://services-sync/service.sys.mjs:1041:15) JS Stack trace: onNotify@service.sys.mjs:1041:15
+1745232261629	Sync.Service	DEBUG	Not syncing: login returned false.
+1745232261629	FirefoxAccounts	TRACE	not checking freshness of profile as it remains recent

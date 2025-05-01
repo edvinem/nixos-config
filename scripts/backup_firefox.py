@@ -6,7 +6,7 @@ import fnmatch
 
 HOME = Path("/home/elliot")
 SOURCE = HOME / ".mozilla"
-DEST = HOME / "nixos-config/dotfiles/firefox"
+DEST = HOME / "nixos-config/dotfiles/backups/firefox"
 
 EXCLUDES = [
     "cache2/*",

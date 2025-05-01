@@ -33,6 +33,17 @@ def extract_dominant_colors(image_path: Path, num_colors: int = 16) -> list:
 
     return sorted(colors, key=luminance)
 
+def generate_flavours_yaml(colors: list, output_path: Path)
+    print("🔨 Generating flavours...")
+    try:
+        subprocess.run(
+            ["flavours", "generate", f".#{output_path}"],
+            check=True
+        )
+        print("✅ System rebuild complete.")
+    except subprocess.CalledProcessError:
+        print("❌ Failed to rebuild system.")
+
 def generate_base16_yaml(colors: list, output_path: Path):
     base16 = {}
     for i, color in enumerate(colors[:16]):
@@ -88,6 +99,7 @@ if __name__ == "__main__":
         print(f"🌈 Generating theme for wallpaper: {wallpaper_path.name}")
         colors = extract_dominant_colors(wallpaper_path)
         generate_base16_yaml(colors, yaml_file)
+        generate_flavours_yaml(colors, yaml_file)
 
     base16_colors = load_base16_colors(yaml_file)
     print_colors(base16_colors)

@@ -10,7 +10,7 @@
 
     polarity = "dark";
     
-    targets.firefox.profileNames = [ "default" ];
+    targets.firefox.enable = false;
 
     fonts = {
       monospace = {
