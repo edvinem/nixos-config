@@ -10,6 +10,8 @@
 
     polarity = "dark";
     
+    targets.firefox.profileNames = [ "default" ];
+
     fonts = {
       monospace = {
         name = "JetBrainsMono Nerd Font";

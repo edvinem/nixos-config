@@ -14,6 +14,7 @@ from apps import firefox, hyprland, vscode
 THEME_DIR = Path.home() / "nixos-config/colors"
 DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
 HOSTS_DIR = Path.home() / "nixos-config/hosts"
+ROOT_DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
 
 def extract_dominant_colors(image_path: Path, num_colors: int = 8):
     image = Image.open(image_path).convert('RGB')
@@ -31,12 +32,25 @@ def rebuild_system(hostname):
     subprocess.run(["sudo", "nixos-rebuild", "switch", "--flake", f".#{hostname}"], check=True)
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print("Usage: apply_my_16_colors.py path/to/wallpaper.png hostname [--build] [--restart]")
+
+    if 2 < len(sys.argv) or len(sys.argv) > 3 :
+        print("Usage: apply_my_16_colors.py path/to/wallpaper.png [hostname-default-root]")
         sys.exit(1)
 
     wallpaper_path = Path(sys.argv[1]).resolve()
-    hostname = sys.argv[2]
+    hostname = "nvidiahost"
+
+    if len(sys.argv) > 2:
+        hostname = sys.argv[2]
+        print("HOSTNAME: ", hostname)
+
+
+    # Determine dotfiles directory
+    if hostname == "nvidiahost":
+        host_dotfiles_dir = ROOT_DOTFILES_DIR
+    else:
+        host_dotfiles_dir = HOSTS_DIR / hostname / "dotfiles"
+
     yaml_file = THEME_DIR / f"my{wallpaper_path.stem}.yaml"
     THEME_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -46,16 +60,13 @@ if __name__ == "__main__":
 
     base16_colors = load_base16_colors(yaml_file)
 
-    host_dotfiles_dir = HOSTS_DIR / hostname / "dotfiles"
-
     # Apply themes with optional host overrides
     firefox.apply(base16_colors, host_dotfiles_dir)
     hyprland.apply(base16_colors, wallpaper_path, host_dotfiles_dir)
     vscode.apply(base16_colors, host_dotfiles_dir)
 
-    if "--build" in sys.argv:
-        rebuild_system(hostname)
+    rebuild_system(hostname)
 
-    if "--restart" in sys.argv:
-        hyprland.restart()
-        firefox.restart()
+
+    hyprland.restart()
+    firefox.restart()
