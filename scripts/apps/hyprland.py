@@ -3,6 +3,7 @@ import subprocess
 import time
 
 SCRIPT_DIR = Path(__file__).parent.parent.resolve()
+WAL_DOTFILES_DIR = Path.home() / "nixos-config/"
 
 def format_color(hex_color: str, fmt: str, alpha: str = "ee") -> str:
     return f"rgba({hex_color}{alpha})" if fmt == "rgba" else f"#{hex_color}"
@@ -28,6 +29,7 @@ def apply(colors: dict, wallpaper_path: Path, host_dotfiles: Path):
 
     target_path.write_text("\n".join(new_lines) + "\n")
     print(f"✔ Updated Hyprland config: {target_path}")
+    wallpaper_path = WAL_DOTFILES_DIR / Path(wallpaper_path)
 
     update_hyprpaper_conf(wallpaper_path, host_dotfiles)
 

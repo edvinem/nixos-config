@@ -5,12 +5,36 @@
     enable = true;
     autoEnable = true;
 
-    image = ../wallpapers/my-neighbor-totoro-sunflowers;
-    base16Scheme = ../colors/flavours_my-neighbor-totoro-sunflowers;
+    image = ../wallpapers/purple-bomb.png;
+    base16Scheme = ../colors/flavours_purple-bomb.yaml;
 
     polarity = "dark";
 
-    targets.firefox.enable = false;
+    targets = {
+      #alacritty.enable = true;
+      firefox.enable = false;
+      btop.enable = true;
+      #dconf.enable = true;
+      fzf.enable = true;
+      gnome.enable = true;
+      #gnomeTerminal.enable = true;
+      gtk.enable = true;
+      helix.enable = true;
+      kitty.enable = true;
+      qt.enable = true;
+      rofi.enable = true;
+      starship.enable = true;
+      swaync.enable = true;
+      tmux.enable = true;
+      nixcord.enable = true;
+      cava.enable = true;
+      hyprland.enable = true;
+      vim.enable = true;
+      vscode.enable = true;
+      waybar.enable = true;
+      #xresources.enable = true;
+      #zathura.enable = true;
+    };
 
     fonts = {
       monospace = {

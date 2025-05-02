@@ -1,34 +1,34 @@
 :root {
-        --toolbar-bgcolor: #3b4039;
-        --lwt-accent-color: #e2af33;
-        --lwt-text-color: #f5ecc9;
-        --chrome-content-separator-color: #f5ecc9;
+        --toolbar-bgcolor: #f1ebf1;
+        --lwt-accent-color: #221f28;
+        --lwt-text-color: #17151c;
+        --chrome-content-separator-color: #17151c;
 
-        --tab-selected-bg: #e2af33;
-        --tab-inactive-bg: #84a791;
-        --tab-hover-bg: #e2d4ad;
-        --tab-text-color: #f5ecc9;
+        --tab-selected-bg: #221f28;
+        --tab-inactive-bg: #4b4850;
+        --tab-hover-bg: #1d1a22;
+        --tab-text-color: #17151c;
 
-        --urlbar-bg: #4e7c61;
-        --urlbar-text: #f5ecc9;
-        --autocomplete-bg: #3b4039;
-        --autocomplete-text: #f5ecc9;
+        --urlbar-bg: #9e9aa1;
+        --urlbar-text: #17151c;
+        --autocomplete-bg: #f1ebf1;
+        --autocomplete-text: #17151c;
 
-        --sidebar-bg: #3b4039;
-        --context-bg: #076678;
-        --context-text: #f5ecc9;
+        --sidebar-bg: #f1ebf1;
+        --context-bg: #c7c3c9;
+        --context-text: #17151c;
 
-        --button-hover-bg: #e2d4ad;
-        --button-active-bg: #98894b;
-        --close-button-fill: #f5ecc9;
+        --button-hover-bg: #1d1a22;
+        --button-active-bg: #757178;
+        --close-button-fill: #17151c;
 
-        --menubar-bgcolor: #3b4039;
-        --menubar-text-color: #f5ecc9;
-        --popup-bgcolor: #076678;
-        --popup-text-color: #f5ecc9;
-        --highlight-bgcolor: #4e7c61;
-        --highlight-text-color: #f5ecc9;
-        --disabled-text-color: #98894b;
+        --menubar-bgcolor: #f1ebf1;
+        --menubar-text-color: #17151c;
+        --popup-bgcolor: #c7c3c9;
+        --popup-text-color: #17151c;
+        --highlight-bgcolor: #9e9aa1;
+        --highlight-text-color: #17151c;
+        --disabled-text-color: #757178;
     }
 
     #navigator-toolbox {

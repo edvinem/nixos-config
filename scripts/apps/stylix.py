@@ -8,7 +8,7 @@ STYLIX_MODULE_PATH = Path.home() / "nixos-config/home/stylix.nix"
 
 def update_stylix_module(wallpaper_path: Path):
     stem = wallpaper_path.stem
-    base16_file = Path.home() / f"nixos-config/colors/flavours_{stem}.yaml"
+    base16_file = "../" + f"colors/flavours_{stem}.yaml"
 
     config_text = textwrap.dedent(f"""\
     {{ config, pkgs, ... }}:
@@ -18,12 +18,36 @@ def update_stylix_module(wallpaper_path: Path):
         enable = true;
         autoEnable = true;
 
-        image = {"../wallpapers/" + wallpaper_path.stem};
-        base16Scheme = {"../colors/" + base16_file.stem};
+        image = {"../" / Path(wallpaper_path)};
+        base16Scheme = {Path(base16_file)};
 
         polarity = "dark";
         
-        targets.firefox.enable = false;
+        targets = {{
+          #alacritty.enable = true;
+          firefox.enable = false;
+          btop.enable = true;
+          #dconf.enable = true;
+          fzf.enable = true;
+          gnome.enable = true;
+          #gnomeTerminal.enable = true;
+          gtk.enable = true;
+          helix.enable = true;
+          kitty.enable = true;
+          qt.enable = true;
+          rofi.enable = true;
+          starship.enable = true;
+          swaync.enable = true;
+          tmux.enable = true;
+          nixcord.enable = true;
+          cava.enable = true;
+          hyprland.enable = true;
+          vim.enable = true;
+          vscode.enable = true;
+          waybar.enable = true;
+          #xresources.enable = true;
+          #zathura.enable = true;
+        }};
 
         fonts = {{
           monospace = {{

@@ -8,22 +8,19 @@ from typing import Dict
 import numpy as np
 from PIL import Image
 from sklearn.cluster import KMeans  # type: ignore
+import shutil
 
-# Modular app theming
-from apps import firefox, hyprland, vscode
-
-# Define constants
+# Constants
 THEME_DIR = Path.home() / "nixos-config/colors"
 WALLPAPER_DIR = Path.home() / "nixos-config/wallpapers"
-DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
-FLAKE_HOST = "nvidiahost"
+FLAVOURS_YAML_SRC = Path.home() / ".local/share/flavours/base16/schemes/generated/generated.yaml"
 
 def extract_dominant_colors(image_path: Path, num_colors: int = 16) -> list:
     image = Image.open(image_path).convert('RGB')
     image = image.resize((100, 100))
     pixels = np.array(image).reshape(-1, 3)
 
-    kmeans = KMeans(n_clusters=num_colors, random_state=42)
+    kmeans = KMeans(n_clusters=num_colors, random_state=42, n_init='auto')
     kmeans.fit(pixels)
     colors = kmeans.cluster_centers_.astype(int)
 
@@ -33,53 +30,60 @@ def extract_dominant_colors(image_path: Path, num_colors: int = 16) -> list:
 
     return sorted(colors, key=luminance)
 
-def generate_flavours_yaml(colors: list, output_path: Path)
-    print("🔨 Generating flavours...")
+def generate_flavours_yaml(wallpaper_path: Path, output_path: Path):
+    print("🔨 Generating flavours YAML...")
     try:
         subprocess.run(
-            ["flavours", "generate", f".#{output_path}"],
+            ["flavours", "generate", "light", str(wallpaper_path)],
             check=True
         )
-        print("✅ System rebuild complete.")
-    except subprocess.CalledProcessError:
-        print("❌ Failed to rebuild system.")
+        if not FLAVOURS_YAML_SRC.exists():
+            raise FileNotFoundError("Expected flavours.yaml not found.")
+
+        shutil.copy(FLAVOURS_YAML_SRC, output_path)
+
+        # Strip first line (---)
+        with open(output_path, "r") as f:
+            lines = f.readlines()
+        with open(output_path, "w") as f:
+            f.writelines(lines[1:])
+
+        print(f"✅ Saved flavours YAML to: {output_path}")
+    except Exception as e:
+        print(f"❌ Failed to generate flavours YAML: {e}")
 
 def generate_base16_yaml(colors: list, output_path: Path):
-    base16 = {}
-    for i, color in enumerate(colors[:16]):
-        hex_color = ''.join(f'{c:02x}' for c in color)
-        base16[f'base{i:02X}'] = hex_color
+    if len(colors) != 16:
+        print(f"❌ Expected 16 colors, got {len(colors)}. Aborting.")
+        sys.exit(1)
+
+    base16 = {
+        f'base{i:02X}': ''.join(f'{c:02x}' for c in color)
+        for i, color in enumerate(colors)
+    }
 
     with open(output_path, 'w') as f:
         yaml.dump(base16, f)
     print(f"✅ Saved Base16 YAML to: {output_path}")
 
-def print_colors(base16: Dict[str, str]):
-    print("\n🎨 Theme colors:")
+def print_colors(title: str, base16: Dict[str, str]):
+    print(f"\n🎨 {title}")
     for name, hex_color in sorted(base16.items()):
+        if not name.startswith("base") or len(hex_color) != 6:
+            continue  # skip non-color keys or malformed entries
         r = int(hex_color[0:2], 16)
         g = int(hex_color[2:4], 16)
         b = int(hex_color[4:6], 16)
         print(f"\033[48;2;{r};{g};{b}m  \033[0m {name} #{hex_color}")
 
+
 def load_base16_colors(yaml_path: Path) -> dict:
     with open(yaml_path, 'r', encoding="utf-8") as f:
         return yaml.safe_load(f)
 
-def rebuild_system():
-    print("🔨 Rebuilding system...")
-    try:
-        subprocess.run(
-            ["sudo", "nixos-rebuild", "switch", "--flake", f".#{FLAKE_HOST}", "--show-trace"],
-            check=True
-        )
-        print("✅ System rebuild complete.")
-    except subprocess.CalledProcessError:
-        print("❌ Failed to rebuild system.")
-
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: apply_my_colors.py path/to/wallpaper.png [--build] [--restart]")
+        print("Usage: print_my_colors.py path/to/wallpaper.png")
         sys.exit(1)
 
     wallpaper_path = Path(sys.argv[1]).expanduser().resolve()
@@ -87,33 +91,25 @@ if __name__ == "__main__":
         print(f"🚫 Wallpaper file not found: {wallpaper_path}")
         sys.exit(1)
 
-    do_build = "--build" in sys.argv
-    do_restart = "--restart" in sys.argv
-
     THEME_DIR.mkdir(parents=True, exist_ok=True)
-    yaml_file = THEME_DIR / f"my16{wallpaper_path.stem}.yaml"
+    stem = wallpaper_path.stem
+    my_yaml_path = THEME_DIR / f"my_{stem}.yaml"
+    flavours_yaml_path = THEME_DIR / f"flavours_{stem}.yaml"
 
-    if yaml_file.exists():
-        print(f"💾 Using cached YAML theme: {yaml_file}")
-    else:
-        print(f"🌈 Generating theme for wallpaper: {wallpaper_path.name}")
+    if not my_yaml_path.exists():
+        print(f"🌈 Generating Base16 colors from wallpaper: {wallpaper_path.name}")
         colors = extract_dominant_colors(wallpaper_path)
-        generate_base16_yaml(colors, yaml_file)
-        generate_flavours_yaml(colors, yaml_file)
+        generate_base16_yaml(colors, my_yaml_path)
+    else:
+        print(f"💾 Using cached Base16 YAML: {my_yaml_path}")
 
-    base16_colors = load_base16_colors(yaml_file)
-    print_colors(base16_colors)
+    if not flavours_yaml_path.exists():
+        generate_flavours_yaml(wallpaper_path, flavours_yaml_path)
+    else:
+        print(f"💾 Using cached flavours YAML: {flavours_yaml_path}")
 
-    # Apply themes
-    firefox.apply(base16_colors)
-    hyprland.apply(base16_colors, wallpaper_path)
-    vscode.apply(base16_colors)
+    my_colors = load_base16_colors(my_yaml_path)
+    flavours_colors = load_base16_colors(flavours_yaml_path)
 
-    # Optionally rebuild the system
-    if do_build:
-        rebuild_system()
-
-    # Optionally restart apps
-    if do_restart:
-        hyprland.restart()
-        firefox.restart()
+    print_colors("My Extracted Base16 Colors", my_colors)
+    print_colors("Flavours-Generated Colors", flavours_colors)

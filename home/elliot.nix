@@ -14,6 +14,8 @@
       ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
       ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
       ".config/hypr/hyprcolors.conf".source =  ../dotfiles/hypr/hyprcolors.conf;
+      #".config/rofi/config.rasi".source = ../dotfiles/rofi/config.rasi;
+      #".config/rofi/theme.rasi".source = ../dotfiles/rofi/theme.rasi;
     };
 
     programs.git = {
@@ -22,12 +24,23 @@
       userEmail = "git@emarcusson.se";
     };
 
+    #programs.rofi = {
+    #  enable = true;
+    #  #theme = "../dotfiles/rofi/theme.rasi";
+    #};
+
     home.packages = with pkgs; [
       zoxide
       fzf
       zsh-powerlevel10k
-      wofi
+      rofi
       home-manager
+      spotify
+      vlc
+      steam
+      vencord
+      sops
+      loupe
     ];
   };
 

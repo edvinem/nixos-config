@@ -1,12 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    # elliot
-    spotify
-    vlc
-    steam
-    sops
-    loupe
+
 
     # Terminalverktyg
     wget
@@ -32,6 +27,7 @@
     traceroute
     tcpdump
     whois
+    sops
     dig
     
     # Audio/UI/Desktop

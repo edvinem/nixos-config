@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from sklearn.cluster import KMeans
-
-from apps import firefox, hyprland, vscode, stylix
+import shutil
+from apps import firefox, hyprland, vscode, stylix, rofi
 
 # Paths
 THEME_DIR = Path.home() / "nixos-config/colors"
@@ -17,40 +17,55 @@ HOSTS_DIR = Path.home() / "nixos-config/hosts"
 ROOT_DOTFILES_DIR = Path.home() / "nixos-config/dotfiles"
 WAL_DOTFILES_DIR = Path.home() / "nixos-config/wallpapers"
 
-def extract_dominant_colors(image_path: Path, num_colors: int = 8):
+def extract_dominant_colors(image_path: Path, num_colors: int = 16):
     image = Image.open(image_path).convert('RGB')
     pixels = np.array(image.resize((100, 100))).reshape(-1, 3)
-    colors = KMeans(n_clusters=num_colors, random_state=42).fit(pixels).cluster_centers_.astype(int)
-    return sorted(colors, key=lambda c: 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2])
+    kmeans = KMeans(n_clusters=num_colors, random_state=42, n_init='auto')
+    colors = kmeans.fit(pixels).cluster_centers_.astype(int)
+    return sorted(colors, key=lambda c: 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2])  # sort by brightness
 
-def generate_flavours_yaml(wallpaper_path: Path) -> Path:
-    print("🔨 Generating flavours...")
-
+def generate_flavours_yaml(wallpaper_path):
     theme_name = wallpaper_path.stem
+    source_path = Path.home() / ".local/share/flavours/base16/schemes/generated/generated.yaml"
     output_path = THEME_DIR / f"flavours_{theme_name}.yaml"
-    wallpaper_path = WAL_DOTFILES_DIR / wallpaper_path
+
+    print("Copying generated YAML from:", source_path)
+
     try:
-        print(wallpaper_path)
         subprocess.run(
-            ["flavours", "generate", "light", f".#{wallpaper_path}"],
+            ["flavours", "generate", "light", str(wallpaper_path)],
             check=True
         )
 
-        # Strip first line from YAML
+        if not source_path.exists():
+            raise FileNotFoundError(f"Expected file not found: {source_path}")
+
+        shutil.copy(source_path, output_path)
+
+        # Strip first line (---)
         with open(output_path, "r") as f:
             lines = f.readlines()
         with open(output_path, "w") as f:
             f.writelines(lines[1:])
 
-        print(f"✅ Flavours YAML generated: {output_path}")
-        return output_path
-
+        print(f"✅ Generated theme copied to {output_path}")
     except subprocess.CalledProcessError:
         print("❌ Failed to generate flavours YAML.")
-        return None
+    except FileNotFoundError as e:
+        print(f"❌ {e}")
 
 def generate_base16_yaml(colors, output_path):
-    yaml.dump({f'base{i:02X}': ''.join(f'{c:02x}' for c in color) for i, color in enumerate(colors)}, open(output_path, 'w'))
+    if len(colors) != 16:
+        print(f"❌ Expected 16 colors, got {len(colors)}. Aborting.")
+        sys.exit(1)
+
+    base16 = {
+        f'base{i:02X}': ''.join(f'{c:02x}' for c in color)
+        for i, color in enumerate(colors)
+    }
+
+    with open(output_path, 'w') as f:
+        yaml.dump(base16, f)
 
 def load_base16_colors(yaml_path):
     return yaml.safe_load(open(yaml_path))
@@ -63,7 +78,8 @@ if __name__ == "__main__":
         print("Usage: apply_my_16_colors.py path/to/wallpaper.png [hostname-default-nvidiahost]")
         sys.exit(1)
 
-    wallpaper_path = Path(sys.argv[1]).resolve()
+    wallpaper_path = Path(sys.argv[1])
+    print("First: ", wallpaper_path.stem)
     hostname = "nvidiahost"
 
     if len(sys.argv) == 3:
@@ -79,22 +95,36 @@ if __name__ == "__main__":
     THEME_DIR.mkdir(parents=True, exist_ok=True)
 
     stem = wallpaper_path.stem
-    yaml_file = THEME_DIR / f"my{stem}.yaml"
+    yaml_file = THEME_DIR / f"my_{stem}.yaml"
     flavours_file = THEME_DIR / f"flavours_{stem}.yaml"
 
     if not yaml_file.exists():
-        colors = extract_dominant_colors(wallpaper_path)
+        colors = extract_dominant_colors(wallpaper_path, num_colors=16)
+        if len(colors) != 16:
+            print(f"❌ Expected 16 colors, got {len(colors)}. Aborting.")
+            sys.exit(1)
         generate_base16_yaml(colors, yaml_file)
+        subprocess.run(
+            ["git", "add", "."],
+            check=True
+        )
+
 
     if not flavours_file.exists():
         generate_flavours_yaml(wallpaper_path)
+        subprocess.run(
+            ["git", "add", "."],
+            check=True
+        )
 
     base16_colors = load_base16_colors(yaml_file)
+    flavour_colors = load_base16_colors(flavours_file)
 
-    firefox.apply(base16_colors, host_dotfiles_dir)
+    firefox.apply(flavour_colors, host_dotfiles_dir)
     hyprland.apply(base16_colors, wallpaper_path, host_dotfiles_dir)
     vscode.apply(base16_colors, host_dotfiles_dir)
     stylix.update_stylix_module(wallpaper_path)
+    rofi.apply(base16_colors, host_dotfiles_dir)
 
     rebuild_system(hostname)
 
