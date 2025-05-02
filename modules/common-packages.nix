@@ -1,8 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-
-
+    
     # Terminalverktyg
     wget
     curl

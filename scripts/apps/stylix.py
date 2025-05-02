@@ -33,7 +33,7 @@ def update_stylix_module(wallpaper_path: Path):
           #gnomeTerminal.enable = true;
           gtk.enable = true;
           helix.enable = true;
-          kitty.enable = true;
+          #kitty.enable = true;
           qt.enable = true;
           rofi.enable = true;
           starship.enable = true;
