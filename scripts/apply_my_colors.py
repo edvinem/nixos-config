@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from sklearn.cluster import KMeans
 import shutil
-from apps import firefox, hyprland, vscode, stylix, rofi, kitty
+from apps import firefox, hyprland, vscode, stylix, rofi, kitty, waybar
 
 # Paths
 THEME_DIR = Path.home() / "nixos-config/colors"
@@ -126,6 +126,7 @@ if __name__ == "__main__":
     stylix.update_stylix_module(wallpaper_path)
     rofi.apply(base16_colors, host_dotfiles_dir)
     kitty.apply(base16_colors, host_dotfiles_dir)
+    waybar.apply(base16_colors, host_dotfiles_dir)
 
     rebuild_system(hostname)
 
