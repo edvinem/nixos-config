@@ -11,16 +11,14 @@
     polarity = "dark";
 
     targets = {
-      #alacritty.enable = true;
+      alacritty.enable = true;
       firefox.enable = false;
       btop.enable = true;
-      #dconf.enable = true;
       fzf.enable = true;
       gnome.enable = true;
-      #gnomeTerminal.enable = true;
       gtk.enable = true;
       helix.enable = true;
-      kitty.enable = true;
+      kitty.enable = false;
       qt.enable = true;
       rofi.enable = true;
       starship.enable = true;
@@ -32,8 +30,6 @@
       vim.enable = true;
       vscode.enable = true;
       waybar.enable = true;
-      #xresources.enable = true;
-      #zathura.enable = true;
     };
 
     fonts = {

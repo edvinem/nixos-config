@@ -13,13 +13,14 @@
 }
 
 window {
-    width: 700;
+    width: 40%;
     orientation: horizontal;
     location: center;
     anchor: center;
     transparency: "screenshot";
     border-color: @transparent;   
     border: 0px;
+    fullscreen: false;
     border-radius: 6px;
     spacing: 0;
     children: [ mainbox ];

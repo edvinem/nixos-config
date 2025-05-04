@@ -20,4 +20,11 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  #environment.variables = {
+  #  QT_QPA_PLATFORMTHEME = "qt6ct";
+  #  QT_STYLE_OVERRIDE = "kvantum";
+  #  KVANTUM_THEME = "Fluent-Dark";
+  #  QT_PLUGIN_PATH = "${pkgs.qt6Packages.qtstyleplugin-kvantum}/lib/qt-6/plugins";
+  #};
+
 }

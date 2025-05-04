@@ -3,8 +3,8 @@ import subprocess
 import time
 
 def apply(colors: dict, host_dotfiles: Path):
-    default_dir = Path.home() / "nixos-config/dotfiles/firefox/default/chrome"
-    chrome_dir = host_dotfiles / "firefox/default/chrome"
+    default_dir = Path.home() / "nixos-config/dotfiles/firefox/kww4ax8k.default/chrome"
+    chrome_dir = host_dotfiles / "firefox/kww4ax8k.default/chrome"
 
     firefox_chrome_dir = chrome_dir if chrome_dir.exists() else default_dir
     firefox_chrome_dir.mkdir(parents=True, exist_ok=True)
@@ -14,37 +14,42 @@ def apply(colors: dict, host_dotfiles: Path):
         return colors.get(c, fallback)
 
     css = f"""
+    * {{
+    font-family: "JetBrainsMono Nerd Font", monospace !important;
+    font-size: 12px !important;
+    }}
+
     :root {{
         --toolbar-bgcolor: #{get('base00')};
-        --lwt-accent-color: #{get('base05')};
-        --lwt-text-color: #{get('base07')};
-        --chrome-content-separator-color: #{get('base07')};
+        --lwt-accent-color: #{get('base0F')};
+        --lwt-text-color: #{get('base0F')};
+        --chrome-content-separator-color: #{get('base00')};
 
-        --tab-selected-bg: #{get('base05')};
-        --tab-inactive-bg: #{get('base04')};
-        --tab-hover-bg: #{get('base06')};
-        --tab-text-color: #{get('base07')};
+        --tab-selected-bg: #{get('base02')};
+        --tab-inactive-bg: #{get('base01')};
+        --tab-hover-bg: #{get('base03')};
+        --tab-text-color: #{get('base0F')};
 
-        --urlbar-bg: #{get('base02')};
-        --urlbar-text: #{get('base07')};
-        --autocomplete-bg: #{get('base00')};
-        --autocomplete-text: #{get('base07')};
+        --urlbar-bg: #{get('base00')};
+        --urlbar-text: #{get('base0F')};
+        --autocomplete-bg: #{get('base01')};
+        --autocomplete-text: #{get('base0F')};
 
         --sidebar-bg: #{get('base00')};
         --context-bg: #{get('base01')};
-        --context-text: #{get('base07')};
+        --context-text: #{get('base0F')};
 
-        --button-hover-bg: #{get('base06')};
+        --button-hover-bg: #{get('base00')};
         --button-active-bg: #{get('base03')};
-        --close-button-fill: #{get('base07')};
+        --close-button-fill: #{get('base0F')};
 
         --menubar-bgcolor: #{get('base00')};
-        --menubar-text-color: #{get('base07')};
-        --popup-bgcolor: #{get('base01')};
-        --popup-text-color: #{get('base07')};
-        --highlight-bgcolor: #{get('base02')};
-        --highlight-text-color: #{get('base07')};
-        --disabled-text-color: #{get('base03')};
+        --menubar-text-color: #{get('base0F')};
+        --popup-bgcolor: #{get('base00')};
+        --popup-text-color: #{get('base0F')};
+        --highlight-bgcolor: #{get('base03')};
+        --highlight-text-color: #{get('base0F')};
+        --disabled-text-color: #{get('base0F')};
     }}
 
     #navigator-toolbox {{

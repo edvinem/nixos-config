@@ -6,7 +6,7 @@ def apply(base16_colors: dict, host_dotfiles_dir: Path):
     rofi_config_dir.mkdir(parents=True, exist_ok=True)
 
     # Write config.rasi
-    theme_rasi = rofi_config_dir / "theme.rasi"
+    theme_rasi = rofi_config_dir / "custom.rasi"
     with open(theme_rasi, "w") as f:
         f.write(f"""
 * {{
@@ -23,13 +23,14 @@ def apply(base16_colors: dict, host_dotfiles_dir: Path):
 }}
 
 window {{
-    width: 700;
+    width: 40%;
     orientation: horizontal;
     location: center;
     anchor: center;
     transparency: "screenshot";
     border-color: @transparent;   
     border: 0px;
+    fullscreen: false;
     border-radius: 6px;
     spacing: 0;
     children: [ mainbox ];
@@ -160,7 +161,7 @@ configuration {
     kb-move-char-forward: "Control+f";
     kb-mode-complete: "Control+o";
 }
-@theme "theme.rasi"
+@theme "custom.rasi"
 """)
 
     print("✅ Rofi theme updated at ", host_dotfiles_dir)

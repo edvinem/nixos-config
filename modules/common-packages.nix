@@ -19,6 +19,11 @@
     gdu
     rsync
 
+    # screenshot
+    grim
+    swappy
+    slurp
+
     # Nätverk/övervakning
     nmap
     mtr
@@ -29,7 +34,7 @@
     sops
     dig
     
-    # Audio/UI/Desktop
+    # Audio/UI/De  sktop
     pavucontrol
     alsa-utils
     brightnessctl         # kontroll av ljusstyrka
@@ -42,6 +47,8 @@
     kdePackages.kio-extras #extra protocols support (sftp, fish and more)
 
     # Dev
+    age
+    ssh-to-age
     git
     vscode
     helix                 # snabb terminalbaserad editor
@@ -54,7 +61,6 @@
     hellwal
     flavours
     nsxiv
-
 
     # Python 3
     (python3.withPackages (ps: with ps; [

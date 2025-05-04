@@ -8,6 +8,7 @@
     enableCompletion = true;
     sessionVariables = {
       PATH = "${config.home.profileDirectory}/bin:$PATH";
+      SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     };
     initContent = ''
       # Zinit install if missing
