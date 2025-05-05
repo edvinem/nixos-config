@@ -12,18 +12,22 @@ def apply(base16_colors: dict, host_dotfiles_dir: Path):
 
     # Mapping from template variable to base16 color
     color_map = {
-        "claret": base16_colors["base0B"],
-        "old_rose": base16_colors["base08"],
-        "taupe_gray": base16_colors["base05"],
-        "dim_gray": base16_colors["base03"],
-        "gunmetal": base16_colors["base01"],
-        "rich_black": base16_colors["base00"]
+        "workspace_bg": base16_colors["base00"],              # general module background
+        "workspace_active_bg": base16_colors["base00"],       # active workspace
+        "workspace_focused_bg": base16_colors["base00"],      # focused workspace
+        "hover_fg": base16_colors["base0C"],                  # hover text
+        "module_bg": base16_colors["base00"],                 # reused for modules
+        "media_playing_bg": base16_colors["base00"],          # mpris playing
+        "text": base16_colors["base0C"]
     }
+
 
     content = template_file.read_text()
 
     for name, hex_value in color_map.items():
         content = re.sub(f"__{name}__", f"#{hex_value}", content)
 
+    output_file.write_text(content)
+    output_file = Path.home() / ".config/waybar/style.css"
     output_file.write_text(content)
     print("✅ Waybar theme generated at", output_file)

@@ -16,7 +16,9 @@
       ".config/hypr/hyprcolors.conf".source =  ../dotfiles/hypr/hyprcolors.conf;
       ".config/rofi/custom.rasi".source = ../dotfiles/rofi/custom.rasi;
       ".config/waybar/config".source =  ../dotfiles/waybar/config;
-      ".config/waybar/style.css".source = ../dotfiles/waybar/style.css;
+      #".config/waybar/style.css".source = ../dotfiles/waybar/style.css;
+      ".config/waybar/style.css.template".source = ../dotfiles/waybar/style.css.template;
+
     };
 
     programs.git = {
