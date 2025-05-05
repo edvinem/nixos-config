@@ -30,6 +30,8 @@
       vim.enable = true;
       vscode.enable = true;
       waybar.enable = true;
+      spotify-player.enable = true;
+      vesktop.enable = true;
     };
 
     fonts = {

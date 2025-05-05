@@ -43,6 +43,8 @@ def update_stylix_module(wallpaper_path: Path):
           vim.enable = true;
           vscode.enable = true;
           waybar.enable = true;
+          spotify-player.enable = true;
+          vesktop.enable = true;
         }};
 
         fonts = {{

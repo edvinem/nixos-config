@@ -1,9 +1,9 @@
-// -*- mode: jsonc -*-
 [{
     "output": ["DP-3"],
     "height": 30,
     "spacing": 3,
     "modules-left": [
+        "custom/network",
         "hyprland/workspaces",
         "wlr/taskbar"
     ],
@@ -42,6 +42,14 @@
             "org.qbittorrent.qBittorrent": "qBittorrent"
         }
     },
+    "custom/network": {
+        "format": "🌐 {output}",
+        "interval": 10,
+        "exec": "ip -o -f inet addr show | awk '/scope global/ {print $2 \" \" $4}' | paste -sd ' | ' -",
+        "tooltip": true,
+        "return-type": "text",
+        "on-click": "kitty sh -c 'ip a; read'"
+    },
     "hyprland/windows": {
         "format": "{title}",
         "max-length": 40,
@@ -70,9 +78,9 @@
         "interval": 1,
         "dynamic-len": 40,
         "status-icons": {
-            "playing": "▶",
-            "paused": "⏸",
-            "stopped": ""
+            "playing": " ▶",
+            "paused": " ⏸",
+            "stopped": " "
         },
         "dynamic-order": ["title", "artist"],
         "player": "spotify"
@@ -113,7 +121,8 @@
         "icon-size": 20,
         "on-click": "activate",
         "on-click-right": "minimize",
-        "format": "{icon}"
+        "format": "{icon}",
+        "show-empty": false
     },
     "temperature": {
         "critical-threshold": 80,

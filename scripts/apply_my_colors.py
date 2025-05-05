@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from sklearn.cluster import KMeans
 import shutil
-from apps import firefox, hyprland, vscode, stylix, rofi, kitty, waybar
+from apps import firefox, hyprland, vscode, stylix, rofi, kitty, waybar, vesktop
 
 # Paths
 THEME_DIR = Path.home() / "nixos-config/colors"
@@ -127,6 +127,7 @@ if __name__ == "__main__":
     rofi.apply(base16_colors, host_dotfiles_dir)
     kitty.apply(base16_colors, host_dotfiles_dir)
     waybar.apply(base16_colors, host_dotfiles_dir)
+    vesktop.apply(base16_colors, host_dotfiles_dir)
 
     rebuild_system(hostname)
 
