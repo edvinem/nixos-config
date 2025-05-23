@@ -1,3 +1,9 @@
+# CONFIG
+1. Try stylix lenovo. Enable all.
+2. Fix dotfiles after confirming selection
+3. Move hyprland / All desk env programs -> elliot.nix / programs.nix
+4. Fix autologin, Hyprland boot when logged in, always when autologin on. 
+# SEC
 Use a good firewall.
 
 Use SElinux or apparmor

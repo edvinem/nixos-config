@@ -20,6 +20,8 @@
       helix.enable = true;
       kitty.enable = false;
       qt.enable = true;
+      kde.enable = true;
+      yazi.enable = true;
       rofi.enable = true;
       starship.enable = true;
       swaync.enable = true;

@@ -13,7 +13,6 @@
       ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
       ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
       ".config/hypr/hyprcolors.conf".source =  ../dotfiles/hypr/hyprcolors.conf;
-      ".config/rofi/config.rasi".source = ../dotfiles/rofi/config.rasi;
       ".config/waybar/config".source =  ../dotfiles/waybar/config;
     };
 
@@ -21,6 +20,16 @@
       enable = true;
       userName = "Elliot Marcusson";
       userEmail = "git@emarcusson.se";
+    };
+
+    programs.vscode = {
+      enable = true;
+      package = pkgs.vscode;
+    };
+
+    programs.yazi = {
+      enable = true;
+      package = pkgs.yazi;
     };
 
     programs.rofi = {
@@ -62,6 +71,7 @@
       discord
       waybar
       vesktop
+      yazi
       tor-browser-bundle-bin
     ];
 
