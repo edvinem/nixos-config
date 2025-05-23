@@ -66,6 +66,7 @@
       discord
       waybar
       vesktop
+      tor-browser-bundle-bin
     ];
 
   };
