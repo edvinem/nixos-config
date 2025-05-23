@@ -11,7 +11,6 @@
       ".config/waybar/config".source =  ../../dotfiles/waybar/config;
       ".config/waybar/style.css.template".source = ../../dotfiles/waybar/style.css.template;
       ".config/vesktop/Base16.theme.css".source = ../../dotfiles/vesktop/Base16.theme.css;
-
     };
 
 }

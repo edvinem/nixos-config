@@ -7,7 +7,16 @@
     home.stateVersion = "23.11";
 
     programs.home-manager.enable = true;
-    
+
+    home.file = {
+      ".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
+      ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
+      ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
+      ".config/hypr/hyprcolors.conf".source =  ../dotfiles/hypr/hyprcolors.conf;
+      ".config/rofi/config.rasi".source = ../dotfiles/rofi/config.rasi;
+      ".config/waybar/config".source =  ../dotfiles/waybar/config;
+    };
+
     programs.git = {
       enable = true;
       userName = "Elliot Marcusson";
@@ -60,9 +69,12 @@
 
   imports =
     let
-      hostImports = if hostname == "lenovo" then [
-        ./hosts/lenovo.nix
-      ] else [];
+      hostImports =
+        if hostname == "lenovo" then [
+          ./hosts/lenovo.nix
+        ] else if hostname == "nvidiahost" then [
+          ./hosts/nvidiahost.nix
+        ] else [];
     in [
       ./zsh.nix
       ./kitty.nix
@@ -71,4 +83,5 @@
       ./dolphin.nix
       ./hyprland.nix
     ] ++ hostImports;
-}
+
+  }
