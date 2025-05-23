@@ -6,10 +6,19 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+
     sessionVariables = {
       PATH = "${config.home.profileDirectory}/bin:$PATH";
       SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     };
+
+    profileExtra = ''
+      # Autostart Hyprland only on tty1 and only if not already running
+      if [[ -z $DISPLAY && $(tty) == /dev/tty1 && -x "$(command -v Hyprland)" ]]; then
+        exec Hyprland
+      fi
+    '';
+
     initContent = ''
       # Zinit install if missing
       if [[ ! -f ~/.zinit/bin/zinit.zsh ]]; then
