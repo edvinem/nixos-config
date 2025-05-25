@@ -32,22 +32,6 @@
       package = pkgs.yazi;
     };
 
-    programs.redshift = {
-      enable = true;
-      settings = {
-        redshift = {
-          temp-day = 5500;
-          temp-night = 3500;
-        };
-        location = {
-          provider = "manual";
-          latitude = "59.3";
-          longitude = "18.0";
-        };
-      };
-    };
-
-
     programs.rofi = {
       enable = true;
       extraConfig = {
@@ -87,7 +71,6 @@
       discord
       waybar
       vesktop
-      redshift
       yazi
       tor-browser-bundle-bin
     ];

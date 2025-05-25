@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   environment.systemPackages = with pkgs; [
-    
+    redshift
+
     # Terminalverktyg
     wget
     curl
@@ -61,7 +62,7 @@
     hellwal
     flavours
     nsxiv
-
+    
     # Python 3
     (python3.withPackages (ps: with ps; [
       pyyaml
@@ -73,4 +74,5 @@
       pillow
     ]))
   ];
+
 }
