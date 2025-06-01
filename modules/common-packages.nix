@@ -2,6 +2,8 @@
 {
   environment.systemPackages = with pkgs; [
     redshift
+    mediainfo
+    ffmpeg
 
     # Terminalverktyg
     wget
