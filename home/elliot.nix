@@ -82,9 +82,9 @@
       hostImports =
         if hostname == "lenovo" then [
           ./hosts/lenovo.nix
-        ] else if hostname == "nvidiahost" then [
-          ./hosts/nvidiahost.nix
-        ] else [];
+        ] else [
+          ./hosts/raedonhost.nix
+        ];
     in [
       ./zsh.nix
       ./kitty.nix

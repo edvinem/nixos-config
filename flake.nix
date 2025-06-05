@@ -57,11 +57,11 @@
           ];
         };
 
-        nvidiahost = nixpkgs.lib.nixosSystem {
+        raedonhost = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = myCommonModules ++ [
             ./home/auth/auto-login-elliot.nix
-            ./hosts/nvidiahost/configuration.nix
+            ./hosts/raedonhost/configuration.nix
             {
               home-manager.useUserPackages = true;
               home-manager.useGlobalPkgs = true;
@@ -69,7 +69,7 @@
               home-manager.users.elliot = import ./home/elliot.nix {
                 inherit pkgs lib;
                 hmLib = home-manager.lib;
-                hostname = "nvidiahost";
+                hostname = "raedonhost";
               };            }
           ];
         };

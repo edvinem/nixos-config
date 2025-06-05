@@ -14,7 +14,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Hostname
-  networking.hostName = "nvidiahost";
+  networking.hostName = "raedonhost";
  
   programs.zsh.enable = true;
 
