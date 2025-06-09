@@ -9,6 +9,7 @@
     programs.home-manager.enable = true;
 
     home.file = {
+      #".config/Code/User/settings.json".source = lib.mkForce ../../dotfiles/Code/User/settings.json;
       ".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
       ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
       ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
@@ -25,12 +26,32 @@
     programs.vscode = {
       enable = true;
       package = pkgs.vscode;
+
+      userSettings = {
+        "workbench.colorTheme" = "Stylix";
+        "editor.minimap.enabled" = false;
+        "explorer.confirmDelete" = false;
+      };
     };
 
     programs.yazi = {
       enable = true;
       package = pkgs.yazi;
     };
+
+    programs.btop = {
+      enable = true;
+    };
+
+    programs.fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
+    programs.vesktop = {
+      enable = true;
+    };
+
 
     programs.rofi = {
       enable = true;
@@ -62,14 +83,15 @@
     home.packages = with pkgs; [
       zoxide
       fzf
+      qt6ct
       zsh-powerlevel10k
       wofi
       home-manager
       vlc
       spotify
-      spotify-player
       discord
       waybar
+      helix
       vesktop
       yazi
       tor-browser-bundle-bin
@@ -83,14 +105,10 @@
         if hostname == "lenovo" then [
           ./hosts/lenovo.nix
         ] else [
-          ./hosts/raedonhost.nix
         ];
     in [
       ./zsh.nix
-      ./kitty.nix
       ./stylix.nix
-      ./firefox.nix
-      ./dolphin.nix
       ./hyprland.nix
     ] ++ hostImports;
 

@@ -21,10 +21,16 @@
         type filter hook input priority 0;
         policy drop;
 
+
+        # Loopback and established
         iif "lo" accept
         ct state established,related accept
+
+        # Ping
         ip protocol icmp accept
-        tcp dport 22 accept # SSH
+
+        # Ssh
+        # tcp dport 22 accept
 
         counter log prefix "nftables-input-drop: " flags all
         drop
@@ -45,6 +51,9 @@
         oif "lo" accept
         ct state established,related accept
 
+        # ICMP (t.ex. ping)
+        ip protocol icmp accept 
+  
         # Allow DNS
         udp dport 53 accept
         tcp dport 53 accept
@@ -59,7 +68,7 @@
         tcp dport 22 accept  
 
         # Log
-        counter log prefix "nftables-output-drop: " flags all
+        #counter log prefix "nftables-output-drop: " flags all
         drop
       }
     }

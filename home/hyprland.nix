@@ -7,11 +7,7 @@
       XDG_CURRENT_DESKTOP = "Hyprland";
       NIXOS_OZONE_WL = "1";
     };
-
-    home.file.".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
-    home.file.".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
-    home.file.".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
-
+    
     systemd.user.services.hyprpaper = {
       Unit = {
         Description = "Hyprpaper wallpaper service";

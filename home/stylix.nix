@@ -1,6 +1,46 @@
 { config, pkgs, ... }:
 
 {
+  home.file.".mozilla/firefox/profiles.ini" = {
+    source = ../dotfiles/firefox/profiles.ini;
+    force = true;
+  };
+  programs.firefox.enable = true;
+  programs.kitty = {
+    enable = true;
+    extraConfig = ''
+      font_size 10.0
+    '';
+
+    settings = {
+
+      enable_audio_bell = "no";
+      remember_window_size = "no";
+      window_margin_width = "10";
+      confirm_os_window_close = "0";
+
+      shell_integration = "disabled";
+      editor = "nvim";
+      allow_remote_control = "no";
+      disable_ligatures = "never";
+
+      kitty_mod = "ctrl+shift";
+    };
+
+    keybindings = {
+      "kitty_mod+c" = "copy_to_clipboard";
+      "ctrl+v" = "paste_from_clipboard";
+      "kitty_mod+q" = "close_window";
+      "kitty_mod+d" = "next_window";
+      "kitty_mod+a" = "previous_window";
+      "kitty_mod+w" = "move_window_forward";
+      "kitty_mod+s" = "move_window_backward";
+      "kitty_mod+z" = "new_tab";
+      "kitty_mod+x" = "close_tab";
+    };
+  };
+
+
   stylix = {
     enable = true;
     autoEnable = true;

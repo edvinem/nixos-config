@@ -13,18 +13,15 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Hostname
+  # Hostname and Networking
   networking.hostName = "raedonhost";
- 
+  networking.defaultGateway = { 
+    address = "192.168.1.1";
+    interface = "enp22s0";
+  };
+
+
   programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;
-
-  #environment.variables = {
-  #  QT_QPA_PLATFORMTHEME = "qt6ct";
-  #  QT_STYLE_OVERRIDE = "kvantum";
-  #  KVANTUM_THEME = "Fluent-Dark";
-  #  QT_PLUGIN_PATH = "${pkgs.qt6Packages.qtstyleplugin-kvantum}/lib/qt-6/plugins";
-  #};
-
 }
