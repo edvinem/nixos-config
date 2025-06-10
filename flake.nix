@@ -35,6 +35,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+
+    sops-nix.url = "github:Mic92/sops-nix";
+
     deploy-rs = {
       url = "github:serokell/deploy-rs";
       inputs = {
@@ -232,12 +235,6 @@
   outputs = inputs @ { flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" "aarch64-linux" ];
-
       imports = [ ./flake-parts ];
-
-      flake = {
-        nixosConfigurations = import ./hosts { inherit inputs; };
-        homeConfigurations.elliot = import ./home/elliot.nix;
-      };
     };
 }

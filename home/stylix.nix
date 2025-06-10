@@ -1,10 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  home.file.".mozilla/firefox/profiles.ini" = {
-    source = ../dotfiles/firefox/profiles.ini;
-    force = true;
-  };
+  #home.file.".mozilla/firefox/profiles.ini" = {
+  #  source = ../dotfiles/firefox/profiles.ini;
+  #  force = true;
+  #};
   programs.firefox.enable = true;
   programs.kitty = {
     enable = true;
@@ -51,8 +51,14 @@
     polarity = "dark";
 
     targets = {
+      firefox = {
+        enable = true;
+        profileNames = [ "kww4ax8k.default" ];
+        colorTheme.enable = true;
+        firefoxGnomeTheme.enable = true;
+      };
+
       alacritty.enable = true;
-      firefox.enable = false;
       btop.enable = true;
       fzf.enable = true;
       gnome.enable = true;

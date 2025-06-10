@@ -1,68 +1,79 @@
-{ inputs, config, lib, ... }:
+{ inputs, lib, ... }:
 
 {
   systems = [ "x86_64-linux" "aarch64-linux" ];
 
-  imports = [];
-
   flake = {
     nixosConfigurations = {
-      lenovo = lib.nixosSystem {
+      lenovo = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
-          ./hosts/lenovo/configuration.nix
-          ./modules/defaults
+        modules =
+          [
+            ../hosts/lenovo/configuration.nix
 
-          inputs.home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          inputs.sops-nix.nixosModules.sops
+            # Externa moduler
+            inputs.home-manager.nixosModules.home-manager
+            inputs.stylix.nixosModules.stylix
+            inputs.sops-nix.nixosModules.sops
 
-          {
-            home-manager.useUserPackages = true;
-            home-manager.useGlobalPkgs = true;
-            home-manager.backupFileExtension = "backup";
-            home-manager.users.elliot = import ../home/elliot.nix {
-              pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-              lib = inputs.nixpkgs.lib;
-              hmLib = inputs.home-manager.lib;
-              hostname = "lenovo";
-            };
-          }
-        ] ++ (builtins.attrValues (lib.evalModules {
-          modules = builtins.map (path: import path) (lib.filesystem.listFiles ./modules);
-        })).config.modules;
+            # Home Manager
+            {
+              home-manager.useUserPackages = true;
+              home-manager.useGlobalPkgs = true;
+              home-manager.backupFileExtension = "backup";
+              home-manager.users.elliot = import ../home/elliot.nix {
+                pkgs = import inputs.nixpkgs {
+                  system = "x86_64-linux";
+                  config.allowUnfree = true;
+                };
+                lib = inputs.nixpkgs.lib;
+                hmLib = inputs.home-manager.lib;
+                hostname = "lenovo";
+              };
+            }
+          ]
+          ++ builtins.map (path: import (../modules/default + "/${path}"))
+               (builtins.filter (f: lib.hasSuffix ".nix" f)
+                 (builtins.attrNames (builtins.readDir ../modules/default)));
       };
 
-      raedonhost = lib.nixosSystem {
+      raedonhost = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
-          ./home/auth/auto-login-elliot.nix
-          ./hosts/raedonhost/configuration.nix
-          ./modules/defaults
+        modules =
+          [
+            ../home/auth/auto-login-elliot.nix
+            ../hosts/raedonhost/configuration.nix
 
-          inputs.home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          inputs.sops-nix.nixosModules.sops
+            inputs.home-manager.nixosModules.home-manager
+            inputs.stylix.nixosModules.stylix
+            inputs.sops-nix.nixosModules.sops
 
-          {
-            home-manager.useUserPackages = true;
-            home-manager.useGlobalPkgs = true;
-            home-manager.backupFileExtension = "backup";
-            home-manager.users.elliot = import ../home/elliot.nix {
-              pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-              lib = inputs.nixpkgs.lib;
-              hmLib = inputs.home-manager.lib;
-              hostname = "raedonhost";
-            };
-          }
-        ] ++ (builtins.attrValues (lib.evalModules {
-          modules = builtins.map (path: import path) (lib.filesystem.listFiles ./modules/defaults);
-        })).config.modules;
+            {
+              home-manager.useUserPackages = true;
+              home-manager.useGlobalPkgs = true;
+              home-manager.backupFileExtension = "backup";
+              home-manager.users.elliot = import ../home/elliot.nix {
+                pkgs = import inputs.nixpkgs {
+                  system = "x86_64-linux";
+                  config.allowUnfree = true;
+                };
+                lib = inputs.nixpkgs.lib;
+                hmLib = inputs.home-manager.lib;
+                hostname = "raedonhost";
+              };
+            }
+          ]
+          ++ builtins.map (path: import (../modules/default + "/${path}"))
+               (builtins.filter (f: lib.hasSuffix ".nix" f)
+                 (builtins.attrNames (builtins.readDir ../modules/default)));
       };
     };
 
     homeConfigurations.elliot = import ../home/elliot.nix {
-      pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+      pkgs = import inputs.nixpkgs {
+        system = "x86_64-linux";
+        config.allowUnfree = true;
+      };
       lib = inputs.nixpkgs.lib;
       hmLib = inputs.home-manager.lib;
       hostname = "generic";
@@ -70,6 +81,9 @@
   };
 
   perSystem = { pkgs, ... }: {
-    # Här kan du senare lägga till t.ex. devShells, formatter, etc.
+    # devShells.default = pkgs.mkShell {
+    #   packages = with pkgs; [ git alejandra nh ripgrep jq eza ];
+    # };
+    # formatter = pkgs.alejandra;
   };
 }

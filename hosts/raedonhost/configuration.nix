@@ -15,13 +15,39 @@
 
   # Hostname and Networking
   networking.hostName = "raedonhost";
-  networking.defaultGateway = { 
-    address = "192.168.1.1";
-    interface = "enp22s0";
-  };
+  networking.defaultGateway = "192.168.1.1";
 
+
+
+  # Interfaces
+  # networking.interfaces = {
+  #   enp22s0 = {
+  #     ipv4 = {
+  #       addresses = [
+  #         {
+  #           address = "192.168.1.125";
+  #           prefixLength = 25;
+  #           metric = 100;
+  #         }
+  #       ];
+  #     };
+  #   };
+
+  #   enp23s0 = {
+  #     ipv4 = {
+  #       addresses = [
+  #         {
+  #           address = "10.10.10.125";
+  #           prefixLength = 25;
+  #           metric = 101;
+  #         }
+  #       ];
+  #     };
+  #   };
+  # };
 
   programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;
+  
 }
