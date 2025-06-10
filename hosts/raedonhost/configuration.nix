@@ -16,35 +16,26 @@
   # Hostname and Networking
   networking.hostName = "raedonhost";
   networking.defaultGateway = "192.168.1.1";
+  networking.nameservers = [ "192.168.1.1" ];
 
+  networking.interfaces.enp22s0 = {
+    ipv4.addresses = [{
+      address = "192.168.1.125";
+      prefixLength = 25;
+    }];
+    useDHCP = false;
+  };
 
+  networking.interfaces.enp23s0 = {
+    ipv4.addresses = [{
+      address = "10.10.10.125";
+      prefixLength = 25;
+    }];
+    useDHCP = false;
+  };
 
-  # Interfaces
-  # networking.interfaces = {
-  #   enp22s0 = {
-  #     ipv4 = {
-  #       addresses = [
-  #         {
-  #           address = "192.168.1.125";
-  #           prefixLength = 25;
-  #           metric = 100;
-  #         }
-  #       ];
-  #     };
-  #   };
+  networking.useDHCP = false;
 
-  #   enp23s0 = {
-  #     ipv4 = {
-  #       addresses = [
-  #         {
-  #           address = "10.10.10.125";
-  #           prefixLength = 25;
-  #           metric = 101;
-  #         }
-  #       ];
-  #     };
-  #   };
-  # };
 
   programs.zsh.enable = true;
 

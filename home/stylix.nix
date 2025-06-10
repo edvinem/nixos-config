@@ -47,7 +47,7 @@
     autoEnable = true;
 
     image = ../wallpapers/purple-bomb.png;
-    base16Scheme = ../colors/my_purple-bomb.yaml;
+    base16Scheme = ../colors/flavours_purple-bomb.yaml;
 
     polarity = "dark";
 

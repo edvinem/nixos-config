@@ -122,6 +122,7 @@
       home-manager
       vlc
       spotify
+      spotify-player
       discord
       waybar
       helix
