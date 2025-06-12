@@ -35,7 +35,7 @@ button {
 }
 
 #workspaces {
-    background-color: #3f3c4b;
+    background-color: #ffffff;
 }
 
 #workspaces button {
@@ -55,11 +55,11 @@ button {
     color: #dca7de;
 }
 #workspaces button.active {
-    background-color: #3f3c4b;
+    background-color: #ffffff;
     color: #dca7de;
 }
 #workspaces button.focused {
-    background-color: #3f3c4b;
+    background-color: #ffffff;
 }
 #workspaces button.urgent {
     background-color: #b16286;
@@ -88,21 +88,21 @@ button {
 #pulseaudio,
 #load {
     padding: 0 10px;
-    background-color: #3f3c4b;
+    background-color: #ffffff;
     color: #dca7de;
 }
 
 #custom-power {
     padding-left: 8px;
     padding-right: 15px;
-    background-color: #3f3c4b;
+    background-color: #ffffff;
     color: #dca7de;
 }
 
 #taskbar {
     padding-left: 5px;
     padding-right: 5px;
-    background-color: #3f3c4b;
+    background-color: #ffffff;
     color: #dca7de;
 }
 
@@ -156,7 +156,7 @@ label:focus {
 }
 
 #mpris.playing {
-    background-color: #3f3c4b;
+    background-color: #ffffff;
     color: #dca7de;
 }
 

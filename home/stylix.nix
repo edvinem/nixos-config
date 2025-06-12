@@ -47,7 +47,7 @@
     autoEnable = true;
 
     image = ../wallpapers/purple-bomb.png;
-    base16Scheme = ../colors/flavours_purple-bomb.yaml;
+    base16Scheme = ../colors/manual_purple-bomb.yaml;
 
     polarity = "dark";
 
@@ -65,7 +65,7 @@
       gnome.enable = true;
       gtk.enable = true;
       helix.enable = true;
-      kitty.enable = false;
+      kitty.enable = true;
       qt.enable = true;
       kde.enable = true;
       yazi.enable = true;
@@ -78,7 +78,12 @@
       hyprland.enable = true;
       vim.enable = true;
       vscode.enable = true;
-      waybar.enable = true;
+      waybar = {
+        enable = true;
+        addCss = true;
+        enableCenterBackColors = true;
+        
+      };
       spotify-player.enable = true;
       vesktop.enable = true;
     };

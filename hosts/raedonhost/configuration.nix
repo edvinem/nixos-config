@@ -17,6 +17,7 @@
   networking.hostName = "raedonhost";
   networking.defaultGateway = "192.168.1.1";
   networking.nameservers = [ "192.168.1.1" ];
+  networking.useDHCP = false;
 
   networking.interfaces.enp22s0 = {
     ipv4.addresses = [{
@@ -34,7 +35,6 @@
     useDHCP = false;
   };
 
-  networking.useDHCP = false;
 
 
   programs.zsh.enable = true;
