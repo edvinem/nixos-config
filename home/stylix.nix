@@ -45,11 +45,13 @@
   stylix = {
     enable = true;
     autoEnable = true;
+    enableReleaseChecks = true;
+
 
     image = ../wallpapers/purple-bomb.png;
     base16Scheme = ../colors/manual_purple-bomb.yaml;
 
-    polarity = "dark";
+    polarity = "either";
 
     targets = {
       firefox = {
@@ -89,6 +91,10 @@
     };
 
     fonts = {
+      emoji = {
+        name = "Noto Color Emoji";
+        package = pkgs.noto-fonts-color-emoji;
+      };
       monospace = {
         name = "JetBrainsMono Nerd Font";
         package = pkgs.nerd-fonts.jetbrains-mono;
@@ -109,10 +115,11 @@
 
     imageScalingMode = "fill";
     opacity = {
-      applications = 0.95;
-      terminal = 0.9;
-      desktop = 1.0;
-      popups = 0.95;
+      applications = 0.5;
+      terminal = 0.5;
+      desktop = 0.5;
+      popups = 0.7;
     };
+
   };
 }
