@@ -82,7 +82,7 @@
       vscode.enable = true;
       waybar = {
         enable = true;
-        addCss = true;
+        #ddCss = true;
         enableCenterBackColors = true;
         
       };

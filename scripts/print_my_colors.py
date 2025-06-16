@@ -11,7 +11,6 @@ from sklearn.cluster import KMeans  # type: ignore
 # Constants
 THEME_DIR = Path.home() / "nixos-config/colors"
 
-# Här styr du din manuella mapping
 BASE16_MAPPING = [
     0, 0, 2, 3, 4, 15, 6, 7,   # base00 - base07
     8, 9, 10, 11, 12, 13, 14, 15  # base08 - base0F

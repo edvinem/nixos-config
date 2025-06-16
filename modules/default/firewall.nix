@@ -32,6 +32,13 @@
         # Ssh
         # tcp dport 22 accept
 
+        # Allow Deluge daemon remote access
+        #tcp dport 58846 accept
+
+        # Allow incoming torrent connections (Deluge incoming ports)
+        #tcp dport 6881-6891 accept
+        #udp dport 6881-6891 accept
+        
         counter log prefix "nftables-input-drop: " flags all
         drop
       }

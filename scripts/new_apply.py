@@ -126,7 +126,7 @@ if __name__ == "__main__":
     #stylix.update_stylix_module(wallpaper_path)
     #rofi.apply(base16_colors, host_dotfiles_dir)
     #kitty.apply(base16_colors, host_dotfiles_dir)
-    #waybar.apply(base16_colors, host_dotfiles_dir)
+    waybar.apply(base16_colors, host_dotfiles_dir)
     #vesktop.apply(base16_colors, host_dotfiles_dir)
 
     rebuild_system(hostname)
