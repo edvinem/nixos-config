@@ -53,7 +53,6 @@
     age
     ssh-to-age
     git
-    vscode
     helix                 # snabb terminalbaserad editor
     jq                    # JSON-CLI parser
     lazygit
