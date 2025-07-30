@@ -10,8 +10,16 @@
   system.stateVersion = "24.11";
 
   # Bootloader
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.loader = {
+    grub = {
+      enable = true;
+      device = "/dev/sda";
+    };
+  };
+
+  boot.loader.systemd-boot.enable = false;
+  boot.loader.efi.canTouchEfiVariables = false;
 
   # Hostname
   networking.hostName = "lenovo";

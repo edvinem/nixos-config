@@ -3,6 +3,7 @@
 {
   networking.nftables.enable = true;
   networking.firewall.enable = false; # disable legacy iptables
+  networking.interfaces.wg0-mullvad = { }; # first time creating
 
   systemd.services.nftables = {
     wantedBy = [ "multi-user.target" ];
@@ -20,7 +21,6 @@
       chain input {
         type filter hook input priority 0;
         policy drop;
-
 
         # Loopback and established
         iif "lo" accept
