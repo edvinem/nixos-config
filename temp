@@ -1,0 +1,1 @@
+nix eval .#homeConfigurations.elliot-lenovo.activationPackage --apply builtins.attrNames
