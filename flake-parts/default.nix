@@ -4,7 +4,6 @@
   systems = [ "x86_64-linux" "aarch64-linux" ];
 
   perSystem = { pkgs, system, ... }: {
-    # Formatting
     formatter = pkgs.alejandra;
 
     devShells.default = pkgs.mkShell {
@@ -14,27 +13,6 @@
     treefmt.config = {
       projectRootFile = "flake.nix";
       programs.alejandra.enable = true;
-    };
-
-    # Home Manager: shared config + host-specific overlays
-    homeConfigurations = {
-      elliot-lenovo = inputs.home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          inputs.stylix.homeManagerModules.stylix
-          ../home/elliot/common.nix
-          ../home/elliot/hosts/lenovo.nix
-        ];
-      };
-
-      elliot-raedonhost = inputs.home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          inputs.stylix.homeManagerModules.stylix
-          ../home/elliot/common.nix
-          ../home/elliot/hosts/raedonhost.nix
-        ];
-      };
     };
   };
 
@@ -68,6 +46,26 @@
           ++ builtins.map (path: import (../modules/default + "/${path}"))
                (builtins.filter (f: lib.hasSuffix ".nix" f)
                  (builtins.attrNames (builtins.readDir ../modules/default)));
+      };
+    };
+
+    homeConfigurations = {
+      elliot-lenovo = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+        modules = [
+          inputs.stylix.homeManagerModules.stylix
+          ../home/elliot/common.nix
+          ../home/elliot/hosts/lenovo.nix
+        ];
+      };
+
+      elliot-raedonhost = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+        modules = [
+          inputs.stylix.homeManagerModules.stylix
+          ../home/elliot/common.nix
+          ../home/elliot/hosts/raedonhost.nix
+        ];
       };
     };
   };
