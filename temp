@@ -1,2 +1,4 @@
-nix eval .#homeConfigurations.elliot-lenovo.activationPackage --apply builtins.attrNames
-nix run .#homeConfigurations.elliot-lenovo.activationPackage
+pkgs = import inputs.nixpkgs {
+  system = "x86_64-linux";
+  config.allowUnfree = true;
+};
