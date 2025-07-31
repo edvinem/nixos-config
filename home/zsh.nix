@@ -55,6 +55,7 @@
       alias wifi='nmtui'
       alias rm='rm -rf'
       alias lsblk='lsblk -mf'
+      alias hm="nix run github:nix-community/home-manager --"
     '';
   };
 }
