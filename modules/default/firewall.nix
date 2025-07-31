@@ -33,7 +33,7 @@
         # tcp dport 22 accept
 
         # Allow Deluge (wg) incoming 
-        iif "wg0-mullvad" accept
+        #iif "wg0-mullvad" accept
         #iif "wg0-mullvad" udp dport 6881 accept
         #iif "wg0-mullvad" tcp dport 6881 accept
 
@@ -74,7 +74,7 @@
         tcp dport 22 accept  
 
         # Wireguard
-        oif "wg0-mullvad" accept
+        #oif "wg0-mullvad" accept
 
         # Log
         #counter log prefix "nftables-output-drop: " flags all
