@@ -2,13 +2,19 @@
 
 {
   home.packages = with pkgs; [
-    kitty
-    zsh
-    git
-    curl
-    btop
-    htop
-    firefox
-    # whatever else you want installed
+    zoxide
+    fzf
+    qt6ct
+    zsh-powerlevel10k
+    wofi
+    home-manager
+    vlc
+    spotify
+    discord
+    waybar
+    helix
+    vesktop
+    yazi
+    tor-browser-bundle-bin
   ];
 }
