@@ -124,6 +124,7 @@
       ./zsh.nix
       ./stylix.nix
       ./hyprland.nix
+      ./packages.nix
     ];
 
   }
