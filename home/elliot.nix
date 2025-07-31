@@ -135,17 +135,10 @@
 
   };
 
-  imports =
-    let
-      hostImports =
-        if hostname == "lenovo" then [
-          ./hosts/lenovo.nix
-        ] else [
-        ];
-    in [
+  imports = [
       ./zsh.nix
       ./stylix.nix
       ./hyprland.nix
-    ] ++ hostImports;
+    ];
 
   }

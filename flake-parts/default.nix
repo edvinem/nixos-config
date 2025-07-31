@@ -10,10 +10,6 @@
       packages = [ pkgs.nh pkgs.alejandra pkgs.treefmt ];
     };
 
-    treefmt.config = {
-      projectRootFile = "flake.nix";
-      programs.alejandra.enable = true;
-    };
   };
 
   flake = {
@@ -26,7 +22,6 @@
             inputs.home-manager.nixosModules.home-manager
             inputs.stylix.nixosModules.stylix
             inputs.sops-nix.nixosModules.sops
-            inputs.nh.nixosModule
           ]
           ++ builtins.map (path: import (../modules/default + "/${path}"))
                (builtins.filter (f: lib.hasSuffix ".nix" f)
@@ -41,7 +36,6 @@
             inputs.home-manager.nixosModules.home-manager
             inputs.stylix.nixosModules.stylix
             inputs.sops-nix.nixosModules.sops
-            inputs.nh.nixosModule
           ]
           ++ builtins.map (path: import (../modules/default + "/${path}"))
                (builtins.filter (f: lib.hasSuffix ".nix" f)
@@ -54,8 +48,8 @@
         pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
         modules = [
           inputs.stylix.homeManagerModules.stylix
-          ../home/elliot/common.nix
-          ../home/elliot/hosts/lenovo.nix
+          ../home/elliot.nix
+          ../home/hosts/lenovo.nix
         ];
       };
 
@@ -63,8 +57,8 @@
         pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
         modules = [
           inputs.stylix.homeManagerModules.stylix
-          ../home/elliot/common.nix
-          ../home/elliot/hosts/raedonhost.nix
+          ../home/elliot.nix
+          ../home/hosts/raedonhost.nix
         ];
       };
     };
