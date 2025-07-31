@@ -3,7 +3,8 @@
 {
   networking.nftables.enable = true;
   networking.firewall.enable = false; # disable legacy iptables
-  networking.interfaces.wg0-mullvad = { }; # first time creating
+
+  networking.interfaces.wg0-mullvad = { }; # mullvad interface
 
   systemd.services.nftables = {
     wantedBy = [ "multi-user.target" ];
@@ -22,22 +23,35 @@
         type filter hook input priority 0;
         policy drop;
 
-        # Loopback and established
+        # Loopback och established
         iif "lo" accept
         ct state established,related accept
 
         # Ping
         ip protocol icmp accept
 
-        # Ssh
+        # SSH (valfritt)
         # tcp dport 22 accept
 
-        # Allow Deluge (wg) incoming 
-        #iif "wg0-mullvad" accept
-        #iif "wg0-mullvad" udp dport 6881 accept
-        #iif "wg0-mullvad" tcp dport 6881 accept
+        # === Deluge support ===
 
-  
+        # Deluge daemon (för GUI-klient)
+        tcp dport 58846 accept
+
+        # Web UI
+        tcp dport 8112 accept
+
+        # Torrent inkommande anslutningar (default-range v1)
+        tcp dport 6881-6889 accept
+        udp dport 6881-6889 accept
+
+        # Alternativt: Öppna hela high-ports för inkommande (om du använder dynamic random)
+        # tcp dport 49152-65534 accept
+        # udp dport 49152-65534 accept
+
+        # Tillåt VPN
+        #iifname "wg0-mullvad" accept
+
         counter log prefix "nftables-input-drop: " flags all
         drop
       }
@@ -45,7 +59,6 @@
       chain forward {
         type filter hook forward priority 0;
         policy drop;
-
         counter log prefix "nftables-forward-drop: " flags all
         drop
       }
@@ -54,30 +67,32 @@
         type filter hook output priority 0;
         policy drop;
 
+        # Loopback och established
         oif "lo" accept
         ct state established,related accept
 
-        # ICMP (t.ex. ping)
-        ip protocol icmp accept 
-  
-        # Allow DNS
+        # ICMP (ping)
+        # Tillåt även trafik till Internet (utgående torrents etc.)
+        oifname "eth0" accept
+        ip protocol icmp accept
+
+        # DNS
         udp dport 53 accept
         tcp dport 53 accept
 
-        # Allow HTTP/HTTPS
+        # HTTP/HTTPS
         tcp dport { 80, 443 } accept
 
-        # Optional: NTP (for time sync)
+        # NTP
         udp dport 123 accept
 
         # Git SSH
-        tcp dport 22 accept  
+        tcp dport 22 accept
 
-        # Wireguard
-        #oif "wg0-mullvad" accept
+        # Mullvad/Wireguard
+        #oifname "wg0-mullvad" accept
 
-        # Log
-        #counter log prefix "nftables-output-drop: " flags all
+        counter log prefix "nftables-output-drop: " flags all
         drop
       }
     }
