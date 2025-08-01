@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  options.security.sec-tools.enable = lib.mkEnableOption "Enable god-mode host-based security tools";
+  options.security.sec-tools.enable = lib.mkEnableOption "Enable security tools";
 
   config = lib.mkIf config.security.sec-tools.enable {
 
@@ -9,7 +9,7 @@
     security.apparmor.enable = true;
 
     # Audit daemon
-    services.auditd.enable = true;
+    # services.auditd.enable = true;
 
     # ClamAV – antivirus
     services.clamav = {

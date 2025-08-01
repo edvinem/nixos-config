@@ -27,6 +27,10 @@
   # Enable zsh 
   programs.zsh.enable = true;
 
+  # Modules
+  security.sec-tools.enable = true;
+  security.hax-tools.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 
 }
