@@ -45,7 +45,10 @@
 
     homeConfigurations = {
       elliot-lenovo = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+	pkgs = import inputs.nixpkgs {
+  	  system = "x86_64-linux";
+ 	  config.allowUnfree = true;
+	};
         modules = [
           inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
@@ -54,8 +57,11 @@
       };
 
       elliot-raedonhost = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-        modules = [
+	pkgs = import inputs.nixpkgs {
+ 	  system = "x86_64-linux";
+	  config.allowUnfree = true;
+	};        
+ 	modules = [
           inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
           ../home/hosts/raedonhost.nix
