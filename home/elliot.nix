@@ -4,9 +4,7 @@
   home.username = "elliot";
   home.homeDirectory = "/home/elliot";
   home.stateVersion = "23.11";
-
-  # programs.home-manager.enable = true;
-
+  
   home.file = {
     #".config/Code/User/settings.json".source = lib.mkForce ../../dotfiles/Code/User/settings.json;
     ".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
