@@ -9,57 +9,48 @@
     devShells.default = pkgs.mkShell {
       packages = [ pkgs.nh pkgs.alejandra pkgs.treefmt ];
     };
-
   };
 
   flake = {
     nixosConfigurations = {
-      lenovo = inputs.nixpkgs.lib.nixosSystem {
+      angmar = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules =
-          [
-            ../hosts/lenovo/configuration.nix
-            inputs.home-manager.nixosModules.home-manager
-            inputs.sops-nix.nixosModules.sops
-          ]
-          ++ builtins.map (path: import (../modules/default + "/${path}"))
-               (builtins.filter (f: lib.hasSuffix ".nix" f)
-                 (builtins.attrNames (builtins.readDir ../modules/default)));
+        modules = import ../hosts/angmar { inherit inputs; };
       };
 
       raedonhost = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules =
-          [
-            ../hosts/raedonhost/configuration.nix
-            inputs.home-manager.nixosModules.home-manager
-            inputs.sops-nix.nixosModules.sops
-          ]
-          ++ builtins.map (path: import (../modules/default + "/${path}"))
-               (builtins.filter (f: lib.hasSuffix ".nix" f)
-                 (builtins.attrNames (builtins.readDir ../modules/default)));
+        modules = [
+          ../hosts/raedonhost/configuration.nix
+          inputs.home-manager.nixosModules.home-manager
+          inputs.sops-nix.nixosModules.sops
+        ] ++ builtins.map (f: import (../modules/default + \"/\" + f))
+            (builtins.filter (f: lib.hasSuffix \".nix\" f)
+              (builtins.attrNames (builtins.readDir ../modules/default)));
       };
     };
 
     homeConfigurations = {
-      elliot-lenovo = inputs.home-manager.lib.homeManagerConfiguration {
-	pkgs = import inputs.nixpkgs {
-  	  system = "x86_64-linux";
- 	  config.allowUnfree = true;
-	};
+      "elliot-angmar" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+
         modules = [
-          inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
-          ../home/hosts/lenovo.nix
+          ../hosts/angmar/home.nix
+          (import ../modules/home)
         ];
       };
 
-      elliot-raedonhost = inputs.home-manager.lib.homeManagerConfiguration {
-	pkgs = import inputs.nixpkgs {
- 	  system = "x86_64-linux";
-	  config.allowUnfree = true;
-	};        
- 	modules = [
+      "elliot-raedonhost" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+
+        modules = [
           inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
           ../home/auth/auto-login-elliot.nix

@@ -1,9 +1,12 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }: 
+
+{
+  ### SYSTEM ###
   networking.hostName = "angmar";
-  system.stateVersion = "24.11";
+  system.stateVersion = "25.11";
   system.nixos.tags = [ "angmar-init" ];
 
-  # Bootloader
+  ### Bootloader ###
   boot.loader = {
     grub.enable = true;
     grub.device = "/dev/sda";
@@ -11,10 +14,11 @@
     efi.canTouchEfiVariables = false;
   };
 
+  ### MISC ###
   programs.zsh.enable = true;
-  nixpkgs.config.allowUnfree = true;
+  #nixpkgs.config.allowUnfree = true;
 
-  # Modules
+  ### MODULES ###
   security.sec-tools.enable = true;
   security.hax-tools.enable = true;
 
