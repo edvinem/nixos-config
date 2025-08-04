@@ -20,7 +20,6 @@
           [
             ../hosts/lenovo/configuration.nix
             inputs.home-manager.nixosModules.home-manager
-            #inputs.stylix.nixosModules.stylix
             inputs.sops-nix.nixosModules.sops
           ]
           ++ builtins.map (path: import (../modules/default + "/${path}"))
@@ -34,7 +33,6 @@
           [
             ../hosts/raedonhost/configuration.nix
             inputs.home-manager.nixosModules.home-manager
-            #inputs.stylix.nixosModules.stylix
             inputs.sops-nix.nixosModules.sops
           ]
           ++ builtins.map (path: import (../modules/default + "/${path}"))
@@ -64,6 +62,7 @@
  	modules = [
           inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
+          ../home/auth/auto-login-elliot.nix
           ../home/hosts/raedonhost.nix
         ];
       };

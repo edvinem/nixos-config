@@ -1,16 +1,9 @@
 { config, pkgs, lib, ... }:
 
-let
-  # Optional: unfree packages (like Burp Suite)
-  unfreePkgs = import <nixpkgs> {
-    inherit (pkgs) system;
-    config.allowUnfree = true;
-  };
-in
 {
   options.security.hax-tools.enable = lib.mkEnableOption "Enable common pentesting & haxing tools";
 
-  config = lib.mkIf config.security.hack-tools.enable {
+  config = lib.mkIf config.security.hax-tools.enable {
     environment.systemPackages = with pkgs; [
       # Network analysis
       nmap
@@ -28,7 +21,7 @@ in
       # Exploitation frameworks
       metasploit
 
-      # Web app testing
+      # Web app testingg
       (unfreePkgs.burp) # Burp Suite CE (requires unfree enabled)
       zaproxy
 
@@ -52,8 +45,8 @@ in
       sslscan
     ];
 
-    # Optional: allow raw socket capture for Wireshark without sudo
-    users.groups.wireshark = { };
-    users.users.${config.users.users.root.name}.extraGroups = [ "wireshark" ];
+    # allow raw socket capture for Wireshark without sudo
+    #users.groups.wireshark = { };
+    #users.users.${config.users.users.root.name}.extraGroups = [ "wireshark" ];
   };
 }

@@ -26,18 +26,18 @@
     ];
 
     # Wazuh agent as a systemd service
-    systemd.services.wazuh-agent = {
-      description = "Wazuh Host-based Intrusion Detection Agent";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-
-      serviceConfig = {
-        ExecStart = "${pkgs.wazuh-agent}/bin/wazuh-control start";
-        ExecStop = "${pkgs.wazuh-agent}/bin/wazuh-control stop";
-        Restart = "on-failure";
-        User = "root";
-      };
-    };
+    #systemd.services.wazuh-agent = {
+    #  description = "Wazuh Host-based Intrusion Detection Agent";
+    #  wantedBy = [ "multi-user.target" ];
+    #  after = [ "network.target" ];
+    #
+    #  serviceConfig = {
+    #    ExecStart = "${pkgs.wazuh-agent}/bin/wazuh-control start";
+    #    ExecStop = "${pkgs.wazuh-agent}/bin/wazuh-control stop";
+    #    Restart = "on-failure";
+    #    User = "root";
+    #  };
+    #};
 
     # Optional firewall rules (adjust ports)
     #networking.firewall.allowedTCPPorts = [ 1514 1515 ]; # Adjust for Wazuh manager
