@@ -3,7 +3,7 @@
 {
   home.username = "elliot";
   home.homeDirectory = "/home/elliot";
-  home.stateVersion = "23.11";
+  home.stateVersion = "25.11";
   
   home.file = {
     #".config/Code/User/settings.json".source = lib.mkForce ../../dotfiles/Code/User/settings.json;
@@ -40,6 +40,7 @@
         "editor.minimap.enabled" = false;
         "editor.minimap.sectionHeaderFontSize" = 10.285714285714286;
         "explorer.confirmDelete" = false;
+        "explorer.confirmDragAndDrop": false;
         "markdown.preview.fontFamily" = "DejaVu Sans";
         "markdown.preview.fontSize" = 16.0;
         "scm.inputFontFamily" = "JetBrainsMono Nerd Font";

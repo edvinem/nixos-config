@@ -17,17 +17,6 @@
         system = "x86_64-linux";
         modules = import ../hosts/angmar { inherit inputs; };
       };
-
-      raedonhost = inputs.nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ../hosts/raedonhost/configuration.nix
-          inputs.home-manager.nixosModules.home-manager
-          inputs.sops-nix.nixosModules.sops
-        ] ++ builtins.map (f: import (../modules/default + \"/\" + f))
-            (builtins.filter (f: lib.hasSuffix \".nix\" f)
-              (builtins.attrNames (builtins.readDir ../modules/default)));
-      };
     };
 
     homeConfigurations = {
@@ -40,7 +29,6 @@
         modules = [
           ../home/elliot.nix
           ../hosts/angmar/home.nix
-          (import ../modules/home)
         ];
       };
 

@@ -54,6 +54,7 @@
       alias home='cd ~'
       alias wifi='nmtui'
       alias rm='rm -rf'
+      alias htop='htop -tU'
       alias lsblk='lsblk -mf'
       alias hm="nix run github:nix-community/home-manager --"
     '';
