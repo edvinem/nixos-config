@@ -6,15 +6,11 @@ import numpy as np
 from pathlib import Path
 from typing import Dict
 from PIL import Image
-from sklearn.cluster import KMeans  # type: ignore
+from sklearn.cluster import KMeans
+import colorsys
 
 # Constants
 THEME_DIR = Path.home() / "nixos-config/colors"
-
-BASE16_MAPPING = [
-    0, 0, 2, 3, 4, 12, 6, 7,   # base00 - base07
-    8, 9, 10, 11, 12, 13, 14, 15  # base08 - base0F
-]
 
 def extract_dominant_colors(image_path: Path, num_colors: int = 16) -> list:
     image = Image.open(image_path).convert('RGB')
@@ -31,13 +27,64 @@ def extract_dominant_colors(image_path: Path, num_colors: int = 16) -> list:
 
     return sorted(colors, key=luminance)
 
-def generate_base16_dict(colors: list, mapping=None) -> dict:
-    if mapping is None:
-        mapping = list(range(16))
+def rgb_to_hsv(rgb):
+    return colorsys.rgb_to_hsv(*(x / 255 for x in rgb))
 
+def find_closest_by_hue(colors, target_hue_range):
+    candidates = []
+    for c in colors:
+        h, s, v = rgb_to_hsv(c)
+        if target_hue_range[0] <= h <= target_hue_range[1] and s > 0.2:
+            candidates.append((v, c))
+    if candidates:
+        return sorted(candidates, reverse=True)[0][1]
+    return None
+
+def pick_semantic_colors(colors: list) -> Dict[str, list]:
+    semantic = {}
+
+    # Background / foreground
+    semantic["base00"] = colors[0]  # Darkest
+    semantic["base01"] = colors[1]
+    semantic["base02"] = colors[2]
+    semantic["base03"] = colors[3]
+    semantic["base04"] = colors[4]
+    semantic["base05"] = colors[-5]  # Light text
+    semantic["base06"] = colors[-4]
+    semantic["base07"] = colors[-1]  # Lightest
+
+    # Accent mapping (base08 to base0F)
+    hue_targets = {
+        "base08": (0.95, 1.0),   # Red
+        "base09": (0.05, 0.10),  # Orange
+        "base0A": (0.13, 0.18),  # Yellow
+        "base0B": (0.25, 0.40),  # Green
+        "base0C": (0.45, 0.55),  # Cyan
+        "base0D": (0.58, 0.70),  # Blue
+        "base0E": (0.75, 0.90),  # Magenta
+        "base0F": (0.00, 0.04),  # Brown (or reuse redish)
+    }
+
+    used = set(tuple(c) for c in semantic.values())
+
+    for base, (hmin, hmax) in hue_targets.items():
+        match = find_closest_by_hue(colors, (hmin, hmax))
+        if match is not None and tuple(match) not in used:
+            semantic[base] = match
+            used.add(tuple(match))
+        else:
+            # Fallback: pick from remaining colors
+            fallback = next((c for c in colors if tuple(c) not in used), None)
+            semantic[base] = fallback
+            if fallback is not None:
+                used.add(tuple(fallback))
+
+    return semantic
+
+def generate_base16_dict_from_semantic(semantic: dict) -> dict:
     base16 = {
-        f'base{i:02X}': ''.join(f'{c:02x}' for c in colors[mapping[i]])
-        for i in range(16)
+        name: ''.join(f'{c:02x}' for c in color)
+        for name, color in semantic.items()
     }
     return base16
 
@@ -56,10 +103,6 @@ def print_colors(title: str, base16: Dict[str, str]):
         b = int(hex_color[4:6], 16)
         print(f"\033[48;2;{r};{g};{b}m  \033[0m {name} #{hex_color}")
 
-def load_base16_colors(yaml_path: Path) -> dict:
-    with open(yaml_path, 'r', encoding="utf-8") as f:
-        return yaml.safe_load(f)
-
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: generate_base16.py path/to/wallpaper.png")
@@ -73,20 +116,12 @@ if __name__ == "__main__":
     THEME_DIR.mkdir(parents=True, exist_ok=True)
     stem = wallpaper_path.stem
 
-    # Kör extraktionen
     print(f"🌈 Extracting colors from: {wallpaper_path.name}")
     colors = extract_dominant_colors(wallpaper_path)
 
-    # Original base16 (automatisk mappning)
-    base16_auto = generate_base16_dict(colors)
-    yaml_path_auto = THEME_DIR / f"auto_{stem}.yaml"
-    save_yaml(base16_auto, yaml_path_auto)
-
-    # Manuell base16 (din mapping)
-    base16_manual = generate_base16_dict(colors, BASE16_MAPPING)
-    yaml_path_manual = THEME_DIR / f"manual_{stem}.yaml"
+    semantic = pick_semantic_colors(colors)
+    base16_manual = generate_base16_dict_from_semantic(semantic)
+    yaml_path_manual = THEME_DIR / f"new_manual_{stem}.yaml"
     save_yaml(base16_manual, yaml_path_manual)
 
-    # Print båda för jämförelse
-    print_colors("Auto-generated Base16 Colors", base16_auto)
-    print_colors("Manual-mapped Base16 Colors", base16_manual)
+    print_colors("Stylix-Compatible Manual Base16", base16_manual)

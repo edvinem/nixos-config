@@ -11,5 +11,5 @@
   };
 
   # Exempel override
-  programs.btop.enable = false;
+  # programs.btop.enable = false;
 }
