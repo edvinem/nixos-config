@@ -17,6 +17,11 @@
         system = "x86_64-linux";
         modules = import ../hosts/angmar { inherit inputs; };
       };
+
+      numenor = inputs.nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = import ../hosts/numenor { inherit inputs; };
+      };
     };
 
     homeConfigurations = {
@@ -32,7 +37,7 @@
         ];
       };
 
-      "elliot-raedonhost" = inputs.home-manager.lib.homeManagerConfiguration {
+      "elliot-numenor" = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = import inputs.nixpkgs {
           system = "x86_64-linux";
           config.allowUnfree = true;
@@ -41,8 +46,9 @@
         modules = [
           inputs.stylix.homeManagerModules.stylix
           ../home/elliot.nix
-          ../home/auth/auto-login-elliot.nix
-          ../home/hosts/raedonhost.nix
+          # Import autologin in home.nix and make let hostname to keep one homeConfig
+          ../home/auth/auto-login.nix
+          ../hosts/numenor/home.nix
         ];
       };
     };
