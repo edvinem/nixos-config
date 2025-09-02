@@ -4,6 +4,7 @@
     redshift
     mediainfo
     ffmpeg
+    upower
 
     # Terminalverktyg
     wget

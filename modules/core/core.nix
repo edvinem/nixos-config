@@ -38,17 +38,17 @@ in {
   };
 
   config = mkIf config.system.core.enable {
-    # 🕓 Time
+    # Time
     time.timeZone = "Europe/Stockholm";
 
-    # ⚡ CPU Performance
+    # ⚡ Performance
     powerManagement.cpuFreqGovernor = config.system.core.cpuGovernor;
 
-    # ❄️ Nix
+    # Nix
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nixpkgs.config.allowUnfree = true;
 
-    # 🌍 Locale
+    # Locale
     i18n.defaultLocale = "sv_SE.UTF-8";
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "sv_SE.UTF-8";
@@ -62,12 +62,12 @@ in {
       LC_TIME = "sv_SE.UTF-8";
     };
 
-    # 🔒 Security / Permissions
+    # Sec
     security.sudo.enable = true;
     security.polkit.enable = true;
     services.dbus.enable = true;
 
-    # 👤 User
+    # User
     users.users.elliot = {
       isNormalUser = true;
       home = "/home/elliot";
@@ -79,18 +79,18 @@ in {
 
     users.groups.elliot = {};
 
-    # 🖼️ QT Theme
+    # QT Theme
     qt = {
       enable = true;
       platformTheme = "qt5ct";
       style = "kvantum";
     };
 
-    # ⌛ Boot
+    # Boot
     boot.loader.timeout = 1;
     boot.loader.systemd-boot.editor = false;
 
-    # 🐧 Kernel
+    # Kernel
     boot.kernelPackages = kernelPackages;
   };
 }
