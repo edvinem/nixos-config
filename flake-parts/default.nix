@@ -13,19 +13,14 @@
 
   flake = {
     nixosConfigurations = {
-      angmar = inputs.nixpkgs.lib.nixosSystem {
+      onyx  = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = import ../hosts/angmar { inherit inputs; };
-      };
-
-      numenor = inputs.nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = import ../hosts/numenor { inherit inputs; };
+        modules = import ../hosts/onyx { inherit inputs; };
       };
     };
 
     homeConfigurations = {
-      "elliot-angmar" = inputs.home-manager.lib.homeManagerConfiguration {
+      "elliot-onyx" = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = import inputs.nixpkgs {
           system = "x86_64-linux";
           config.allowUnfree = true;
@@ -33,7 +28,7 @@
 
         modules = [
           ../home/elliot.nix
-          ../hosts/angmar/home.nix
+          ../hosts/onyx/home.nix
         ];
       };
 

@@ -2,9 +2,9 @@
 
 {
   ### SYSTEM ###
-  networking.hostName = "angmar";
+  networking.hostName = "onyx";
   system.stateVersion = "25.11";
-  system.nixos.tags = [ "angmar-init" ];
+  system.nixos.tags = [ "onyx-init" ];
 
   ### Bootloader ###
   boot.loader = {
