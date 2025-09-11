@@ -1,6 +1,5 @@
 {
   inputs = (import ./flake-parts/inputs/core.nix)
-    // (import ./flake-parts/inputs/hm.nix)
     // (import ./flake-parts/inputs/dev.nix)
     // (import ./flake-parts/inputs/gui.nix)
     // (import ./flake-parts/inputs/sec.nix)
