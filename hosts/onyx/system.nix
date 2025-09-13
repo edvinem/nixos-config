@@ -8,10 +8,8 @@
 
   ### Bootloader ###
   boot.loader = {
-    grub.enable = true;
-    grub.device = "/dev/sda";
-    systemd-boot.enable = false;
-    efi.canTouchEfiVariables = false;
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
   };
 
   ### MISC ###
@@ -19,8 +17,8 @@
 
   ### MODULES ###
   system.core.enable = true;
-  system.core.cpuGovernor = "schedutil";
-  system.kernel.flavor = "zen";
+  system.core.cpuGovernor = "performance";
+  system.kernel.flavor = "latest";
 
   system.keyboard.enable = true;
   system.sound.enable = true;
@@ -34,7 +32,7 @@
   security.firewall.enable = true;
   security.sec-tools.enable = true;
   security.hax-tools.enable = true;
-  selinux.enable = false; # ändra till true om du vill aktivera
+  selinux.enable = true;
 
   ### MODULE IMPORTS ###
   imports = [

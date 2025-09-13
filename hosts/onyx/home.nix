@@ -2,8 +2,8 @@
 
 {
   home.file = {
-    ".config/hypr/hyprpaper.conf".source = lib.mkForce ../../hosts/angmar/dotfiles/hypr/hyprpaper.conf;
-    ".config/hypr/hyprcolors.conf".source = lib.mkForce ../../hosts/angmar/dotfiles/hypr/hyprcolors.conf;
+    ".config/hypr/hyprpaper.conf".source = lib.mkForce dotfiles/hypr/hyprpaper.conf;
+    ".config/hypr/hyprcolors.conf".source = lib.mkForce dotfiles/hypr/hyprcolors.conf;
   };
 
   home.sessionVariables = {
