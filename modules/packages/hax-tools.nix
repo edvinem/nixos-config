@@ -22,8 +22,7 @@
       metasploit
 
       # Web app testingg
-      (unfreePkgs.burp) # Burp Suite CE (requires unfree enabled)
-      zaproxy
+      burp # Burp Suite CE (requires unfree enabled)
 
       # Password attacks
       hashcat
@@ -34,7 +33,6 @@
       whatweb
       dirb
       gobuster
-      sublist3r
       amass
 
       # Misc hacking utils

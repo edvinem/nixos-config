@@ -8,9 +8,6 @@
     # Mandatory Access Control
     security.apparmor.enable = true;
 
-    # Audit daemon
-    # services.auditd.enable = true;
-
     # ClamAV – antivirus
     services.clamav = {
       daemon.enable = true;
@@ -21,8 +18,8 @@
     environment.systemPackages = with pkgs; [
       aide
       lynis
-      rkhunter
-      wazuh-agent
+      #rkhunter
+      #wazuh-agent
     ];
 
     # Wazuh agent as a systemd service
