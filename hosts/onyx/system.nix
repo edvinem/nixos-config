@@ -36,7 +36,7 @@
 
   ### MODULE IMPORTS ###
   imports = [
-    ../../modules/core/default-system.nix
+    ../../modules/core/core.nix
     ../../modules/core/keyboard.nix
     ../../modules/core/sound.nix
 
@@ -46,7 +46,7 @@
     ../../modules/networking/mullvad.nix
     ../../modules/networking/ssh.nix
 
-    ../../modules/security/firewall.nix
+    ../../modules/security/nftables.nix
     ../../modules/packages/sec-tools.nix
     ../../modules/packages/hax-tools.nix
     ../../modules/security/selinux.nix

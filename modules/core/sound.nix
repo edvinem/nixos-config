@@ -3,14 +3,19 @@
 with lib;
 
 {
-  options.system.keyboard.enable = mkEnableOption "Enable keyboard and console locale settings.";
+  options.system.sound.enable = mkEnableOption "Enable sound support.";
 
-  config = mkIf config.system.keyboard.enable {
-    services.xserver.xkb = {
-      layout = "se";
-      variant = "";
+  config = mkIf config.system.sound.enable {
+    sound.enable = true;
+
+    hardware.pulseaudio.enable = false; # legacy
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
     };
 
-    console.keyMap = "sv-latin1";
+    # services.xserver.enable = true;
+    # services.xserver.desktopManager.xterm.enableBell = false;
   };
 }
