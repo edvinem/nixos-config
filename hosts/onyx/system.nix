@@ -49,6 +49,6 @@
     ../../modules/security/nftables.nix
     ../../modules/packages/sec-tools.nix
     ../../modules/packages/hax-tools.nix
-    ../../modules/security/selinux.nix
+    ../../modules/security/apparmor.nix
   ];
 }

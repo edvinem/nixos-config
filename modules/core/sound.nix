@@ -6,13 +6,13 @@ with lib;
   options.system.sound.enable = mkEnableOption "Enable sound support.";
 
   config = mkIf config.system.sound.enable {
-    sound.enable = true;
+    hardware.alsa.enable = lib.mkForce true;
 
     hardware.pulseaudio.enable = false; # legacy
     services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
+      enable = lib.mkForce true;
+      alsa.enable = lib.mkForce true;
+      pulse.enable = lib.mkForce true;
     };
 
     # services.xserver.enable = true;

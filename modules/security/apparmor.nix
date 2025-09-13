@@ -4,7 +4,7 @@
   options.selinux.enable = lib.mkEnableOption "Enable SELinux support";
 
   config = lib.mkIf config.selinux.enable {
-    boot.kernelParams = [ "security=selinux" ];
+    security.lsm = [ "apparmor" ];
 
     boot.kernelPatches = [
       {
