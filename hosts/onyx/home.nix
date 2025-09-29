@@ -1,6 +1,9 @@
 { config, ... }: 
 
 {
+  # Base Config
+  imports = [ ../../home/elliot.nix ];
+
   home.file = {
     ".config/hypr/hyprpaper.conf".source = lib.mkForce dotfiles/hypr/hyprpaper.conf;
     ".config/hypr/hyprcolors.conf".source = lib.mkForce dotfiles/hypr/hyprcolors.conf;
