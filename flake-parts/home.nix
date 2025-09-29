@@ -7,7 +7,6 @@
         config.allowUnfree = true;
       };
       modules = [
-        ../home/elliot.nix
         ../hosts/onyx/home.nix
       ];
     };
@@ -18,7 +17,6 @@
         config.allowUnfree = true;
       };
       modules = [
-        ../home/elliot.nix
         ../hosts/cobalt/home.nix
       ];
     };
