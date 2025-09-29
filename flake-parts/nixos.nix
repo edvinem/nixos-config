@@ -10,5 +10,11 @@
       system = "x86_64-linux";
       modules = import ../hosts/cobalt/default.nix { inherit inputs; };
     };
+
+    topaz = inputs.nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = import ../hosts/topaz/default.nix { inherit inputs; };
+    };
+
   };
 }
