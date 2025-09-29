@@ -24,7 +24,7 @@
   system.sound.enable = true;
 
   desktop.hyprland.enable = true;
-  hardware.nvidia.enable = true;
+  hardware.nvidia.enable = false;
 
   networking.mullvad.enable = true;
   networking.ssh.enable = true;
