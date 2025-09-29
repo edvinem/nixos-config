@@ -1,4 +1,4 @@
-{ pkgs, lib, hmLib, hostname, ... }:
+{ pkgs, lib, ... }:
 
 {
   home.username = "elliot";
@@ -6,15 +6,13 @@
   home.stateVersion = "25.11";
   
   home.file = {
-    #".config/Code/User/settings.json".source = lib.mkForce ../../dotfiles/Code/User/settings.json;
-    ".config/hypr/hyprland.conf".source = ./dotfiles/hypr/hyprland.conf;
-    ".config/hypr/keybinds.conf".source = ./dotfiles/hypr/keybinds.conf;
-    ".config/hypr/hyprpaper.conf".source = ./dotfiles/hypr/hyprpaper.conf;
-    ".config/hypr/hyprcolors.conf".source = ./dotfiles/hypr/hyprcolors.conf;
-    ".config/hypr/hyprstart.conf".source = ./dotfiles/hypr/hyprstart.conf;
-    ".config/waybar/style.css".source = ./dotfiles/waybar/style.css;
-    ".config/waybar/config".source = ./dotfiles/waybar/config;
-    #".config/waybar/scripts/network.sh".source =  "../dotfiles/waybar/scripts/network.sh";
+    ".config/hypr/hyprland.conf".source = ../dotfiles/hypr/hyprland.conf;
+    ".config/hypr/keybinds.conf".source = ../dotfiles/hypr/keybinds.conf;
+    ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
+    ".config/hypr/hyprcolors.conf".source = ../dotfiles/hypr/hyprcolors.conf;
+    ".config/hypr/hyprstart.conf".source = ../dotfiles/hypr/hyprstart.conf;
+    ".config/waybar/style.css".source = ../dotfiles/waybar/style.css;
+    ".config/waybar/config".source = ../dotfiles/waybar/config;
   };
 
   programs.git = {
@@ -40,7 +38,7 @@
         "editor.minimap.enabled" = false;
         "editor.minimap.sectionHeaderFontSize" = 10.285714285714286;
         "explorer.confirmDelete" = false;
-        "explorer.confirmDragAndDrop": false;
+        "explorer.confirmDragAndDrop" = false;
         "markdown.preview.fontFamily" = "DejaVu Sans";
         "markdown.preview.fontSize" = 16.0;
         "scm.inputFontFamily" = "JetBrainsMono Nerd Font";
@@ -86,7 +84,6 @@
     enable = true;
   };
 
-
   programs.rofi = {
     enable = true;
     extraConfig = {
@@ -98,9 +95,9 @@
       location = 0;
       disable-history = false;
       sidebar-mode = false;
-      display-drun = " ";
-      display-run = " ";
-      display-window = " ";
+      display-drun = " ";
+      display-run = " ";
+      display-window = " ";
       kb-row-up = "Up,Control+k";
       kb-row-left = "Left,Control+h";
       kb-row-right = "Right,Control+l";
@@ -112,16 +109,12 @@
       kb-move-char-forward = "Control+f";
       kb-mode-complete = "Control+o";
     };
-
-
-
   };
 
   imports = [
-      ./zsh.nix
-      ./stylix.nix
-      ./hyprland.nix
-      ./packages.nix
-    ];
-
-  }
+    ./zsh.nix
+    ./stylix.nix
+    ./hyprland.nix
+    ./packages.nix
+  ];
+}
