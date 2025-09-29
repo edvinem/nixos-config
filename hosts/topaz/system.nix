@@ -32,7 +32,7 @@
   security.firewall.enable = true;
   security.sec-tools.enable = true;
   security.hax-tools.enable = true;
-  selinux.enable = true;
+  apparmor.enable = true;
 
   ### MODULE IMPORTS ###
   imports = [
