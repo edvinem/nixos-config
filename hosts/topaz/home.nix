@@ -1,19 +1,15 @@
-{ config, lib, ... }: 
-
+{ inputs, pkgs, config, ... }:
 {
-  # Base Config
-  imports = [ ../../home/elliot.nix ];
-  
-  # Override specific configs for topaz
+  home.username = "elliot";
+  home.homeDirectory = "/home/elliot";
+  home.stateVersion = "25.11";
+
   home.file = {
     ".config/hypr/hyprcolors.conf".source = lib.mkForce ../../dotfiles/hypr/hyprcolors.conf;
     ".config/hypr/hyprstart.conf".source = lib.mkForce ../../dotfiles/hypr/hyprstart.conf;
   };
   
-  home.sessionVariables = {
-    PROMPT_HOST_ICON = "💎";  # Changed from spider web since this is topaz
-  };
-  
-  # Example overrides for VM
-  # programs.btop.enable = false;
+  imports = [
+    ../../home/modules/profiles/gaming.nix  # Gaming setup
+  ];
 }
