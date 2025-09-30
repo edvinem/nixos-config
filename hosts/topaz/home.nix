@@ -10,6 +10,20 @@
   };
   
   imports = [
-    ../../home/modules/profiles/gaming.nix  # Gaming setup
+    # Core
+    ../../home/cli/core.nix
+    ../../home/cli/zsh.nix
+    ../../home/cli/git.nix
+
+    # Desktop 
+    ../../home/desktop/vscode.nix
+    ../../home/desktop/dotfiles.nix
+    ../../home/desktop/packages.nix
+    ../../home/desktop/hyprland.nix
+
+    # Options 
+    ../../home/options/stylix.nix
+    ../../home/options/gaming.nix
+    ../../home/options/auto-login.nix
   ];
 }
