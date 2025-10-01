@@ -22,7 +22,8 @@
 
   system.keyboard.enable = true;
   system.sound.enable = true;
-
+  system.autoLogin.enable = true;
+  
   desktop.hyprland.enable = true;
   hardware.nvidia.enable = false;
 
@@ -37,6 +38,7 @@
   ### MODULE IMPORTS ###
   imports = [
     ../../modules/core/core.nix
+    ../../modules/core/auto-login.nix
     ../../modules/core/keyboard.nix
     ../../modules/core/sound.nix
 
