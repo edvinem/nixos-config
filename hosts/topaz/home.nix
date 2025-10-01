@@ -5,8 +5,8 @@
   home.stateVersion = "25.11";
 
   home.file = {
-    ".config/hypr/hyprcolors.conf".source = lib.mkForce ../../dotfiles/hypr/hyprcolors.conf;
-    ".config/hypr/hyprstart.conf".source = lib.mkForce ../../dotfiles/hypr/hyprstart.conf;
+    ".config/hypr/hyprcolors.conf".source = lib.mkForce ./dotfiles/hypr/hyprcolors.conf;
+    ".config/hypr/hyprstart.conf".source = lib.mkForce ./dotfiles/hypr/hyprstart.conf;
   };
   
   imports = [
