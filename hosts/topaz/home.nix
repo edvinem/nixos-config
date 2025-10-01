@@ -9,6 +9,8 @@
     ".config/hypr/hyprstart.conf".source = lib.mkForce ./dotfiles/hypr/hyprstart.conf;
   };
   
+  services.getty.autologinUser = "elliot";
+
   imports = [
     # Core
     ../../home/cli/core.nix
@@ -24,6 +26,6 @@
     # Options 
     ../../home/options/stylix.nix
     ../../home/options/gaming.nix
-    ../../home/options/auto-login.nix
+    #../../home/options/auto-login.nix
   ];
 }
