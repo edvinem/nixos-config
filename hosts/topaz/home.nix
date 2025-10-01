@@ -18,7 +18,8 @@
     # Desktop 
     ../../home/desktop/vscode.nix
     ../../home/desktop/dotfiles.nix
-    ../../home/desktop/packages.nix
+    #../../home/desktop/packages.nix
+    ../../home/desktop/programs.nix
     ../../home/desktop/hyprland.nix
 
     # Options 
