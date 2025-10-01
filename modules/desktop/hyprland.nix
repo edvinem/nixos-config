@@ -10,11 +10,13 @@ with lib;
     };
     
     # Enable display manager for login
-    services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
+    #services.displayManager.sddm = {
+    #  enable = true;
+    #  wayland.enable = true;
+    #};
     
+    services.displayManager.enable = false; 
+
     # Set Hyprland as default session
     services.displayManager.defaultSession = "hyprland";
     
