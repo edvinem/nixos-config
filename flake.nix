@@ -185,7 +185,6 @@
       systems = [ "x86_64-linux" "aarch64-linux" ];
       imports = [
         ./flake-parts/nixos.nix
-        ./flake-parts/home.nix  
         ./flake-parts/devshells.nix 
       ];
     };
