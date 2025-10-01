@@ -22,7 +22,7 @@
     
     wineWowPackages.stable
     winetricks
-    nvtop            # GPU monitoring (works with NVIDIA/AMD/Intel)
+    # nvtop
   ];
 
   home.sessionVariables = {
