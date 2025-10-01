@@ -48,8 +48,8 @@
     enableReleaseChecks = true;
 
 
-    image = ../wallpapers/purple-bomb.png;
-    base16Scheme = ../colors/manual_purple-bomb.yaml;
+    image = ../../wallpapers/purple-bomb.png;
+    base16Scheme = ../../colors/manual_purple-bomb.yaml;
 
     polarity = "either";
 
