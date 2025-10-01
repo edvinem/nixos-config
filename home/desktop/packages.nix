@@ -54,3 +54,4 @@
     enable = true;
     package = pkgs.yazi;
   };
+}
