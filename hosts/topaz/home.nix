@@ -23,6 +23,6 @@
 
     # Options 
     ../../home/options/stylix.nix
-    ../../home/options/gaming.nix
+    #../../home/options/gaming.nix
    ];
 }
