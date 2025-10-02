@@ -42,10 +42,7 @@
     ../../modules/core/auto-login.nix
     ../../modules/core/keyboard.nix
     ../../modules/core/sound.nix
-
-    ../../modules/desktop/hyprland.nix
-    ../../modules/desktop/nvidia.nix
-
+    
     ../../modules/networking/mullvad.nix
     ../../modules/networking/ssh.nix
 
