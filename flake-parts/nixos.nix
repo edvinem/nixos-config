@@ -48,8 +48,6 @@
       modules = [
         ../hosts/topaz/hardware.nix
         ../hosts/topaz/system.nix
-        
-        inputs.stylix.nixosModules.stylix
         inputs.home-manager.nixosModules.home-manager
         {
           home-manager = {
