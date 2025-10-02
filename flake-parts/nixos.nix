@@ -55,7 +55,7 @@
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ inputs.stylix.homeManagerModules.stylix ];
-            users.elliot = import ../hosts/topaz/home.nix;
+            users.nixuser = import ../hosts/topaz/home.nix;
           };
         }
       ];
