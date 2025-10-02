@@ -1,29 +1,13 @@
 { inputs, pkgs, config, lib, ... }:
 {
-  home.username = "elliot";
-  home.homeDirectory = "/home/elliot";
+  home.username = "nixuser";
+  home.homeDirectory = "/home/nixuser";
   home.stateVersion = "25.11";
 
-  home.file = {
-    ".config/hypr/hyprcolors.conf".source = lib.mkForce ./dotfiles/hypr/hyprcolors.conf;
-    ".config/hypr/hyprstart.conf".source = lib.mkForce ./dotfiles/hypr/hyprstart.conf;
-  };
-  
   imports = [
     # Core
     ../../home/cli/core.nix
     ../../home/cli/zsh.nix
     ../../home/cli/git.nix
-
-    # Desktop 
-    ../../home/desktop/vscode.nix
-    ../../home/desktop/dotfiles.nix
-    #../../home/desktop/packages.nix
-    ../../home/desktop/programs.nix
-    ../../home/desktop/hyprland.nix
-
-    # Options 
-    ../../home/options/stylix.nix
-    #../../home/options/gaming.nix
    ];
 }

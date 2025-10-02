@@ -1,6 +1,10 @@
 { config, pkgs, ... }: 
 
 {
+  ### TOPAZ ###
+  # Server host. with EFI.
+  # No Desktop.
+
   ### SYSTEM ###
   networking.hostName = "topaz";
   system.stateVersion = "25.11";
@@ -17,23 +21,20 @@
 
   ### MODULES ###
   system.core.enable = true;
-  system.core.cpuGovernor = "ondemand";
-  system.kernel.flavor = "zen";
+  system.core.cpuGovernor = "performance";
+  system.kernel.flavor = "latest";
 
   system.keyboard.enable = true;
   system.sound.enable = true;
-  system.autoLogin.enable = true;
+  system.autoLogin.enable = false;
   
-  desktop.hyprland.enable = true;
-  hardware.nvidia.enable = false;
-
   networking.mullvad.enable = true;
   networking.ssh.enable = true;
 
   security.firewall.enable = true;
   security.sec-tools.enable = true;
   security.hax-tools.enable = true;
-  apparmor.enable = true;
+  security.apparmor.enable = true;
 
   ### MODULE IMPORTS ###
   imports = [
