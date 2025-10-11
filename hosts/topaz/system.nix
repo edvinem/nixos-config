@@ -28,13 +28,12 @@
   system.core.enable = true;
   system.core.cpuGovernor = "performance";
   system.kernel.flavor = "latest";
-
   system.bootloader = {
     enable = true;
     type = "bios"; # "efi" or "bios" or "none"
-    loader = ""; # "systemd-boot" or "grub" (bios only)
+    loader = "grub"; # "systemd-boot" or "grub" (bios only)
     secureBoot = true;
-    timeout = 0;  # Auto-boot when secure
+    timeout = 0;  # Autoboot when secure
     enableEditor = false;
   };
   
