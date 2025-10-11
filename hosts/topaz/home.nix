@@ -1,7 +1,7 @@
 { inputs, pkgs, config, lib, ... }:
 {
   home.username = "nixuser";
-  home.homeDirectory = "/home/nixuser";
+  home.homeDirectory = lib.mkForce "/home/nixuser";
   home.stateVersion = "25.11";
 
   imports = [
