@@ -15,8 +15,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
-  boot.kernelPackages = kernelPackages;
-  
+
   fileSystems."/" = {
     device = "/dev/disk/by-label/NIX_ROOT";
     fsType = "ext4";
