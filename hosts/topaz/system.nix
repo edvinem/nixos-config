@@ -24,8 +24,9 @@
   system.core.cpuGovernor = "performance";
   system.kernel.flavor = "latest";
 
+  system.proxmox.enable = true;
   system.keyboard.enable = true;
-  system.sound.enable = true;
+  system.sound.enable = false;
   system.autoLogin.enable = false;
   
   networking.mullvad.enable = true;
@@ -39,6 +40,7 @@
   ### MODULE IMPORTS ###
   imports = [
     ../../modules/core/core.nix
+    ../../modules/core/proxmox.nix
     ../../modules/core/auto-login.nix
     ../../modules/core/keyboard.nix
     ../../modules/core/sound.nix
