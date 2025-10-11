@@ -51,4 +51,9 @@
   security.hax-tools.enable = true;
   security.apparmor.enable = true;
 
+  imports = [
+    ../adef/modules.nix
+    ../adef/inputs.nix
+   ];
+   
 }
