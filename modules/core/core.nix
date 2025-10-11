@@ -67,18 +67,6 @@ in {
     security.polkit.enable = true;
     services.dbus.enable = true;
 
-    # User
-    users.users.elliot = {
-      isNormalUser = true;
-      home = "/home/elliot";
-      description = "Elliot Marcusson";
-      shell = pkgs.zsh;
-      group = "elliot";
-      extraGroups = [ "wheel" "networkmanager" ];
-    };
-
-    users.groups.elliot = {};
-
     # QT Theme
     qt = {
       enable = true;

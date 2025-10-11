@@ -10,6 +10,17 @@
   system.stateVersion = "25.11";
   system.nixos.tags = [ "topaz-init" ];
 
+  ### USER ###
+  users.users.nixuser = {
+    isNormalUser = true;
+    home = "/home/nixuser";
+    description = "";
+    shell = pkgs.zsh;
+    group = "nixuser";
+    extraGroups = [ "wheel" "networkmanager" ];
+  };
+  users.groups.nixuser = {};
+
   ### Bootloader ###
   boot.loader = {
     systemd-boot.enable = true;

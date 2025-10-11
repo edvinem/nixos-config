@@ -6,6 +6,17 @@
   system.stateVersion = "25.11";
   system.nixos.tags = [ "onyx-init" ];
 
+  ### USER ###
+  users.users.elliot = {
+    isNormalUser = true;
+    home = "/home/elliot";
+    description = "";
+    shell = pkgs.zsh;
+    group = "elliot";
+    extraGroups = [ "wheel" "networkmanager" ];
+  };
+  users.groups.elliot = {};
+
   ### Bootloader ###
   boot.loader = {
     systemd-boot.enable = true;
