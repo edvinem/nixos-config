@@ -50,22 +50,4 @@
   security.hax-tools.enable = true;
   security.apparmor.enable = true;
 
-  ### MODULE IMPORTS ###
-  imports = [
-    inputs.lanzaboote.nixosModules.lanzaboote
-    ../../modules/core/core.nix
-    ../../modules/core/bootloader.nix
-    ../../modules/core/proxmox.nix
-    ../../modules/core/auto-login.nix
-    ../../modules/core/keyboard.nix
-    ../../modules/core/sound.nix
-    
-    ../../modules/networking/mullvad.nix
-    ../../modules/networking/ssh.nix
-
-    ../../modules/security/nftables.nix
-    ../../modules/packages/sec-tools.nix
-    ../../modules/packages/hax-tools.nix
-    ../../modules/security/apparmor.nix
-  ];
 }
