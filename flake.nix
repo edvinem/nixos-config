@@ -122,6 +122,11 @@
     # Security inputs
     sops-nix.url = "github:Mic92/sops-nix";
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v0.4.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
     agenix = {
       url = "github:ryantm/agenix";
       inputs = {
