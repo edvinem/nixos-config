@@ -52,6 +52,7 @@
 
   ### MODULE IMPORTS ###
   imports = [
+    inputs.lanzaboote.nixosModules.lanzaboote
     ../../modules/core/core.nix
     ../../modules/core/bootloader.nix
     ../../modules/core/proxmox.nix
