@@ -74,10 +74,6 @@ in {
       style = "kvantum";
     };
 
-    # Boot
-    boot.loader.timeout = 1;
-    boot.loader.systemd-boot.editor = false;
-
     # Kernel
     boot.kernelPackages = kernelPackages;
   };
