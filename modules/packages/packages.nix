@@ -5,7 +5,8 @@
     mediainfo
     ffmpeg
     upower
-
+    tree
+    
     # Terminalverktyg
     wget
     curl
