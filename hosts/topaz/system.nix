@@ -45,15 +45,18 @@
   
   networking.mullvad.enable = true;
   networking.ssh.enable = true;
+  networking.deluge.enable = false;
 
   security.firewall.enable = true;
-  security.sec-tools.enable = true;
-  security.hax-tools.enable = true;
   security.apparmor.enable = true;
+
+  packages.sec-tools.enable = true;
+  packages.hax-tools.enable = true;
+  packages.packages.enable = true;
 
   imports = [
     ../adef/modules.nix
     ../adef/inputs.nix
    ];
-   
+
 }

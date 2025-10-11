@@ -3,9 +3,9 @@
 with lib;
 
 {
-  options.hardware.nvidia.enable = mkEnableOption "Enable NVIDIA proprietary driver configuration (Wayland compatible).";
+  options.desktop.nvidia.enable = mkEnableOption "Enable NVIDIA proprietary driver configuration (Wayland compatible).";
 
-  config = mkIf config.hardware.nvidia.enable {
+  config = mkIf config.desktop.nvidia.enable {
     services.xserver.enable = true;
     services.xserver.videoDrivers = [ "nvidia" ];
 

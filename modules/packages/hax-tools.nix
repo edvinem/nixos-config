@@ -1,9 +1,9 @@
 { config, pkgs, lib, ... }:
 
 {
-  options.security.hax-tools.enable = lib.mkEnableOption "Enable common pentesting & haxing tools";
+  options.packages.hax-tools.enable = lib.mkEnableOption "Enable common pentesting & haxing tools";
 
-  config = lib.mkIf config.security.hax-tools.enable {
+  config = lib.mkIf config.packages.hax-tools.enable {
     environment.systemPackages = with pkgs; [
       # Network analysis
       nmap

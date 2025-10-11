@@ -1,9 +1,9 @@
 { config, lib, pkgs, ... }:
 
 {
-  options.security.sec-tools.enable = lib.mkEnableOption "Enable security tools";
+  options.packages.sec-tools.enable = lib.mkEnableOption "Enable packages sec tools";
 
-  config = lib.mkIf config.security.sec-tools.enable {
+  config = lib.mkIf config.packages.sec-tools.enable {
 
     # Mandatory Access Control
     security.apparmor.enable = true;

@@ -12,6 +12,7 @@
     # Networking
     ../../modules/networking/mullvad.nix
     ../../modules/networking/ssh.nix
+    ../../modules/networking/deluge.nix
     
     # Security
     ../../modules/security/nftables.nix
@@ -20,5 +21,6 @@
     # Packages
     ../../modules/packages/sec-tools.nix
     ../../modules/packages/hax-tools.nix
+    ../../modules/packages/packages.nix
   ];
 }
