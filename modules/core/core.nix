@@ -74,7 +74,7 @@ in {
       style = "kvantum";
     };
 
-    # Kernel
     boot.kernelPackages = kernelPackages;
+
   };
 }
