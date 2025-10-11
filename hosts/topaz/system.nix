@@ -21,12 +21,6 @@
   };
   users.groups.nixuser = {};
 
-  ### Bootloader ###
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
   ### MISC ###
   programs.zsh.enable = true;
 
@@ -35,6 +29,15 @@
   system.core.cpuGovernor = "performance";
   system.kernel.flavor = "latest";
 
+  system.bootloader = {
+    enable = true;
+    type = "bios"; # "efi" or "bios" or "none"
+    loader = ""; # "systemd-boot" or "grub" (bios only)
+    secureBoot = true;
+    timeout = 0;  # Auto-boot when secure
+    enableEditor = false;
+  };
+  
   system.proxmox.enable = true;
   system.keyboard.enable = true;
   system.sound.enable = false;
@@ -51,6 +54,7 @@
   ### MODULE IMPORTS ###
   imports = [
     ../../modules/core/core.nix
+    ../../modules/core/bootloader.nix
     ../../modules/core/proxmox.nix
     ../../modules/core/auto-login.nix
     ../../modules/core/keyboard.nix
