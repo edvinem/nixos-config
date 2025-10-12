@@ -220,21 +220,5 @@ with lib;
       SystemMaxUse=500M
       MaxRetentionSec=1month
     '';
-    
-    # Systemd service hardening for sshd
-    systemd.services.sshd.serviceConfig = {
-      # Security hardening
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateTmp = true;
-      NoNewPrivileges = true;
-      
-      # Resource limits
-      LimitNOFILE = 524288;
-      
-      # Restart on failure
-      Restart = "on-failure";
-      RestartSec = "5s";
-    };
   };
 }
