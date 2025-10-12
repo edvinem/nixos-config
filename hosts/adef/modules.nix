@@ -17,7 +17,8 @@
     # Security
     ../../modules/security/nftables.nix
     ../../modules/security/apparmor.nix
-    
+    ../../modules/security/fail2ban.nix
+
     # Packages
     ../../modules/packages/sec-tools.nix
     ../../modules/packages/hax-tools.nix
