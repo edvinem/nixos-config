@@ -60,41 +60,26 @@ with lib;
         GRAY='\033[0;90m'
         NC='\033[0m' # No Color
         
-        # Box drawing characters
-        TL="╔" TR="╗" BL="╚" BR="╝" H="═" V="║"
-        
         # Get terminal width
-        COLS=$(tput cols 2>/dev/null || echo 80)
+        COLS=$(${pkgs.ncurses}/bin/tput cols 2>/dev/null || echo 80)
         ((COLS > 100)) && COLS=100
-        
-        # Function to draw box line
-        box_line() {
-          local text="$1"
-          local color="$2"
-          local text_len=${pkgs.coreutils}/bin/expr length "$text"
-          local padding=$(( (COLS - text_len - 4) / 2 ))
-          printf "%s%s%*s" "$V" "$color" $padding ""
-          printf "%s" "$text"
-          printf "%*s%s%s\n" $((COLS - text_len - padding - 4)) "" "$NC" "$V"
-        }
         
         echo ""
         
         # Custom banner if set
         ${optionalString (config.system.loginMessage.customBanner != "") ''
-        echo -e "${pkgs.coreutils}/bin/echo -e '${config.system.loginMessage.customBanner}' | ${pkgs.gnused}/bin/sed 's/^/  /'"
+        echo -e "''${CYAN}"
+        echo "${config.system.loginMessage.customBanner}"
+        echo -e "''${NC}"
         echo ""
         ''}
         
         # Header
         HOSTNAME_UPPER=$(${pkgs.coreutils}/bin/echo "$HOSTNAME" | ${pkgs.coreutils}/bin/tr '[:lower:]' '[:upper:]')
-        printf "%s" "$TL"
-        printf '%*s' $((COLS-2)) | ${pkgs.coreutils}/bin/tr ' ' '='
-        printf "%s\n" "$TR"
-        box_line "WELCOME TO $HOSTNAME_UPPER" "$WHITE"
-        printf "%s" "$BL"
-        printf '%*s' $((COLS-2)) | ${pkgs.coreutils}/bin/tr ' ' '='
-        printf "%s\n" "$BR"
+        
+        echo -e "''${WHITE}╔═══════════════════════════════════════════════════════════════════╗''${NC}"
+        echo -e "''${WHITE}║            WELCOME TO $HOSTNAME_UPPER                              ║''${NC}"
+        echo -e "''${WHITE}╚═══════════════════════════════════════════════════════════════════╝''${NC}"
         echo ""
         
         ${optionalString config.system.loginMessage.showSystemInfo ''
@@ -277,6 +262,10 @@ with lib;
       ncurses # for tput
       procps # for uptime, free
       util-linux # for last, who
+      coreutils
+      gnugrep
+      gnused
+      gawk
     ];
   };
 }
