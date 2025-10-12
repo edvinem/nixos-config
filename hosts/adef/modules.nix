@@ -2,12 +2,13 @@
 {
   imports = [
     # Core
-    ../../modules/core/core.nix
-    ../../modules/core/bootloader.nix
-    ../../modules/core/proxmox.nix
-    ../../modules/core/auto-login.nix
-    ../../modules/core/keyboard.nix
-    ../../modules/core/sound.nix
+    ../../modules/system/core.nix
+    ../../modules/system/bootloader.nix
+    ../../modules/system/proxmox.nix
+    ../../modules/system/auto-login.nix
+    ../../modules/system/keyboard.nix
+    ../../modules/system/sound.nix
+    ../../modules/system/login-message.nix
     
     # Networking
     ../../modules/networking/mullvad.nix

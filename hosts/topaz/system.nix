@@ -40,12 +40,21 @@
     timeout = 0;  # Autoboot when secure
     enableEditor = false;
   };
-  
   system.proxmox.enable = true;
   system.keyboard.enable = true;
   system.sound.enable = false;
   system.autoLogin.enable = false;
-  
+  system.loginMessage = {
+  enable = true;
+  showSystemInfo = true;
+  showSecurityStatus = true;
+  showLastLogins = true;
+  showActiveUsers = true;
+  customBanner = ''
+    Your custom ASCII art or text here
+  '';
+};
+
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
   networking.ssh = {
