@@ -38,7 +38,7 @@
       [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
       # Shell tools
-      eval "$(zoxide init zsh)"
+      # eval "$(zoxide init zsh)"
 
       # Keybindings
       bindkey -e

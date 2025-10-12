@@ -18,6 +18,9 @@
     shell = pkgs.zsh;
     group = "nixuser";
     extraGroups = [ "wheel" "networkmanager" ];
+    openssh.authorizedKeys.keys = [
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAGwZZ8pBHegRbfZRwlB9RexsDl8sUUDz/vHCCDdnKrs eddsa-key-20251012
+    ];
   };
   users.groups.nixuser = {};
 
@@ -44,8 +47,25 @@
   system.autoLogin.enable = false;
   
   networking.mullvad.enable = true;
-  networking.ssh.enable = true;
   networking.deluge.enable = false;
+  networking.ssh = {
+  enable = true;
+    port = 22;  # Change to non-standard port for extra security (e.g., 2222)
+    enableFail2ban = true;
+    
+    # Restrict SSH to specific users 
+    allowedUsers = [ "nixuser" ];
+    
+    extraConfig = ''
+      # MaxStartups 10:30:60
+      # ClientAliveCountMax 2
+      
+      # Example: Allow agent forwarding for specific user
+      # Match User nixuser
+      #   AllowAgentForwarding yes
+      #   AllowTcpForwarding yes
+    '';
+};
 
   security.firewall.enable = true;
   security.apparmor.enable = true;
