@@ -12,6 +12,12 @@ with lib;
       description = "SSH port to listen on";
     };
     
+    hostKeyType = mkOption {
+      type = types.enum [ "ed25519" "rsa" "both" ];
+      default = "ed25519";
+      description = "Type of SSH host key to generate (ed25519, rsa, or both)";
+    };
+    
     enableFail2ban = mkOption {
       type = types.bool;
       default = true;
@@ -46,20 +52,36 @@ with lib;
       # Listen on specified port
       ports = [ config.networking.ssh.port ];
       
-      # Host Keys - Server's identity keys (auto-generated)
-      hostKeys = [
-        {
-          type = "ed25519";
-          path = "/etc/ssh/ssh_host_ed25519_key";
-          rounds = 100;  # Extra KDF rounds for security
-        }
-        {
-          type = "rsa";
-          bits = 4096;
-          path = "/etc/ssh/ssh_host_rsa_key";
-          openSSHFormat = true;  # Modern format
-        }
-      ];
+      # Host Keys - Server's identity keys (auto-generated based on type)
+      hostKeys = 
+        if config.networking.ssh.hostKeyType == "ed25519" then [
+          {
+            type = "ed25519";
+            path = "/etc/ssh/ssh_host_ed25519_key";
+            rounds = 100;
+          }
+        ]
+        else if config.networking.ssh.hostKeyType == "rsa" then [
+          {
+            type = "rsa";
+            bits = 4096;
+            path = "/etc/ssh/ssh_host_rsa_key";
+            openSSHFormat = true;
+          }
+        ]
+        else [ # both
+          {
+            type = "ed25519";
+            path = "/etc/ssh/ssh_host_ed25519_key";
+            rounds = 100;
+          }
+          {
+            type = "rsa";
+            bits = 4096;
+            path = "/etc/ssh/ssh_host_rsa_key";
+            openSSHFormat = true;
+          }
+        ];
       
       # Enable SFTP subsystem
       allowSFTP = true;
@@ -120,19 +142,6 @@ with lib;
         MaxAuthTries = 3;
         MaxSessions = 10;
         LoginGraceTime = 30;  # 30 seconds to authenticate
-        
-        # ============================================
-        # Modern Cryptography (2024 Best Practices)
-        # ============================================
-        # Note: Advanced crypto settings can be added in your host config
-        # if not already defined elsewhere in your system.
-        # Uncomment and add to topaz.nix if needed:
-        #
-        # KexAlgorithms = [ "curve25519-sha256" "diffie-hellman-group-exchange-sha256" ];
-        # Ciphers = [ "chacha20-poly1305@openssh.com" "aes256-gcm@openssh.com" ];
-        # Macs = [ "hmac-sha2-512-etm@openssh.com" "hmac-sha2-256-etm@openssh.com" ];
-        # HostKeyAlgorithms = [ "ssh-ed25519" "rsa-sha2-512" ];
-        # PubkeyAcceptedAlgorithms = [ "ssh-ed25519" "rsa-sha2-512" ];
       };
       
       # Extra configuration
