@@ -46,7 +46,7 @@ with lib;
     # Create dynamic MOTD script
     environment.etc."profile.d/login-message.sh" = {
       text = ''
-        #!/usr/bin/env bash
+        #!${pkgs.bash}/bin/bash
         # Enhanced Login Message Script
         
         # Colors
@@ -67,40 +67,33 @@ with lib;
         COLS=$(tput cols 2>/dev/null || echo 80)
         ((COLS > 100)) && COLS=100
         
-        # Function to draw line
-        draw_line() {
-          local char="$1"
-          printf "%s" "$char"
-          printf '%*s' $((COLS-2)) | tr ' ' '='
-          printf "%s\n" "$char"
-        }
-        
         # Function to draw box line
         box_line() {
           local text="$1"
           local color="$2"
-          local text_len=''${#text}
+          local text_len=${pkgs.coreutils}/bin/expr length "$text"
           local padding=$(( (COLS - text_len - 4) / 2 ))
-          printf "%s%s%s " "$V" "''${color}" "$(printf '%*s' $padding)"
+          printf "%s%s%*s" "$V" "$color" $padding ""
           printf "%s" "$text"
-          printf "%s%s%s\n" "$(printf '%*s' $((COLS - text_len - padding - 4)))" "$NC" "$V"
+          printf "%*s%s%s\n" $((COLS - text_len - padding - 4)) "" "$NC" "$V"
         }
         
         echo ""
         
         # Custom banner if set
         ${optionalString (config.system.loginMessage.customBanner != "") ''
-        echo -e "''${CYAN}${config.system.loginMessage.customBanner}''${NC}"
+        echo -e "${pkgs.coreutils}/bin/echo -e '${config.system.loginMessage.customBanner}' | ${pkgs.gnused}/bin/sed 's/^/  /'"
         echo ""
         ''}
         
         # Header
+        HOSTNAME_UPPER=$(${pkgs.coreutils}/bin/echo "$HOSTNAME" | ${pkgs.coreutils}/bin/tr '[:lower:]' '[:upper:]')
         printf "%s" "$TL"
-        printf '%*s' $((COLS-2)) | tr ' ' '='
+        printf '%*s' $((COLS-2)) | ${pkgs.coreutils}/bin/tr ' ' '='
         printf "%s\n" "$TR"
-        box_line "WELCOME TO ''${HOSTNAME^^}" "$WHITE"
+        box_line "WELCOME TO $HOSTNAME_UPPER" "$WHITE"
         printf "%s" "$BL"
-        printf '%*s' $((COLS-2)) | tr ' ' '='
+        printf '%*s' $((COLS-2)) | ${pkgs.coreutils}/bin/tr ' ' '='
         printf "%s\n" "$BR"
         echo ""
         
@@ -108,22 +101,22 @@ with lib;
         # System Information
         echo -e "''${BLUE}╔═══ System Information ═══════════════════════════════════════════╗''${NC}"
         
-        UPTIME=$(uptime -p | sed 's/up //')
-        LOAD=$(uptime | awk -F'load average:' '{print $2}' | xargs)
-        KERNEL=$(uname -r)
-        PROCS=$(nproc)
-        MEM_TOTAL=$(free -h | awk '/^Mem:/ {print $2}')
-        MEM_USED=$(free -h | awk '/^Mem:/ {print $3}')
-        MEM_PERCENT=$(free | awk '/^Mem:/ {printf "%.0f", $3/$2 * 100}')
-        DISK_ROOT=$(df -h / | awk 'NR==2 {print $5}')
+        UPTIME=$(${pkgs.procps}/bin/uptime -p | ${pkgs.gnused}/bin/sed 's/up //')
+        LOAD=$(${pkgs.procps}/bin/uptime | ${pkgs.gawk}/bin/awk -F'load average:' '{print $2}' | ${pkgs.coreutils}/bin/xargs)
+        KERNEL=$(${pkgs.coreutils}/bin/uname -r)
+        PROCS=$(${pkgs.coreutils}/bin/nproc)
+        MEM_TOTAL=$(${pkgs.procps}/bin/free -h | ${pkgs.gawk}/bin/awk '/^Mem:/ {print $2}')
+        MEM_USED=$(${pkgs.procps}/bin/free -h | ${pkgs.gawk}/bin/awk '/^Mem:/ {print $3}')
+        MEM_PERCENT=$(${pkgs.procps}/bin/free | ${pkgs.gawk}/bin/awk '/^Mem:/ {printf "%.0f", $3/$2 * 100}')
+        DISK_ROOT=$(${pkgs.coreutils}/bin/df -h / | ${pkgs.gawk}/bin/awk 'NR==2 {print $5}')
         
-        printf "  ''${CYAN}Hostname:''${NC}      %s\n" "''${HOSTNAME}"
-        printf "  ''${CYAN}Uptime:''${NC}        %s\n" "''${UPTIME}"
-        printf "  ''${CYAN}Load Average:''${NC}  %s\n" "''${LOAD}"
-        printf "  ''${CYAN}Kernel:''${NC}        %s\n" "''${KERNEL}"
-        printf "  ''${CYAN}CPU Cores:''${NC}     %s\n" "''${PROCS}"
-        printf "  ''${CYAN}Memory:''${NC}        %s / %s (''${MEM_PERCENT}%% used)\n" "''${MEM_USED}" "''${MEM_TOTAL}"
-        printf "  ''${CYAN}Disk (root):''${NC}   %s used\n" "''${DISK_ROOT}"
+        printf "  ''${CYAN}Hostname:''${NC}      %s\n" "$HOSTNAME"
+        printf "  ''${CYAN}Uptime:''${NC}        %s\n" "$UPTIME"
+        printf "  ''${CYAN}Load Average:''${NC}  %s\n" "$LOAD"
+        printf "  ''${CYAN}Kernel:''${NC}        %s\n" "$KERNEL"
+        printf "  ''${CYAN}CPU Cores:''${NC}     %s\n" "$PROCS"
+        printf "  ''${CYAN}Memory:''${NC}        %s / %s (%s%% used)\n" "$MEM_USED" "$MEM_TOTAL" "$MEM_PERCENT"
+        printf "  ''${CYAN}Disk (root):''${NC}   %s used\n" "$DISK_ROOT"
         
         echo -e "''${BLUE}╚══════════════════════════════════════════════════════════════════╝''${NC}"
         echo ""
@@ -134,8 +127,8 @@ with lib;
         echo -e "''${YELLOW}╔═══ Login History ════════════════════════════════════════════════╗''${NC}"
         
         # Get PREVIOUS successful logins (exclude current session)
-        CURRENT_PTS=$(tty | sed 's/\/dev\///')
-        LAST_LOGINS=$(last -n 10 -w "$USER" | grep -v "still logged in" | grep -v "$CURRENT_PTS" | head -n 3)
+        CURRENT_PTS=$(${pkgs.coreutils}/bin/tty | ${pkgs.gnused}/bin/sed 's/\/dev\///')
+        LAST_LOGINS=$(${pkgs.util-linux}/bin/last -n 10 -w "$USER" | ${pkgs.gnugrep}/bin/grep -v "still logged in" | ${pkgs.gnugrep}/bin/grep -v "$CURRENT_PTS" | ${pkgs.coreutils}/bin/head -n 3)
         
         if [ -n "$LAST_LOGINS" ]; then
           echo -e "  ''${GREEN}Previous successful logins:''${NC}"
@@ -150,12 +143,12 @@ with lib;
         
         # Failed login attempts since last successful login
         if [ -f /var/log/auth.log ]; then
-          FAILED_LOGINS=$(sudo grep "Failed password" /var/log/auth.log 2>/dev/null | grep "$USER" | tail -n 5 | wc -l)
+          FAILED_LOGINS=$(${pkgs.sudo}/bin/sudo ${pkgs.gnugrep}/bin/grep "Failed password" /var/log/auth.log 2>/dev/null | ${pkgs.gnugrep}/bin/grep "$USER" | ${pkgs.coreutils}/bin/tail -n 5 | ${pkgs.coreutils}/bin/wc -l)
           if [ "$FAILED_LOGINS" -gt 0 ]; then
             echo -e "  ''${RED}⚠ WARNING: $FAILED_LOGINS failed login attempts detected!''${NC}"
-            sudo grep "Failed password" /var/log/auth.log 2>/dev/null | grep "$USER" | tail -n 3 | while IFS= read -r line; do
-              TIMESTAMP=$(echo "$line" | awk '{print $1, $2, $3}')
-              IP=$(echo "$line" | grep -oP 'from \K[0-9.]+')
+            ${pkgs.sudo}/bin/sudo ${pkgs.gnugrep}/bin/grep "Failed password" /var/log/auth.log 2>/dev/null | ${pkgs.gnugrep}/bin/grep "$USER" | ${pkgs.coreutils}/bin/tail -n 3 | while IFS= read -r line; do
+              TIMESTAMP=$(echo "$line" | ${pkgs.gawk}/bin/awk '{print $1, $2, $3}')
+              IP=$(echo "$line" | ${pkgs.gnugrep}/bin/grep -oP 'from \K[0-9.]+')
               printf "    ''${RED}%s from %s''${NC}\n" "$TIMESTAMP" "$IP"
             done
             echo ""
@@ -163,9 +156,9 @@ with lib;
         fi
         
         # Last login from different IP (security check)
-        CURRENT_IP=$(echo $SSH_CONNECTION | awk '{print $1}')
+        CURRENT_IP=$(echo $SSH_CONNECTION | ${pkgs.gawk}/bin/awk '{print $1}')
         if [ -n "$CURRENT_IP" ]; then
-          PREV_IP=$(last -n 20 -w "$USER" | grep -v "$CURRENT_IP" | grep -v "still logged in" | head -n 1 | awk '{print $(NF-1)}')
+          PREV_IP=$(${pkgs.util-linux}/bin/last -n 20 -w "$USER" | ${pkgs.gnugrep}/bin/grep -v "$CURRENT_IP" | ${pkgs.gnugrep}/bin/grep -v "still logged in" | ${pkgs.coreutils}/bin/head -n 1 | ${pkgs.gawk}/bin/awk '{print $(NF-1)}')
           if [ -n "$PREV_IP" ] && [ "$PREV_IP" != "$CURRENT_IP" ]; then
             echo -e "  ''${YELLOW}ℹ Previous login from different IP: $PREV_IP''${NC}"
             echo ""
@@ -178,11 +171,11 @@ with lib;
         
         ${optionalString config.system.loginMessage.showActiveUsers ''
         # Currently logged in users
-        ACTIVE_USERS=$(who | wc -l)
+        ACTIVE_USERS=$(${pkgs.coreutils}/bin/who | ${pkgs.coreutils}/bin/wc -l)
         if [ "$ACTIVE_USERS" -gt 1 ]; then
           echo -e "''${MAGENTA}╔═══ Active Users ═════════════════════════════════════════════════╗''${NC}"
           echo -e "  ''${WHITE}$ACTIVE_USERS users currently logged in:''${NC}"
-          who | while IFS= read -r line; do
+          ${pkgs.coreutils}/bin/who | while IFS= read -r line; do
             printf "    ''${GRAY}%s''${NC}\n" "$line"
           done
           echo -e "''${MAGENTA}╚══════════════════════════════════════════════════════════════════╝''${NC}"
@@ -195,8 +188,8 @@ with lib;
         echo -e "''${RED}╔═══ Security Status ══════════════════════════════════════════════╗''${NC}"
         
         # Fail2ban status
-        if systemctl is-active --quiet fail2ban 2>/dev/null; then
-          BANNED=$(sudo fail2ban-client status sshd 2>/dev/null | grep "Currently banned" | awk '{print $NF}' || echo "0")
+        if ${pkgs.systemd}/bin/systemctl is-active --quiet fail2ban 2>/dev/null; then
+          BANNED=$(${pkgs.sudo}/bin/sudo ${pkgs.fail2ban}/bin/fail2ban-client status sshd 2>/dev/null | ${pkgs.gnugrep}/bin/grep "Currently banned" | ${pkgs.gawk}/bin/awk '{print $NF}' || echo "0")
           if [ "$BANNED" -gt 0 ]; then
             printf "  ''${RED}Fail2ban: Active (%s IPs banned)''${NC}\n" "$BANNED"
           else
@@ -207,16 +200,16 @@ with lib;
         fi
         
         # Firewall status
-        if systemctl is-active --quiet nftables 2>/dev/null; then
+        if ${pkgs.systemd}/bin/systemctl is-active --quiet nftables 2>/dev/null; then
           printf "  ''${GREEN}Firewall: Active (nftables)''${NC}\n"
-        elif systemctl is-active --quiet iptables 2>/dev/null; then
+        elif ${pkgs.systemd}/bin/systemctl is-active --quiet iptables 2>/dev/null; then
           printf "  ''${GREEN}Firewall: Active (iptables)''${NC}\n"
         else
           printf "  ''${RED}Firewall: Inactive''${NC}\n"
         fi
         
         # SSH configuration check
-        if grep -q "^PasswordAuthentication no" /etc/ssh/sshd_config 2>/dev/null; then
+        if ${pkgs.gnugrep}/bin/grep -q "^PasswordAuthentication no" /etc/ssh/sshd_config 2>/dev/null; then
           printf "  ''${GREEN}SSH: Password auth disabled ✓''${NC}\n"
         else
           printf "  ''${YELLOW}SSH: Password auth enabled''${NC}\n"
@@ -224,8 +217,8 @@ with lib;
         
         # System updates available (NixOS)
         if [ -x "$(command -v nix-channel)" ]; then
-          CURRENT_GEN=$(nixos-version | awk '{print $2}' | tr -d '()')
-          printf "  ''${CYAN}NixOS: Generation %s''${NC}\n" "''${CURRENT_GEN}"
+          CURRENT_GEN=$(${pkgs.nix}/bin/nixos-version | ${pkgs.gawk}/bin/awk '{print $2}' | ${pkgs.coreutils}/bin/tr -d '()')
+          printf "  ''${CYAN}NixOS: Generation %s''${NC}\n" "$CURRENT_GEN"
         fi
         
         echo -e "''${RED}╚══════════════════════════════════════════════════════════════════╝''${NC}"
