@@ -124,21 +124,15 @@ with lib;
         # ============================================
         # Modern Cryptography (2024 Best Practices)
         # ============================================
-        
-        # Key Exchange Algorithms (strongest first)
-        KexAlgorithms = "curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512";
-        
-        # Ciphers (strongest first)
-        Ciphers = "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr";
-        
-        # MACs (Message Authentication Codes)
-        Macs = "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com";
-        
-        # Host Key Algorithms
-        HostKeyAlgorithms = "ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-256";
-        
-        # Public Key Accepted Types
-        PubkeyAcceptedAlgorithms = "ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-256";
+        # Note: Advanced crypto settings can be added in your host config
+        # if not already defined elsewhere in your system.
+        # Uncomment and add to topaz.nix if needed:
+        #
+        # KexAlgorithms = [ "curve25519-sha256" "diffie-hellman-group-exchange-sha256" ];
+        # Ciphers = [ "chacha20-poly1305@openssh.com" "aes256-gcm@openssh.com" ];
+        # Macs = [ "hmac-sha2-512-etm@openssh.com" "hmac-sha2-256-etm@openssh.com" ];
+        # HostKeyAlgorithms = [ "ssh-ed25519" "rsa-sha2-512" ];
+        # PubkeyAcceptedAlgorithms = [ "ssh-ed25519" "rsa-sha2-512" ];
       };
       
       # Extra configuration

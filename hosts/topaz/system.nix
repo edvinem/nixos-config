@@ -51,6 +51,7 @@
   networking.ssh = {
     enable = true;
     port = 22; 
+    hostKeyType = "ed25519"; # or "rsa" or "both"
     enableFail2ban = true; 
     allowedUsers = [ "nixuser" ];
   };
