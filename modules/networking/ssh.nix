@@ -205,26 +205,9 @@ with lib;
     # ============================================
     # Fail2ban Protection
     # ============================================
-    services.fail2ban = mkIf config.networking.ssh.enableFail2ban {
-      enable = true;
-      maxretry = 3;
-      ignoreIP = [
-        "127.0.0.1/8"
-        "::1/128"
-        # Add your trusted IPs here
-      ];
-      
-      jails.sshd = ''
-        enabled = true
-        port = ${toString config.networking.ssh.port}
-        filter = sshd
-        logpath = /var/log/auth.log
-        maxretry = 3
-        findtime = 600
-        bantime = 3600
-        action = iptables[name=SSH, port=${toString config.networking.ssh.port}, protocol=tcp]
-      '';
-    };
+    # Note: Configure fail2ban separately in your fail2ban.nix or security module
+    # This just ensures fail2ban is enabled when requested
+    services.fail2ban.enable = mkIf config.networking.ssh.enableFail2ban true;
     
     # ============================================
     # Firewall Configuration

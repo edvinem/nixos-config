@@ -53,18 +53,16 @@
     port = 22; 
     enableFail2ban = true; 
     allowedUsers = [ "nixuser" ];
-    
-    extraConfig = ''
-      # MaxStartups 10:30:60
-      ClientAliveCountMax 1
-      
-      # Example: Allow agent forwarding for specific user
-      # Match User nixuser
-      #   AllowAgentForwarding yes
-      #   AllowTcpForwarding yes
-    '';
-};
+  };
 
+  security.fail2ban = {
+    enable = true;
+    sshPort = 22;  # Must match
+    maxRetry = 3;
+    banTime = 3600;  # 1 hour
+    findTime = 600;  # 10 minutes
+    whitelistIPs = [ ];
+  };
   security.firewall.enable = true;
   security.apparmor.enable = true;
 
