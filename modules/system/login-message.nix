@@ -39,9 +39,9 @@ with lib;
 
   config = mkIf config.system.loginMessage.enable {
     
-    # Disable default MOTD
-    users.motd = null;
-    services.openssh.settings.PrintMotd = false;
+    # Disable default MOTD (use mkForce to override any existing settings)
+    users.motd = mkForce null;
+    services.openssh.settings.PrintMotd = mkForce false;
     
     # Create dynamic MOTD script
     environment.etc."profile.d/login-message.sh" = {
@@ -245,7 +245,7 @@ with lib;
     };
     
     # Source the script in shell profiles
-    programs.bash.interactiveShellInit = ''
+    programs.bash.interactiveShellInit = mkAfter ''
       # Show login message on interactive login shells only
       if [ -n "$PS1" ] && [ -z "$LOGIN_MESSAGE_SHOWN" ]; then
         export LOGIN_MESSAGE_SHOWN=1
@@ -253,7 +253,7 @@ with lib;
       fi
     '';
     
-    programs.zsh.interactiveShellInit = ''
+    programs.zsh.interactiveShellInit = mkAfter ''
       # Show login message on interactive login shells only
       if [ -n "$PS1" ] && [ -z "$LOGIN_MESSAGE_SHOWN" ]; then
         export LOGIN_MESSAGE_SHOWN=1
@@ -262,9 +262,10 @@ with lib;
     '';
     
     # Allow reading auth logs for failed login detection
-    security.sudo.extraRules = [
+    # Only add if the user exists
+    security.sudo.extraRules = mkIf (hasAttr "nixuser" config.users.users) [
       {
-        users = [ config.users.users.nixuser.name or "nixuser" ];
+        users = [ "nixuser" ];
         commands = [
           {
             command = "${pkgs.gnugrep}/bin/grep";
