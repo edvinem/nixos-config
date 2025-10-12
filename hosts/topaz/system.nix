@@ -19,7 +19,7 @@
     group = "nixuser";
     extraGroups = [ "wheel" "networkmanager" ];
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINIvRQOSMRxy6NEx4+Ogc+n6nGchWzRlhpBYXO/ew2H0 eddsa-key-20251012"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
     ];
   };
   users.groups.nixuser = {};
