@@ -87,7 +87,8 @@ with lib;
         echo -e "''${BLUE}╔═══ System Information ═══════════════════════════════════════════╗''${NC}"
         
         UPTIME=$(${pkgs.procps}/bin/uptime -p | ${pkgs.gnused}/bin/sed 's/up //')
-        LOAD=$(${pkgs.procps}/bin/uptime | ${pkgs.gawk}/bin/awk -F'load average:' '{print $2}' | ${pkgs.coreutils}/bin/xargs)
+        LOAD=$(${pkgs.procps}/bin/uptime | ${pkgs.gawk}/bin/awk -F'load average:' '{print $2}')
+        LOAD=$(echo "$LOAD" | ${pkgs.gnused}/bin/sed 's/^[[:space:]]*//')  # Trim leading spaces
         KERNEL=$(${pkgs.coreutils}/bin/uname -r)
         PROCS=$(${pkgs.coreutils}/bin/nproc)
         MEM_TOTAL=$(${pkgs.procps}/bin/free -h | ${pkgs.gawk}/bin/awk '/^Mem:/ {print $2}')
@@ -201,9 +202,12 @@ with lib;
         fi
         
         # System updates available (NixOS)
-        if [ -x "$(command -v nix-channel)" ]; then
-          CURRENT_GEN=$(${pkgs.nix}/bin/nixos-version | ${pkgs.gawk}/bin/awk '{print $2}' | ${pkgs.coreutils}/bin/tr -d '()')
+        if [ -x /run/current-system/sw/bin/nixos-version ]; then
+          CURRENT_GEN=$(/run/current-system/sw/bin/nixos-version | ${pkgs.gawk}/bin/awk '{print $2}' | ${pkgs.coreutils}/bin/tr -d '()')
           printf "  ''${CYAN}NixOS: Generation %s''${NC}\n" "$CURRENT_GEN"
+        elif [ -f /etc/os-release ]; then
+          VERSION=$(${pkgs.gnugrep}/bin/grep VERSION_ID /etc/os-release | ${pkgs.coreutils}/bin/cut -d'"' -f2)
+          printf "  ''${CYAN}NixOS: %s''${NC}\n" "$VERSION"
         fi
         
         echo -e "''${RED}╚══════════════════════════════════════════════════════════════════╝''${NC}"
@@ -262,10 +266,11 @@ with lib;
       ncurses # for tput
       procps # for uptime, free
       util-linux # for last, who
-      coreutils
+      coreutils # for cut, tr, wc, head, tail, etc
       gnugrep
       gnused
       gawk
+      systemd # for systemctl
     ];
   };
 }

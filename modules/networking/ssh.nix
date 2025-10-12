@@ -52,13 +52,13 @@ with lib;
       # Listen on specified port
       ports = [ config.networking.ssh.port ];
       
-      # Host Keys - Server's identity keys (auto-generated based on type)
+      # Host Keys - Server's identity keys (generated ONCE, never regenerated)
+      # Using default rounds and settings to avoid triggering regeneration
       hostKeys = 
         if config.networking.ssh.hostKeyType == "ed25519" then [
           {
             type = "ed25519";
             path = "/etc/ssh/ssh_host_ed25519_key";
-            rounds = 100;
           }
         ]
         else if config.networking.ssh.hostKeyType == "rsa" then [
@@ -66,20 +66,17 @@ with lib;
             type = "rsa";
             bits = 4096;
             path = "/etc/ssh/ssh_host_rsa_key";
-            openSSHFormat = true;
           }
         ]
         else [ # both
           {
             type = "ed25519";
             path = "/etc/ssh/ssh_host_ed25519_key";
-            rounds = 100;
           }
           {
             type = "rsa";
             bits = 4096;
             path = "/etc/ssh/ssh_host_rsa_key";
-            openSSHFormat = true;
           }
         ];
       
