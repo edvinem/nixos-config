@@ -50,9 +50,6 @@
   showSecurityStatus = true;
   showLastLogins = true;
   showActiveUsers = true;
-  customBanner = ''
-    Your custom ASCII art or text here
-  '';
 };
 
   networking.mullvad.enable = true;
