@@ -1,0 +1,28 @@
+{ inputs, ... }:
+{
+  imports = [
+    # Core
+    ../../modules/system/core.nix
+    ../../modules/system/bootloader.nix
+    ../../modules/system/proxmox.nix
+    ../../modules/system/auto-login.nix
+    ../../modules/system/keyboard.nix
+    ../../modules/system/sound.nix
+    ../../modules/system/login-message.nix
+    
+    # Networking
+    ../../modules/networking/mullvad.nix
+    ../../modules/networking/ssh.nix
+    ../../modules/networking/deluge.nix
+    
+    # Security
+    ../../modules/security/nftables.nix
+    ../../modules/security/apparmor.nix
+    ../../modules/security/fail2ban.nix
+
+    # Packages
+    ../../modules/packages/sec-tools.nix
+    ../../modules/packages/hax-tools.nix
+    ../../modules/packages/packages.nix
+  ];
+}

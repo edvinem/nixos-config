@@ -1,0 +1,288 @@
+{ lib, config, pkgs, ... }:
+
+with lib;
+
+{
+  options.system.loginMessage = {
+    enable = mkEnableOption "Enable enhanced login message with security info";
+    
+    showSystemInfo = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Show system information (hostname, uptime, load)";
+    };
+    
+    showSecurityStatus = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Show security status (fail2ban, firewall, updates)";
+    };
+    
+    showLastLogins = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Show last 3 login attempts (successful and failed)";
+    };
+    
+    showActiveUsers = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Show currently logged in users";
+    };
+    
+    customBanner = mkOption {
+      type = types.lines;
+      default = "";
+      description = "Custom banner text to show before system info";
+    };
+  };
+
+  config = mkIf config.system.loginMessage.enable {
+    
+    # Disable default MOTD
+    users.motd = null;
+    services.openssh.settings.PrintMotd = false;
+    
+    # Create dynamic MOTD script
+    environment.etc."profile.d/login-message.sh" = {
+      text = ''
+        #!/usr/bin/env bash
+        # Enhanced Login Message Script
+        
+        # Colors
+        RED='\033[0;31m'
+        GREEN='\033[0;32m'
+        YELLOW='\033[1;33m'
+        BLUE='\033[0;34m'
+        MAGENTA='\033[0;35m'
+        CYAN='\033[0;36m'
+        WHITE='\033[1;37m'
+        GRAY='\033[0;90m'
+        NC='\033[0m' # No Color
+        
+        # Box drawing characters
+        TL="╔" TR="╗" BL="╚" BR="╝" H="═" V="║"
+        
+        # Get terminal width
+        COLS=$(tput cols 2>/dev/null || echo 80)
+        ((COLS > 100)) && COLS=100
+        
+        # Function to draw line
+        draw_line() {
+          local char="$1"
+          printf "%s" "$char"
+          printf '%*s' $((COLS-2)) | tr ' ' '='
+          printf "%s\n" "$char"
+        }
+        
+        # Function to draw box line
+        box_line() {
+          local text="$1"
+          local color="$2"
+          local text_len=''${#text}
+          local padding=$(( (COLS - text_len - 4) / 2 ))
+          printf "%s%s%s " "$V" "''${color}" "$(printf '%*s' $padding)"
+          printf "%s" "$text"
+          printf "%s%s%s\n" "$(printf '%*s' $((COLS - text_len - padding - 4)))" "$NC" "$V"
+        }
+        
+        echo ""
+        
+        # Custom banner if set
+        ${optionalString (config.system.loginMessage.customBanner != "") ''
+        echo -e "''${CYAN}${config.system.loginMessage.customBanner}''${NC}"
+        echo ""
+        ''}
+        
+        # Header
+        printf "%s" "$TL"
+        printf '%*s' $((COLS-2)) | tr ' ' '='
+        printf "%s\n" "$TR"
+        box_line "WELCOME TO ''${HOSTNAME^^}" "$WHITE"
+        printf "%s" "$BL"
+        printf '%*s' $((COLS-2)) | tr ' ' '='
+        printf "%s\n" "$BR"
+        echo ""
+        
+        ${optionalString config.system.loginMessage.showSystemInfo ''
+        # System Information
+        echo -e "''${BLUE}╔═══ System Information ═══════════════════════════════════════════╗''${NC}"
+        
+        UPTIME=$(uptime -p | sed 's/up //')
+        LOAD=$(uptime | awk -F'load average:' '{print $2}' | xargs)
+        KERNEL=$(uname -r)
+        PROCS=$(nproc)
+        MEM_TOTAL=$(free -h | awk '/^Mem:/ {print $2}')
+        MEM_USED=$(free -h | awk '/^Mem:/ {print $3}')
+        MEM_PERCENT=$(free | awk '/^Mem:/ {printf "%.0f", $3/$2 * 100}')
+        DISK_ROOT=$(df -h / | awk 'NR==2 {print $5}')
+        
+        printf "  ''${CYAN}Hostname:''${NC}      %s\n" "''${HOSTNAME}"
+        printf "  ''${CYAN}Uptime:''${NC}        %s\n" "''${UPTIME}"
+        printf "  ''${CYAN}Load Average:''${NC}  %s\n" "''${LOAD}"
+        printf "  ''${CYAN}Kernel:''${NC}        %s\n" "''${KERNEL}"
+        printf "  ''${CYAN}CPU Cores:''${NC}     %s\n" "''${PROCS}"
+        printf "  ''${CYAN}Memory:''${NC}        %s / %s (''${MEM_PERCENT}%% used)\n" "''${MEM_USED}" "''${MEM_TOTAL}"
+        printf "  ''${CYAN}Disk (root):''${NC}   %s used\n" "''${DISK_ROOT}"
+        
+        echo -e "''${BLUE}╚══════════════════════════════════════════════════════════════════╝''${NC}"
+        echo ""
+        ''}
+        
+        ${optionalString config.system.loginMessage.showLastLogins ''
+        # Last Login Information (PREVIOUS logins, not current!)
+        echo -e "''${YELLOW}╔═══ Login History ════════════════════════════════════════════════╗''${NC}"
+        
+        # Get PREVIOUS successful logins (exclude current session)
+        CURRENT_PTS=$(tty | sed 's/\/dev\///')
+        LAST_LOGINS=$(last -n 10 -w "$USER" | grep -v "still logged in" | grep -v "$CURRENT_PTS" | head -n 3)
+        
+        if [ -n "$LAST_LOGINS" ]; then
+          echo -e "  ''${GREEN}Previous successful logins:''${NC}"
+          echo "$LAST_LOGINS" | while IFS= read -r line; do
+            printf "    ''${GRAY}%s''${NC}\n" "$line"
+          done
+        else
+          echo -e "  ''${GREEN}No previous login history found''${NC}"
+        fi
+        
+        echo ""
+        
+        # Failed login attempts since last successful login
+        if [ -f /var/log/auth.log ]; then
+          FAILED_LOGINS=$(sudo grep "Failed password" /var/log/auth.log 2>/dev/null | grep "$USER" | tail -n 5 | wc -l)
+          if [ "$FAILED_LOGINS" -gt 0 ]; then
+            echo -e "  ''${RED}⚠ WARNING: $FAILED_LOGINS failed login attempts detected!''${NC}"
+            sudo grep "Failed password" /var/log/auth.log 2>/dev/null | grep "$USER" | tail -n 3 | while IFS= read -r line; do
+              TIMESTAMP=$(echo "$line" | awk '{print $1, $2, $3}')
+              IP=$(echo "$line" | grep -oP 'from \K[0-9.]+')
+              printf "    ''${RED}%s from %s''${NC}\n" "$TIMESTAMP" "$IP"
+            done
+            echo ""
+          fi
+        fi
+        
+        # Last login from different IP (security check)
+        CURRENT_IP=$(echo $SSH_CONNECTION | awk '{print $1}')
+        if [ -n "$CURRENT_IP" ]; then
+          PREV_IP=$(last -n 20 -w "$USER" | grep -v "$CURRENT_IP" | grep -v "still logged in" | head -n 1 | awk '{print $(NF-1)}')
+          if [ -n "$PREV_IP" ] && [ "$PREV_IP" != "$CURRENT_IP" ]; then
+            echo -e "  ''${YELLOW}ℹ Previous login from different IP: $PREV_IP''${NC}"
+            echo ""
+          fi
+        fi
+        
+        echo -e "''${YELLOW}╚══════════════════════════════════════════════════════════════════╝''${NC}"
+        echo ""
+        ''}
+        
+        ${optionalString config.system.loginMessage.showActiveUsers ''
+        # Currently logged in users
+        ACTIVE_USERS=$(who | wc -l)
+        if [ "$ACTIVE_USERS" -gt 1 ]; then
+          echo -e "''${MAGENTA}╔═══ Active Users ═════════════════════════════════════════════════╗''${NC}"
+          echo -e "  ''${WHITE}$ACTIVE_USERS users currently logged in:''${NC}"
+          who | while IFS= read -r line; do
+            printf "    ''${GRAY}%s''${NC}\n" "$line"
+          done
+          echo -e "''${MAGENTA}╚══════════════════════════════════════════════════════════════════╝''${NC}"
+          echo ""
+        fi
+        ''}
+        
+        ${optionalString config.system.loginMessage.showSecurityStatus ''
+        # Security Status
+        echo -e "''${RED}╔═══ Security Status ══════════════════════════════════════════════╗''${NC}"
+        
+        # Fail2ban status
+        if systemctl is-active --quiet fail2ban 2>/dev/null; then
+          BANNED=$(sudo fail2ban-client status sshd 2>/dev/null | grep "Currently banned" | awk '{print $NF}' || echo "0")
+          if [ "$BANNED" -gt 0 ]; then
+            printf "  ''${RED}Fail2ban: Active (%s IPs banned)''${NC}\n" "$BANNED"
+          else
+            printf "  ''${GREEN}Fail2ban: Active (0 IPs banned)''${NC}\n"
+          fi
+        else
+          printf "  ''${YELLOW}Fail2ban: Inactive''${NC}\n"
+        fi
+        
+        # Firewall status
+        if systemctl is-active --quiet nftables 2>/dev/null; then
+          printf "  ''${GREEN}Firewall: Active (nftables)''${NC}\n"
+        elif systemctl is-active --quiet iptables 2>/dev/null; then
+          printf "  ''${GREEN}Firewall: Active (iptables)''${NC}\n"
+        else
+          printf "  ''${RED}Firewall: Inactive''${NC}\n"
+        fi
+        
+        # SSH configuration check
+        if grep -q "^PasswordAuthentication no" /etc/ssh/sshd_config 2>/dev/null; then
+          printf "  ''${GREEN}SSH: Password auth disabled ✓''${NC}\n"
+        else
+          printf "  ''${YELLOW}SSH: Password auth enabled''${NC}\n"
+        fi
+        
+        # System updates available (NixOS)
+        if [ -x "$(command -v nix-channel)" ]; then
+          CURRENT_GEN=$(nixos-version | awk '{print $2}' | tr -d '()')
+          printf "  ''${CYAN}NixOS: Generation %s''${NC}\n" "''${CURRENT_GEN}"
+        fi
+        
+        echo -e "''${RED}╚══════════════════════════════════════════════════════════════════╝''${NC}"
+        echo ""
+        ''}
+        
+        # Footer with tips
+        echo -e "''${GRAY}═══════════════════════════════════════════════════════════════════''${NC}"
+        echo -e "  ''${WHITE}Quick Commands:''${NC}"
+        echo -e "    ''${CYAN}last''${NC}           - View login history"
+        echo -e "    ''${CYAN}journalctl -u sshd -f''${NC} - Monitor SSH logs"
+        echo -e "    ''${CYAN}sudo fail2ban-client status sshd''${NC} - Check banned IPs"
+        echo -e "''${GRAY}═══════════════════════════════════════════════════════════════════''${NC}"
+        echo ""
+      '';
+      mode = "0755";
+    };
+    
+    # Source the script in shell profiles
+    programs.bash.interactiveShellInit = ''
+      # Show login message on interactive login shells only
+      if [ -n "$PS1" ] && [ -z "$LOGIN_MESSAGE_SHOWN" ]; then
+        export LOGIN_MESSAGE_SHOWN=1
+        source /etc/profile.d/login-message.sh
+      fi
+    '';
+    
+    programs.zsh.interactiveShellInit = ''
+      # Show login message on interactive login shells only
+      if [ -n "$PS1" ] && [ -z "$LOGIN_MESSAGE_SHOWN" ]; then
+        export LOGIN_MESSAGE_SHOWN=1
+        source /etc/profile.d/login-message.sh
+      fi
+    '';
+    
+    # Allow reading auth logs for failed login detection
+    security.sudo.extraRules = [
+      {
+        users = [ config.users.users.nixuser.name or "nixuser" ];
+        commands = [
+          {
+            command = "${pkgs.gnugrep}/bin/grep";
+            options = [ "NOPASSWD" ];
+          }
+          {
+            command = "${pkgs.fail2ban}/bin/fail2ban-client";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
+    
+    # Ensure required packages are available
+    environment.systemPackages = with pkgs; [
+      ncurses # for tput
+      procps # for uptime, free
+      util-linux # for last, who
+    ];
+  };
+}
