@@ -135,7 +135,7 @@ with lib;
         # Logging
         LogLevel = "VERBOSE";  # Log authentication attempts
         SyslogFacility = "AUTH";
-        PrintMotd = false;  # We'll use our own MOTD
+        PrintMotd = false;  # Handled by login-message module if enabled
         
         # Strict security
         StrictModes = true;
@@ -196,20 +196,6 @@ with lib;
       ssh-audit  # SSH server auditing tool
       mosh       # Mobile shell (robust SSH alternative)
     ];
-    
-    # ============================================
-    # Custom MOTD (Message of the Day)
-    # ============================================
-    users.motd = ''
-      
-      ╔════════════════════════════════════════════════╗
-      ║          Welcome to ${config.networking.hostName}
-      ║  SSH Security: HARDENED                        
-      ║  Monitoring:   ACTIVE                          
-      ╚════════════════════════════════════════════════╝
-      
-      Last login will be shown below:
-    '';
     
     # ============================================
     # Monitoring & Logging
