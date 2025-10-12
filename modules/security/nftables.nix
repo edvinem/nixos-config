@@ -35,12 +35,6 @@ with lib;
           # SSH
           tcp dport 22 accept
 
-          # Deluge
-          tcp dport 58846 accept
-          tcp dport 8112 accept
-          tcp dport 6881-6889 accept
-          udp dport 6881-6889 accept
-
           counter log prefix "nftables-input-drop: " flags all
           drop
         }

@@ -12,12 +12,6 @@ with lib;
       description = "SSH port to listen on";
     };
     
-    hostKeyType = mkOption {
-      type = types.enum [ "ed25519" "rsa" "both" ];
-      default = "ed25519";
-      description = "Type of SSH host key to generate (ed25519, rsa, or both)";
-    };
-    
     enableFail2ban = mkOption {
       type = types.bool;
       default = true;
@@ -52,38 +46,18 @@ with lib;
       # Listen on specified port
       ports = [ config.networking.ssh.port ];
       
-      # Host Keys - Server's identity keys (generated ONCE, never regenerated)
-      # Using default rounds and settings to avoid triggering regeneration
-      hostKeys = 
-        if config.networking.ssh.hostKeyType == "ed25519" then [
-          {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
-          }
-        ]
-        else if config.networking.ssh.hostKeyType == "rsa" then [
-          {
-            type = "rsa";
-            bits = 4096;
-            path = "/etc/ssh/ssh_host_rsa_key";
-          }
-        ]
-        else [ # both
-          {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
-          }
-          {
-            type = "rsa";
-            bits = 4096;
-            path = "/etc/ssh/ssh_host_rsa_key";
-          }
-        ];
+      # Use default host key configuration (auto-generates in /etc/ssh/)
+      # NixOS will automatically generate these keys if they don't exist:
+      # - /etc/ssh/ssh_host_ed25519_key
+      # - /etc/ssh/ssh_host_ed25519_key.pub
+      # - /etc/ssh/ssh_host_rsa_key (if needed)
+      # - /etc/ssh/ssh_host_rsa_key.pub (if needed)
+      
+      # We don't specify hostKeys here to use NixOS defaults
+      # This ensures keys are in standard locations
       
       # Enable SFTP subsystem
       allowSFTP = true;
-      sftpServerExecutable = "internal-sftp";
-      sftpFlags = [ "-f AUTHPRIV" "-l INFO" ];
       
       # Banner (optional - shows before login)
       banner = ''
@@ -101,8 +75,8 @@ with lib;
         PermitRootLogin = "no";
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
-        ChallengeResponseAuthentication = false;
         PubkeyAuthentication = true;
+        AuthorizedKeysFile = ".ssh/authorized_keys";  # Default location
         
         # PAM (keep enabled for session management)
         UsePAM = true;
@@ -117,28 +91,31 @@ with lib;
         
         # Disable dangerous features
         PermitUserEnvironment = false;
-        X11Forwarding = false;  # Enable only if you need it
-        AllowAgentForwarding = false;  # Security risk if enabled
-        AllowTcpForwarding = false;  # Disable port forwarding by default
+        X11Forwarding = false;
+        AllowAgentForwarding = false;
+        AllowTcpForwarding = false;
         GatewayPorts = "no";
         
         # Performance & Reliability
-        UseDns = false;  # Faster connections
+        UseDns = false;
         Compression = true;
         TCPKeepAlive = true;
-        ClientAliveInterval = 300;  # 5 minutes
-        ClientAliveCountMax = 2;  # Disconnect after 10 min idle
+        ClientAliveInterval = 300;
+        ClientAliveCountMax = 2;
         
         # Logging
-        LogLevel = "VERBOSE";  # Log authentication attempts
+        LogLevel = "VERBOSE";
         SyslogFacility = "AUTH";
-        PrintMotd = false;  # Handled by login-message module if enabled
+        PrintMotd = false;
         
         # Strict security
         StrictModes = true;
         MaxAuthTries = 3;
         MaxSessions = 10;
-        LoginGraceTime = 30;  # 30 seconds to authenticate
+        LoginGraceTime = 30;
+        
+        # Use only strong host key algorithms
+        HostKeyAlgorithms = "ssh-ed25519,rsa-sha2-512,rsa-sha2-256";
       };
       
       # Extra configuration
@@ -146,13 +123,16 @@ with lib;
     };
     
     # ============================================
-    # SSH Agent (for client-side key management)
+    # SSH Client Configuration
     # ============================================
     programs.ssh = {
       startAgent = true;
       
-      # Extra client configuration
+      # Client configuration
       extraConfig = ''
+        # Use standard locations for keys
+        UserKnownHostsFile ~/.ssh/known_hosts
+        
         # Connection sharing for faster subsequent connections
         ControlMaster auto
         ControlPath ~/.ssh/control-%r@%h:%p
@@ -163,45 +143,24 @@ with lib;
         
         # Preferred algorithms (client side)
         HostKeyAlgorithms ssh-ed25519,rsa-sha2-512,rsa-sha2-256
-        KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+        KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
         Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
         MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
-        
-        # Visual host key for verification
-        VisualHostKey yes
       '';
     };
     
     # ============================================
     # Fail2ban Protection
     # ============================================
-    # Note: Configure fail2ban separately in your fail2ban.nix or security module
-    # This just ensures fail2ban is enabled when requested
     services.fail2ban.enable = mkIf config.networking.ssh.enableFail2ban true;
-    
-    # ============================================
-    # Firewall Configuration
-    # ============================================
-    # Note: Firewall rules should be configured in your nftables.nix
-    # SSH port and rate limiting rules belong there
     
     # ============================================
     # System Packages
     # ============================================
     environment.systemPackages = with pkgs; [
       openssh
-      ssh-audit  # SSH server auditing tool
-      mosh       # Mobile shell (robust SSH alternative)
+      ssh-audit
+      mosh
     ];
-    
-    # ============================================
-    # Monitoring & Logging
-    # ============================================
-    
-    # Enhanced auth logging
-    services.journald.extraConfig = ''
-      SystemMaxUse=500M
-      MaxRetentionSec=1month
-    '';
   };
 }
