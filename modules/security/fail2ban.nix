@@ -37,12 +37,12 @@ with lib;
     };
   };
 
-  config = mkIf config.security.fail2ban-custom.enable {
+  config = mkIf config.security.fail2ban.enable {
     
     services.fail2ban = {
       enable = true;
-      maxretry = config.security.fail2ban-custom.maxRetry;
-      ignoreIP = config.security.fail2ban-custom.whitelistIPs;
+      maxretry = config.security.fail2ban.maxRetry;
+      ignoreIP = config.security.fail2ban.whitelistIPs;
       
       # Ban action configuration
       banaction = "nftables-multiport";
@@ -53,12 +53,12 @@ with lib;
         sshd = {
           settings = {
             enabled = true;
-            port = config.security.fail2ban-custom.sshPort;
+            port = config.security.fail2ban.sshPort;
             filter = "sshd";
             logpath = "/var/log/auth.log";
-            maxretry = config.security.fail2ban-custom.maxRetry;
-            findtime = config.security.fail2ban-custom.findTime;
-            bantime = config.security.fail2ban-custom.banTime;
+            maxretry = config.security.fail2ban.maxRetry;
+            findtime = config.security.fail2ban.findTime;
+            bantime = config.security.fail2ban.banTime;
             
             # Action with nftables
             action = "%(action_mwl)s";
