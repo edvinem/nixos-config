@@ -40,7 +40,7 @@ with lib;
   config = mkIf config.system.loginMessage.enable {
     
     # Disable default MOTD (use mkForce to override any existing settings)
-    users.motd = mkForce null;
+    users.motd = mkForce "";  # Empty string, not null
     services.openssh.settings.PrintMotd = mkForce false;
     
     # Create dynamic MOTD script
