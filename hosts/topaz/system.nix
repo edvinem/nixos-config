@@ -49,16 +49,14 @@
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
   networking.ssh = {
-  enable = true;
-    port = 22;  # Change to non-standard port for extra security (e.g., 2222)
-    enableFail2ban = true;
-    
-    # Restrict SSH to specific users 
+    enable = true;
+    port = 22; 
+    enableFail2ban = true; 
     allowedUsers = [ "nixuser" ];
     
     extraConfig = ''
       # MaxStartups 10:30:60
-      # ClientAliveCountMax 2
+      ClientAliveCountMax 1
       
       # Example: Allow agent forwarding for specific user
       # Match User nixuser
