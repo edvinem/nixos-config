@@ -74,6 +74,9 @@ with lib;
         echo ""
         ''}
         
+        # Get hostname
+        HOSTNAME=$(${pkgs.nettools}/bin/hostname || ${pkgs.coreutils}/bin/uname -n || echo "unknown")
+        
         # Header
         HOSTNAME_UPPER=$(${pkgs.coreutils}/bin/echo "$HOSTNAME" | ${pkgs.coreutils}/bin/tr '[:lower:]' '[:upper:]')
         
