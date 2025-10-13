@@ -87,6 +87,7 @@
   packages.server-tools = {
     enable = true;
     enableVSCodeServer = true;
+    vscodeServerEnableFHS = true;
     enableDevelopmentTools = false; # Def true
     enableContainers = true;
   };
