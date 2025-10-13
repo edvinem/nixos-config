@@ -16,7 +16,7 @@
     ../../modules/networking/deluge.nix
     
     # Security
-    ../../modules/security/nftables.nix
+    ../../modules/security/firewall.nix
     ../../modules/security/apparmor.nix
     ../../modules/security/fail2ban.nix
 
