@@ -57,7 +57,6 @@
     hostKeyType = "ed25519"; # or "rsa" or "both"
     enableFail2ban = true; 
     allowedUsers = [ "nixuser" ];
-    authorizedKeysPath = ".ssh/authorized_keys"; # Default is "/etc/ssh/authorized_keys.d/%u";
     userKeys.nixuser = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
     ];
