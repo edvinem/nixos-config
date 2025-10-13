@@ -31,6 +31,25 @@ with lib;
       description = "List of users allowed to SSH (empty = all users allowed)";
     };
     
+    # New key management options
+    userKeys = mkOption {
+      type = types.attrsOf (types.listOf types.str);
+      default = {};
+      example = {
+        nixuser = [
+          "ssh-ed25519 AAAA... user@host"
+        ];
+      };
+      description = "SSH public keys per user";
+    };
+    
+    authorizedKeysPath = mkOption {
+      type = types.str;
+      default = "/etc/ssh/authorized_keys.d/%u";
+      example = ".ssh/authorized_keys";
+      description = "Path for authorized_keys file (relative to user home or absolute)";
+    };
+    
     extraConfig = mkOption {
       type = types.lines;
       default = "";
@@ -52,8 +71,10 @@ with lib;
       # Listen on specified port
       ports = [ config.networking.ssh.port ];
       
+      # Configure authorized keys path
+      authorizedKeysFiles = [ config.networking.ssh.authorizedKeysPath ];
+      
       # Host Keys - Server's identity keys (generated ONCE, never regenerated)
-      # Using default rounds and settings to avoid triggering regeneration
       hostKeys = 
         if config.networking.ssh.hostKeyType == "ed25519" then [
           {
@@ -117,33 +138,40 @@ with lib;
         
         # Disable dangerous features
         PermitUserEnvironment = false;
-        X11Forwarding = false;  # Enable only if you need it
-        AllowAgentForwarding = false;  # Security risk if enabled
-        AllowTcpForwarding = false;  # Disable port forwarding by default
+        X11Forwarding = false;
+        AllowAgentForwarding = false;
+        AllowTcpForwarding = false;
         GatewayPorts = "no";
         
         # Performance & Reliability
-        UseDns = false;  # Faster connections
+        UseDns = false;
         Compression = true;
         TCPKeepAlive = true;
-        ClientAliveInterval = 300;  # 5 minutes
-        ClientAliveCountMax = 2;  # Disconnect after 10 min idle
+        ClientAliveInterval = 300;
+        ClientAliveCountMax = 2;
         
         # Logging
-        LogLevel = "VERBOSE";  # Log authentication attempts
+        LogLevel = "VERBOSE";
         SyslogFacility = "AUTH";
-        PrintMotd = false;  # Handled by login-message module if enabled
+        PrintMotd = false;
         
         # Strict security
         StrictModes = true;
         MaxAuthTries = 3;
         MaxSessions = 10;
-        LoginGraceTime = 30;  # 30 seconds to authenticate
+        LoginGraceTime = 30;
       };
       
       # Extra configuration
       extraConfig = config.networking.ssh.extraConfig;
     };
+    
+    # ============================================
+    # User Key Management
+    # ============================================
+    users.users = mapAttrs (username: keys: {
+      openssh.authorizedKeys.keys = keys;
+    }) config.networking.ssh.userKeys;
     
     # ============================================
     # SSH Agent (for client-side key management)
@@ -175,30 +203,20 @@ with lib;
     # ============================================
     # Fail2ban Protection
     # ============================================
-    # Note: Configure fail2ban separately in your fail2ban.nix or security module
-    # This just ensures fail2ban is enabled when requested
     services.fail2ban.enable = mkIf config.networking.ssh.enableFail2ban true;
-    
-    # ============================================
-    # Firewall Configuration
-    # ============================================
-    # Note: Firewall rules should be configured in your nftables.nix
-    # SSH port and rate limiting rules belong there
     
     # ============================================
     # System Packages
     # ============================================
     environment.systemPackages = with pkgs; [
       openssh
-      ssh-audit  # SSH server auditing tool
-      mosh       # Mobile shell (robust SSH alternative)
+      ssh-audit
+      mosh
     ];
     
     # ============================================
     # Monitoring & Logging
     # ============================================
-    
-    # Enhanced auth logging
     services.journald.extraConfig = ''
       SystemMaxUse=500M
       MaxRetentionSec=1month
