@@ -7,8 +7,11 @@ with lib;
   # Import VS Code Server module at top level
   # ============================================
   imports = [
-    (builtins.fetchTarball "https://github.com/nix-community/nixos-vscode-server/tarball/master")
-  ];
+        (builtins.fetchTarball {
+        url = "https://github.com/nix-community/nixos-vscode-server/archive/master.tar.gz";
+        sha256 = "0000000000000000000000000000000000000000000000000000";
+        })
+    ];
 
   options.packages.server-tools = {
     enable = mkEnableOption "Enable server development tools";
