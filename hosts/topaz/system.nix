@@ -37,7 +37,6 @@
     timeout = 0;  # Autoboot when secure
     enableEditor = false;
   };
-  system.proxmox.enable = true;
   system.keyboard.enable = true;
   system.sound.enable = false;
   system.autoLogin.enable = false;
@@ -80,9 +79,9 @@
   };
   security.apparmor.enable = true;
 
-  packages.packages.enable = true;
-  packages.sec-tools.enable = true;
-  packages.hax-tools.enable = true;
+  packages.packages.enable = false;
+  packages.sec-tools.enable = false;
+  packages.hax-tools.enable = false;
   packages.vm-tools.enable = true;
   packages.server-tools = {
     enable = true;
