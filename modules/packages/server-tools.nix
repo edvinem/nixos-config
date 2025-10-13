@@ -9,7 +9,7 @@ with lib;
     enableVSCodeServer = mkOption {
       type = types.bool;
       default = true;
-      description = "Enable VS Code Server for remote development (requires vscode-server module)";
+      description = "Enable VS Code Server for remote development";
     };
     
     vscodeServerEnableFHS = mkOption {
@@ -43,7 +43,7 @@ with lib;
     # ============================================
     # VS Code Server Configuration
     # ============================================
-    # Note: Requires vscode-server module to be imported in system.nix
+    # Configured via flake input (inputs.vscode-server)
     services.vscode-server = mkIf config.packages.server-tools.enableVSCodeServer {
       enable = true;
       enableFHS = config.packages.server-tools.vscodeServerEnableFHS;
@@ -143,6 +143,5 @@ with lib;
     users.users = mkIf config.packages.server-tools.enableContainers {
       nixuser.extraGroups = [ "docker" ];
     };
-    
-  };
+
 }
