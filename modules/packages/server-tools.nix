@@ -3,20 +3,13 @@
 with lib;
 
 {
-  imports = [
-    (builtins.fetchTarball {
-      url = "https://github.com/nix-community/nixos-vscode-server/archive/master.tar.gz";
-      sha256 = "1rdn70jrg5mxmkkrpy2xk8lydmlc707sk0zb35426v1yxxka10by";
-    })
-  ];
-
   options.packages.server-tools = {
     enable = mkEnableOption "Enable server development tools";
     
     enableVSCodeServer = mkOption {
       type = types.bool;
       default = true;
-      description = "Enable VS Code Server for remote development";
+      description = "Enable VS Code Server for remote development (requires vscode-server module)";
     };
     
     vscodeServerEnableFHS = mkOption {
@@ -50,6 +43,7 @@ with lib;
     # ============================================
     # VS Code Server Configuration
     # ============================================
+    # Note: Requires vscode-server module to be imported in system.nix
     services.vscode-server = mkIf config.packages.server-tools.enableVSCodeServer {
       enable = true;
       enableFHS = config.packages.server-tools.vscodeServerEnableFHS;
@@ -59,9 +53,7 @@ with lib;
     # Development Tools
     # ============================================
     environment.systemPackages = with pkgs; 
-      # Base server tools (always installed)
       [
-        # System utilities
         htop
         btop
         iotop
@@ -72,29 +64,20 @@ with lib;
         rsync
         tmux
         screen
-        
-        # Network tools
         nettools
         dnsutils
         nmap
         tcpdump
         inetutils
-        
-        # Text editors
         vim
         nano
-        
-        # Version control
         git
-        gh              # GitHub CLI
-        
-        # System monitoring
+        gh
         sysstat
         iftop
         lsof
       ]
       
-      # Development tools
       ++ optionals config.packages.server-tools.enableDevelopmentTools [
         gcc
         gnumake
@@ -107,7 +90,6 @@ with lib;
         ltrace
       ]
       
-      # Python
       ++ optionals (elem "python" config.packages.server-tools.enableLanguages) [
         python312
         python312Packages.pip
@@ -115,7 +97,6 @@ with lib;
         python312Packages.pipenv
       ]
       
-      # Node.js
       ++ optionals (elem "nodejs" config.packages.server-tools.enableLanguages) [
         nodejs_22
         nodePackages.npm
@@ -123,7 +104,6 @@ with lib;
         nodePackages.pnpm
       ]
       
-      # Rust
       ++ optionals (elem "rust" config.packages.server-tools.enableLanguages) [
         rustc
         cargo
@@ -131,45 +111,35 @@ with lib;
         clippy
       ]
       
-      # Go
       ++ optionals (elem "go" config.packages.server-tools.enableLanguages) [
         go
         gopls
         gotools
       ]
       
-      # Java
       ++ optionals (elem "java" config.packages.server-tools.enableLanguages) [
         jdk21
         maven
         gradle
       ]
       
-      # Container tools
       ++ optionals config.packages.server-tools.enableContainers [
         docker-compose
-        dive            # Docker image explorer
-        lazydocker      # Docker TUI
+        dive
+        lazydocker
       ];
     
-    # ============================================
-    # Git Configuration
-    # ============================================
     programs.git = mkIf config.packages.server-tools.enableDevelopmentTools {
       enable = true;
       lfs.enable = true;
     };
     
-    # ============================================
-    # Docker/Podman
-    # ============================================
     virtualisation.docker = mkIf config.packages.server-tools.enableContainers {
       enable = true;
       autoPrune.enable = true;
       autoPrune.dates = "weekly";
     };
     
-    # Add nixuser to docker group if containers enabled
     users.users = mkIf config.packages.server-tools.enableContainers {
       nixuser.extraGroups = [ "docker" ];
     };
