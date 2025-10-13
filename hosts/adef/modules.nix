@@ -4,7 +4,6 @@
     # Core
     ../../modules/system/core.nix
     ../../modules/system/bootloader.nix
-    ../../modules/system/proxmox.nix
     ../../modules/system/auto-login.nix
     ../../modules/system/keyboard.nix
     ../../modules/system/sound.nix
