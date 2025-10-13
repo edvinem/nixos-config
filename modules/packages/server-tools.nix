@@ -94,7 +94,7 @@ with lib;
         python312
         python312Packages.pip
         python312Packages.virtualenv
-        python312Packages.pipenv
+        pipenv
       ]
       
       ++ optionals (elem "nodejs" config.packages.server-tools.enableLanguages) [
