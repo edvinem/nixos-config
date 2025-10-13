@@ -84,13 +84,13 @@
   packages.sec-tools.enable = true;
   packages.hax-tools.enable = true;
   packages.vm-tools.enable = true;
-  packages.server-tools.enable = {
+  packages.server-tools = {
     enable = true;
     enableVSCodeServer = true;
     enableDevelopmentTools = false; # Def true
     enableContainers = true;
   };
-  
+
   imports = [
     ../adef/modules.nix
     ../adef/inputs.nix
