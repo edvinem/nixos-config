@@ -80,10 +80,17 @@
   };
   security.apparmor.enable = true;
 
+  packages.packages.enable = true;
   packages.sec-tools.enable = true;
   packages.hax-tools.enable = true;
-  packages.packages.enable = true;
-
+  packages.vm-tools.enable = true;
+  packages.server-tools.enable = {
+    enable = true;
+    enableVSCodeServer = true;
+    enableDevelopmentTools = false; # Def true
+    enableContainers = true;
+  };
+  
   imports = [
     ../adef/modules.nix
     ../adef/inputs.nix

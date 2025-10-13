@@ -21,8 +21,10 @@
     ../../modules/security/fail2ban.nix
 
     # Packages
+    ../../modules/packages/packages.nix
     ../../modules/packages/sec-tools.nix
     ../../modules/packages/hax-tools.nix
-    ../../modules/packages/packages.nix
+    ../../modules/packages/vm-tools.nix
+    ../../modules/packages/server-tools.nix
   ];
 }
