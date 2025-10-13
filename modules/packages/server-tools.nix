@@ -3,13 +3,20 @@
 with lib;
 
 {
+  # ============================================
+  # Import VS Code Server module at top level
+  # ============================================
+  imports = [
+    (builtins.fetchTarball "https://github.com/nix-community/nixos-vscode-server/tarball/master")
+  ];
+
   options.packages.server-tools = {
     enable = mkEnableOption "Enable server development tools";
     
     enableVSCodeServer = mkOption {
       type = types.bool;
       default = true;
-      description = "Enable VS Code Server for remote development (requires manual module import)";
+      description = "Enable VS Code Server for remote development";
     };
     
     vscodeServerEnableFHS = mkOption {
@@ -43,7 +50,6 @@ with lib;
     # ============================================
     # VS Code Server Configuration
     # ============================================
-    # Note: You must import the vscode-server module in your system.nix
     services.vscode-server = mkIf config.packages.server-tools.enableVSCodeServer {
       enable = true;
       enableFHS = config.packages.server-tools.vscodeServerEnableFHS;
@@ -167,5 +173,6 @@ with lib;
     users.users = mkIf config.packages.server-tools.enableContainers {
       nixuser.extraGroups = [ "docker" ];
     };
+    
   };
 }
