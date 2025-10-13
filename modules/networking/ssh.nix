@@ -41,6 +41,12 @@ with lib;
       };
       description = "SSH public keys per user";
     };
+
+    allowTcpForwarding = mkOption {
+      type = types.bool;
+      default = true;  # VS Code needs this
+      description = "Allow TCP forwarding (required for VS Code Remote SSH)";
+    };
     
     extraConfig = mkOption {
       type = types.lines;
@@ -112,7 +118,7 @@ with lib;
         PermitUserEnvironment = false;
         X11Forwarding = false;
         AllowAgentForwarding = false;
-        AllowTcpForwarding = false;
+        AllowTcpForwarding = config.networking.ssh.allowTcpForwarding;
         GatewayPorts = "no";
         
         UseDns = false;
