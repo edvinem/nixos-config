@@ -12,6 +12,12 @@ with lib;
       description = "Enable VS Code Server for remote development";
     };
     
+    vscodeServerEnableFHS = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Enable FHS environment for VS Code Server extensions";
+    };
+    
     enableDevelopmentTools = mkOption {
       type = types.bool;
       default = true;
@@ -37,13 +43,14 @@ with lib;
     # ============================================
     # VS Code Server
     # ============================================
-    # Auto-fix VS Code Server on NixOS
-    programs.nix-ld.enable = mkIf config.packages.server-tools.enableVSCodeServer true;
+    # Import the nixos-vscode-server module
+    imports = mkIf config.packages.server-tools.enableVSCodeServer [
+      (fetchTarball "https://github.com/nix-community/nixos-vscode-server/tarball/master")
+    ];
     
     services.vscode-server = mkIf config.packages.server-tools.enableVSCodeServer {
       enable = true;
-      # Automatically install and update VS Code Server
-      enableFHS = true;
+      enableFHS = config.packages.server-tools.vscodeServerEnableFHS;
     };
     
     # ============================================
@@ -61,12 +68,15 @@ with lib;
         wget
         curl
         rsync
+        tmux
+        screen
         
         # Network tools
         nettools
         dnsutils
         nmap
         tcpdump
+        inetutils
         
         # Text editors
         vim
@@ -79,6 +89,7 @@ with lib;
         # System monitoring
         sysstat
         iftop
+        lsof
       ]
       
       # Development tools
@@ -159,6 +170,9 @@ with lib;
     # Add user to docker group
     users.users.nixuser.extraGroups = mkIf config.packages.server-tools.enableContainers [ "docker" ];
     
+    # ============================================
+    # Shell Improvements
+    # ============================================
     programs.bash = {
       enableCompletion = true;
       shellAliases = {
@@ -169,6 +183,7 @@ with lib;
         gs = "git status";
         gp = "git pull";
         gc = "git commit";
+        rebuild = "sudo nixos-rebuild switch";
       };
     };
     
