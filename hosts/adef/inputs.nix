@@ -11,6 +11,6 @@
 
     # External
     inputs.lanzaboote.nixosModules.lanzaboote
-    inputs.vscode-server.nixosModules.vscode-server
+    inputs.vscode-server.nixosModules.default  
   ];
 }
