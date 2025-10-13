@@ -169,23 +169,7 @@ with lib;
     
     # Add user to docker group
     users.users.nixuser.extraGroups = mkIf config.packages.server-tools.enableContainers [ "docker" ];
-    
-    # ============================================
-    # Shell Improvements
-    # ============================================
-    programs.bash = {
-      enableCompletion = true;
-      shellAliases = {
-        ll = "ls -la";
-        ".." = "cd ..";
-        "..." = "cd ../..";
-        g = "git";
-        gs = "git status";
-        gp = "git pull";
-        gc = "git commit";
-        rebuild = "sudo nixos-rebuild switch";
-      };
-    };
+
     
   };
 }
