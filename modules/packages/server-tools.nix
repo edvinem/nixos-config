@@ -9,7 +9,7 @@ with lib;
     enableVSCodeServer = mkOption {
       type = types.bool;
       default = true;
-      description = "Enable VS Code Server for remote development";
+      description = "Enable VS Code Server for remote development (requires manual module import)";
     };
     
     vscodeServerEnableFHS = mkOption {
@@ -41,13 +41,9 @@ with lib;
   config = mkIf config.packages.server-tools.enable {
     
     # ============================================
-    # VS Code Server
+    # VS Code Server Configuration
     # ============================================
-    # Import the nixos-vscode-server module
-    imports = mkIf config.packages.server-tools.enableVSCodeServer [
-      (fetchTarball "https://github.com/nix-community/nixos-vscode-server/tarball/master")
-    ];
-    
+    # Note: You must import the vscode-server module in your system.nix
     services.vscode-server = mkIf config.packages.server-tools.enableVSCodeServer {
       enable = true;
       enableFHS = config.packages.server-tools.vscodeServerEnableFHS;
@@ -155,7 +151,7 @@ with lib;
     # ============================================
     programs.git = mkIf config.packages.server-tools.enableDevelopmentTools {
       enable = true;
-      lfs.enable = true;  # Git Large File Storage
+      lfs.enable = true;
     };
     
     # ============================================
@@ -167,9 +163,8 @@ with lib;
       autoPrune.dates = "weekly";
     };
     
-    # Add user to docker group
-    users.users.nixuser.extraGroups = mkIf config.packages.server-tools.enableContainers [ "docker" ];
-
-    
-  };
+    # Add nixuser to docker group if containers enabled
+    users.users = mkIf config.packages.server-tools.enableContainers {
+      nixuser.extraGroups = [ "docker" ];
+    };
 }
