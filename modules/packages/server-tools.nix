@@ -3,13 +3,10 @@
 with lib;
 
 {
-  # ============================================
-  # Import VS Code Server module at top level
-  # ============================================
   imports = [
         (builtins.fetchTarball {
         url = "https://github.com/nix-community/nixos-vscode-server/archive/master.tar.gz";
-        sha256 = "0000000000000000000000000000000000000000000000000000";
+        sha256 = "1rdn70jrg5mxmkkrpy2xk8lydmlc707sk0zb35426v1yxxka10by";
         })
     ];
 
