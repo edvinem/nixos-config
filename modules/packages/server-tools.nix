@@ -167,5 +167,5 @@ with lib;
     users.users = mkIf config.packages.server-tools.enableContainers {
       nixuser.extraGroups = [ "docker" ];
     };
-  }
+  };
 }
