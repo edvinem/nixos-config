@@ -18,7 +18,7 @@
     shell = pkgs.zsh;
     group = "nixuser";
     extraGroups = [ "wheel" "networkmanager" ];
-    openssh.authorizedKeys.keys = [
+    openssh.authorizedKeys.keysFiles = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
     ];
   };
