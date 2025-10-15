@@ -9,7 +9,8 @@
       mediainfo
       ffmpeg
       upower
-
+      age-keygen
+      
       # Terminalverktyg
       wget
       curl
