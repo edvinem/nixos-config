@@ -76,6 +76,7 @@ with lib;
         sysstat
         iftop
         lsof
+        age
       ]
       
       ++ optionals config.packages.server-tools.enableDevelopmentTools [
