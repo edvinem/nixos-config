@@ -1,6 +1,10 @@
-{ config, pkgs, ... }: 
+{ config, pkgs, inputs, ... }: 
 
 {
+  ### ONYX ###
+  # Main Desktop. UEFI
+  # 3 Monitor Hyprland
+
   ### SYSTEM ###
   networking.hostName = "onyx";
   system.stateVersion = "25.11";
@@ -17,49 +21,44 @@
   };
   users.groups.elliot = {};
 
-  ### Bootloader ###
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
-
   ### MISC ###
   programs.zsh.enable = true;
 
   ### MODULES ###
   system.core.enable = true;
-  system.core.cpuGovernor = "performance";
+  system.core.cpuGovernor = "schedutil";
   system.kernel.flavor = "latest";
+  system.bootloader = {
+    enable = true;
+    type = "efi";
+    loader = "systemd-boot";
+    secureBoot = true;
+    timeout = 0;
+    enableEditor = true;
+  };
 
   system.keyboard.enable = true;
   system.sound.enable = true;
-
-  desktop.hyprland.enable = true;
-  hardware.nvidia.enable = true;
+  system.autoLogin.enable = true;
+  system.loginMessage.enable = false;
 
   networking.mullvad.enable = true;
-  networking.ssh.enable = true;
+  networking.deluge.enable = true;
+  networking.ssh.enable = false;
 
+  security.fail2ban.enable = false;
   security.firewall.enable = true;
-  security.sec-tools.enable = true;
-  security.hax-tools.enable = true;
-  selinux.enable = true;
+  security.apparmor.enable = true;
 
-  ### MODULE IMPORTS ###
+  packages.packages.enable = true;
+  packages.sec-tools.enable = true;
+  packages.hax-tools.enable = true;
+  packages.vm-tools.enable = false;
+  packages.server-tools.enable = false;
+
   imports = [
-    ../../modules/core/core.nix
-    ../../modules/core/keyboard.nix
-    ../../modules/core/sound.nix
+    ../adef/modules.nix
+    ../adef/inputs.nix
+   ];
 
-    ../../modules/desktop/hyprland.nix
-    ../../modules/desktop/nvidia.nix
-
-    ../../modules/networking/mullvad.nix
-    ../../modules/networking/ssh.nix
-
-    ../../modules/security/nftables.nix
-    ../../modules/packages/sec-tools.nix
-    ../../modules/packages/hax-tools.nix
-    ../../modules/security/apparmor.nix
-  ];
 }

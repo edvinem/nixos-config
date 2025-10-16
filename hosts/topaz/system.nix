@@ -2,7 +2,7 @@
 
 {
   ### TOPAZ ###
-  # Server host. with EFI.
+  # Server host. no EFI (grub).
   # No Desktop.
 
   ### SYSTEM ###
@@ -41,12 +41,12 @@
   system.sound.enable = false;
   system.autoLogin.enable = false;
   system.loginMessage = {
-  enable = true;
-  showSystemInfo = true;
-  showSecurityStatus = true;
-  showLastLogins = true;
-  showActiveUsers = true;
-};
+    enable = true;
+    showSystemInfo = true;
+    showSecurityStatus = true;
+    showLastLogins = true;
+    showActiveUsers = true;
+  };
 
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
