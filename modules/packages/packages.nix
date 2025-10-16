@@ -9,30 +9,24 @@
       mediainfo
       ffmpeg
       upower
-
-      # Terminalverktyg
       wget
       curl
       tree
       file
       htop
       neofetch
-      bottom                # modern htop-alternativ
-      ripgrep               # snabb sökning (som grep/ag)
-      fd                    # modern 'find'
+      bottom 
+      ripgrep
+      fd
       lsof
       stow
       unzip
       zip
       gdu
       rsync
-
-      # screenshot
       grim
       swappy
       slurp
-
-      # Nätverk/övervakning
       nmap
       mtr
       iperf3
@@ -41,8 +35,6 @@
       whois
       sops
       dig
-      
-      # Audio/UI/De  sktop
       pavucontrol
       alsa-utils
       brightnessctl         # kontroll av ljusstyrka
@@ -53,8 +45,6 @@
       waybar
       kitty
       kdePackages.kio-extras #extra protocols support (sftp, fish and more)
-
-      # Dev
       age
       ssh-to-age
       git

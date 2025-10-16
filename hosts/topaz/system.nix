@@ -79,7 +79,7 @@
   };
   security.apparmor.enable = true;
 
-  packages.packages.enable = false;
+  packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = false;
   packages.vm-tools.enable = true;
