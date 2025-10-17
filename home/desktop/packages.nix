@@ -11,7 +11,6 @@
     home-manager
     vlc
     spotify
-    discord
     waybar
     helix
     vesktop
