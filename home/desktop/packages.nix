@@ -10,7 +10,6 @@
     wofi
     home-manager
     vlc
-    spotify
     waybar
     helix
     vesktop
