@@ -70,13 +70,7 @@
     findTime = 600;  # 10 minutes
     whitelistIPs = [ ];
   };
-  security.firewall = {
-    enable = true;
-    sshPort = 22;
-    sshRateLimit = true;
-    trustedIPs = [];
-    logLevel = "dropped";
-  };
+  security.firewall.enable = true;
   security.apparmor.enable = true;
 
   packages.packages.enable = true;
