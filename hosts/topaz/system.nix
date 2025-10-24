@@ -50,6 +50,16 @@
 
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
+  networking.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";  # or "server", "both"
+    authKeyFile = "/run/secrets/tailscale-auth";  # Secure method
+    extraUpFlags = [ 
+      "--accept-routes" 
+      "--accept-dns=false" 
+      "--ssh"
+    ];
+  };
   networking.ssh = {
     enable = true;
     port = 22; 
