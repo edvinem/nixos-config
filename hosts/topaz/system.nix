@@ -26,8 +26,8 @@
 
   ### MODULES ###
   system.core.enable = true;
-  system.core.cpuGovernor = "performance";
-  system.kernel.flavor = "latest";
+  system.core.cpuGovernor = "schedutil";
+  system.kernel.flavor = "hardened";
   system.bootloader = {
     enable = true;
     type = "bios"; # "efi" or "bios" or "none"
@@ -70,13 +70,7 @@
     findTime = 600;  # 10 minutes
     whitelistIPs = [ ];
   };
-  security.firewall = {
-    enable = true;
-    sshPort = 22;
-    sshRateLimit = true;
-    trustedIPs = [];
-    logLevel = "dropped";
-  };
+  security.firewall.enable = true;
   security.apparmor.enable = true;
 
   packages.packages.enable = true;

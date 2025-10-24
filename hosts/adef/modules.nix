@@ -1,7 +1,11 @@
 { inputs, ... }:
 {
   imports = [
-    # Core
+    # Desktop
+    ../../modules/desktop/hyprland.nix
+    ../../modules/desktop/nvidia.nix
+
+    # System
     ../../modules/system/core.nix
     ../../modules/system/bootloader.nix
     ../../modules/system/auto-login.nix

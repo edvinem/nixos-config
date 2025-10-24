@@ -8,7 +8,7 @@ with lib;
   config = mkIf config.system.sound.enable {
     hardware.alsa.enable = lib.mkForce true;
 
-    hardware.pulseaudio.enable = false; # legacy
+    services.pulseaudio.enable = false; # legacy
     services.pipewire = {
       enable = lib.mkForce true;
       alsa.enable = lib.mkForce true;

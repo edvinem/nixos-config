@@ -2,8 +2,10 @@
 
 {
   home.packages = with pkgs; [
+    # steam
+
     # Launchers
-    lutris
+    # lutris           # Fucking Depends on Steam
     heroic           # Epic Games and GOG launcher
     bottles          # Windows software manager
 
@@ -12,8 +14,8 @@
     gamemode         # Optimize system for gaming
     gamescope        # SteamOS session compositing window manager
     antimicrox       # Map keyboard/mouse to gamepad
-    obs-studio
-    
+    # obs-studio     # Via option?
+
     # Emulators
     # retroarch
     # pcsx2          # PS2

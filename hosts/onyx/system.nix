@@ -4,6 +4,7 @@
   ### ONYX ###
   # Main Desktop. UEFI
   # 3 Monitor Hyprland
+  # Currently AMD
 
   ### SYSTEM ###
   networking.hostName = "onyx";
@@ -23,8 +24,12 @@
 
   ### MISC ###
   programs.zsh.enable = true;
+  programs.dconf.enable = true;
 
   ### MODULES ###
+  desktop.hyprland.enable = true;
+  desktop.nvidia.enable = false;
+
   system.core.enable = true;
   system.core.cpuGovernor = "schedutil";
   system.kernel.flavor = "latest";
@@ -32,7 +37,7 @@
     enable = true;
     type = "efi";
     loader = "systemd-boot";
-    secureBoot = true;
+    secureBoot = false;
     timeout = 0;
     enableEditor = true;
   };
