@@ -52,12 +52,13 @@
   networking.deluge.enable = false;
   networking.tailscale = {
     enable = true;
-    useRoutingFeatures = "client";  # or "server", "both"
-    authKeyFile = "/run/secrets/tailscale-auth";  # Secure method
+    useRoutingFeatures = "both";  # Important for exit node + subnet router
+    authKeyFile = "/run/secrets/tailscale-auth";
     extraUpFlags = [ 
-      "--accept-routes" 
-      "--accept-dns=false" 
-      "--ssh"
+      "--advertise-exit-node"
+      "--advertise-routes=10.10.30.0/24"
+      "--accept-routes"
+      "--ssh"  # Optional: Tailscale SSH
     ];
   };
   networking.ssh = {
