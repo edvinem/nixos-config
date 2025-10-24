@@ -17,6 +17,7 @@
     ../../modules/networking/mullvad.nix
     ../../modules/networking/ssh.nix
     ../../modules/networking/deluge.nix
+    ../../modules/networking/tailscale.nix
     
     # Security
     ../../modules/security/firewall.nix
