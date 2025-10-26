@@ -18,24 +18,22 @@ with lib;
       '';
     };
 
-    authKey = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      example = "tskey-auth-xxxxx";
-      description = ''
-        Authentication key for automatic node registration.
-        Generate at https://login.tailscale.com/admin/settings/keys
-        SECURITY: Consider using age/sops-nix for secrets instead of plaintext.
-      '';
-    };
-
     authKeyFile = mkOption {
       type = types.nullOr types.path;
       default = null;
       example = "/run/secrets/tailscale-auth";
       description = ''
-        Path to file containing authentication key (preferred over authKey).
-        More secure than embedding the key directly in configuration.
+        Path to file containing authentication key.
+        When using sops-nix, this will be automatically populated.
+      '';
+    };
+
+    useSops = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Use sops-nix for secret management.
+        Requires sops secret named 'tailscale_auth_key'.
       '';
     };
 
@@ -96,6 +94,16 @@ with lib;
       useRoutingFeatures = config.networking.tailscale.useRoutingFeatures;
     };
 
+    # Configure sops secret if using sops
+    sops.secrets = mkIf config.networking.tailscale.useSops {
+      tailscale_auth_key = {
+        sopsFile = ../../secrets/${config.networking.hostName}/secrets.yaml;
+        mode = "0400";
+        owner = "root";
+        group = "root";
+      };
+    };
+
     # Open firewall port if requested
     networking.firewall.allowedUDPPorts = mkIf config.networking.tailscale.openFirewall [
       config.networking.tailscale.port
@@ -113,8 +121,8 @@ with lib;
       "net.ipv6.conf.all.forwarding" = 1;
     };
 
-    # Optional: Auto-connect with authentication key
-    systemd.services.tailscale-autoconnect = mkIf (config.networking.tailscale.authKey != null || config.networking.tailscale.authKeyFile != null) {
+    # Auto-connect with authentication key
+    systemd.services.tailscale-autoconnect = {
       description = "Automatic connection to Tailscale";
       after = [ "network-pre.target" "tailscale.service" ];
       wants = [ "network-pre.target" "tailscale.service" ];
@@ -126,9 +134,9 @@ with lib;
       };
 
       script = let
-        authKeyArg = if config.networking.tailscale.authKeyFile != null
-          then "$(cat ${config.networking.tailscale.authKeyFile})"
-          else config.networking.tailscale.authKey;
+        authKeyPath = if config.networking.tailscale.useSops
+          then config.sops.secrets.tailscale_auth_key.path
+          else config.networking.tailscale.authKeyFile;
         extraFlags = concatStringsSep " " config.networking.tailscale.extraUpFlags;
       in ''
         # Wait for tailscaled to be ready
@@ -139,7 +147,7 @@ with lib;
 
         if [ "$status" != "Running" ]; then
           ${pkgs.tailscale}/bin/tailscale up \
-            --auth-key="${authKeyArg}" \
+            --auth-key="$(cat ${authKeyPath})" \
             ${extraFlags}
         fi
       '';

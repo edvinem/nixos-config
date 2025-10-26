@@ -74,14 +74,16 @@
   networking.deluge.enable = false;
   networking.tailscale = {
     enable = true;
-    useRoutingFeatures = "both";  # Important for exit node + subnet router
-    authKeyFile = "/run/secrets/tailscale-auth";
-    extraUpFlags = [ 
+    useSops = true; 
+    useRoutingFeatures = "both";  # Act as exit node + subnet router
+    extraUpFlags = [
       "--advertise-exit-node"
       "--advertise-routes=10.10.30.0/24"
       "--accept-routes"
-      "--ssh"  # Optional: Tailscale SSH
+      "--ssh"
     ];
+    openFirewall = true;
+    checkReversePathFilter = true;
   };
   networking.ssh = {
     enable = true;
@@ -103,7 +105,21 @@
     findTime = 600;  # 10 minutes
     whitelistIPs = [ ];
   };
-  security.firewall.enable = true;
+  security.firewall = {
+    enable = true;
+    strictOutput = false;
+    sshPort = 22;
+    sshRateLimit = true;
+    trustedIPs = [
+      "100.64.0.0/10"  # Tailscale CGNAT range - trusted network
+    ];
+    allowedInputTCPPorts = [ ];
+    allowedInputUDPPorts = [ ];
+    enableForwarding = true;  # Enable for Tailscale subnet routing
+    allowedForwardTCPPorts = [ ];  # Add specific ports if needed
+    allowedForwardUDPPorts = [ ];  # Add specific ports if needed
+    logLevel = "dropped";
+  };
   security.apparmor.enable = true;
 
   packages.packages.enable = true;
