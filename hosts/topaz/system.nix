@@ -53,6 +53,7 @@
     enableGDM = true;
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
+    enableFileIndexing = false;  # Disable for better performance 
 
     excludePackages = with pkgs; [
       gnome-tour

@@ -97,9 +97,6 @@ with lib;
     environment.variables = {
       # Wayland compatibility
       NIXOS_OZONE_WL = "1";  # Enable Wayland for Electron apps
-      
-      # Disable GNOME Keyring SSH agent if not wanted
-      GSM_SKIP_SSH_AGENT_WORKAROUND = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) "1";
     };
 
     # Essential GNOME packages and tools
@@ -122,13 +119,15 @@ with lib;
     ] else []);
 
     # SSH Agent configuration
-    # If not using GNOME Keyring for SSH, enable standalone SSH agent
     programs.ssh.startAgent = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) true;
 
     # Enable common GNOME services
     services.gnome = {
       gnome-keyring.enable = true;
       gnome-settings-daemon.enable = true;
+      
+      # If not using GNOME Keyring for SSH, disable SSH component
+      gnome-keyring.components = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) [ "secrets" "pkcs11" ];
     };
 
     # File indexing (Tracker/TinySPARQL) - disable by default for performance
