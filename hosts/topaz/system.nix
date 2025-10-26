@@ -23,7 +23,6 @@
 
   ### MISC ###
   programs.zsh.enable = true;
-  programs.ssh.startAgent = false; # for gnome-keyring
   
   ### MODULES ###
   system.core.enable = true;
@@ -87,7 +86,7 @@
     checkReversePathFilter = true;
   };
   networking.ssh = {
-    enable = true;
+    enable = false;
     port = 22; 
     allowTcpForwarding = true; # Needed for VS Code Remote
     hostKeyType = "ed25519"; # or "rsa" or "both"
