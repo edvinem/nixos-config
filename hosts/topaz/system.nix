@@ -48,6 +48,28 @@
     showActiveUsers = true;
   };
 
+  desktop.gnome = {
+    enable = true;
+    enableGDM = true;
+    enableWayland = true;
+    enableXorg = true;  # Keep X11 fallback
+
+    excludePackages = with pkgs; [
+      gnome-tour
+      epiphany        # GNOME Web browser
+      geary           # Email client
+      gnome-music
+      gnome-maps
+      gnome-weather
+      gnome-contacts
+      gnome-clocks
+      simple-scan
+      totem           # Video player
+      cheese          # Webcam app
+    ];
+
+  };
+
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
   networking.tailscale = {

@@ -4,6 +4,7 @@
     # Desktop
     ../../modules/desktop/hyprland.nix
     ../../modules/desktop/nvidia.nix
+    ../../modules/desktop/gnome.nix
 
     # System
     ../../modules/system/core.nix
