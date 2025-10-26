@@ -3,236 +3,203 @@
 with lib;
 
 {
-  options.security.firewall = {
-    enable = mkEnableOption "Enable nftables-based firewall";
-    
-    strictOutput = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable strict OUTPUT filtering (not recommended for most setups)";
+  options.networking.tailscale = {
+    enable = mkEnableOption "Enable Tailscale VPN";
+
+    useRoutingFeatures = mkOption {
+      type = types.enum [ "none" "client" "server" "both" ];
+      default = "none";
+      description = ''
+        Enables routing features for subnet routers and exit nodes.
+        - none: No routing features
+        - client: Use exit nodes and subnet routers
+        - server: Act as exit node or subnet router
+        - both: Both client and server routing features
+      '';
     };
-    
-    sshPort = mkOption {
+
+    authKey = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "tskey-auth-xxxxx";
+      description = ''
+        Authentication key for automatic node registration.
+        Generate at https://login.tailscale.com/admin/settings/keys
+        SECURITY: Consider using age/sops-nix for secrets instead of plaintext.
+      '';
+    };
+
+    authKeyFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      example = "/run/secrets/tailscale-auth";
+      description = ''
+        Path to file containing authentication key (preferred over authKey).
+        More secure than embedding the key directly in configuration.
+      '';
+    };
+
+    interfaceName = mkOption {
+      type = types.str;
+      default = "tailscale0";
+      example = "userspace-networking";
+      description = ''
+        Name of the Tailscale network interface.
+        Set to "userspace-networking" for containers or rootless operation.
+      '';
+    };
+
+    port = mkOption {
       type = types.int;
-      default = 22;
-      description = "SSH port to protect";
+      default = 41641;
+      description = "UDP port for Tailscale to listen on";
     };
-    
-    sshRateLimit = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Enable SSH connection rate limiting";
-    };
-    
-    trustedIPs = mkOption {
+
+    extraUpFlags = mkOption {
       type = types.listOf types.str;
       default = [];
-      example = [ "192.168.1.0/24" "10.0.0.0/8" ];
-      description = "IPs/networks that bypass rate limiting and have full access";
+      example = [ "--accept-routes" "--accept-dns=false" "--advertise-exit-node" ];
+      description = ''
+        Additional flags to pass to 'tailscale up' command.
+        Common options:
+        - --accept-routes: Accept subnet routes from other nodes
+        - --accept-dns=false: Don't accept DNS configuration from Tailscale
+        - --advertise-exit-node: Advertise this node as an exit node
+        - --advertise-routes=ROUTES: Advertise subnet routes (e.g., "192.168.1.0/24")
+        - --ssh: Enable Tailscale SSH
+        - --hostname=NAME: Set custom hostname
+      '';
     };
-    
-    # INPUT ports
-    allowedInputTCPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [];
-      example = [ 80 443 8080 ];
-      description = "TCP ports to allow in INPUT chain (services running on this server)";
-    };
-    
-    allowedInputUDPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [];
-      example = [ 51820 ];
-      description = "UDP ports to allow in INPUT chain (services running on this server)";
-    };
-    
-    # FORWARD ports
-    enableForwarding = mkOption {
+
+    openFirewall = mkOption {
       type = types.bool;
-      default = false;
-      description = "Enable packet forwarding (for router/gateway functionality)";
+      default = true;
+      description = "Open UDP port in firewall for Tailscale";
     };
-    
-    allowedForwardTCPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [];
-      example = [ 80 443 ];
-      description = "TCP ports to allow in FORWARD chain (when acting as router)";
-    };
-    
-    allowedForwardUDPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [];
-      example = [ 53 ];
-      description = "UDP ports to allow in FORWARD chain (when acting as router)";
-    };
-    
-    # OUTPUT ports (only used if strictOutput = true)
-    allowedOutputTCPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [ 22 53 80 443 ];
-      example = [ 22 25 80 443 587 ];
-      description = "TCP ports to allow in OUTPUT chain (only applies when strictOutput = true)";
-    };
-    
-    allowedOutputUDPPorts = mkOption {
-      type = types.listOf types.int;
-      default = [ 53 123 ];
-      example = [ 53 123 ];
-      description = "UDP ports to allow in OUTPUT chain (only applies when strictOutput = true)";
-    };
-    
-    logLevel = mkOption {
-      type = types.enum [ "none" "dropped" "all" ];
-      default = "dropped";
-      description = "Firewall logging level";
+
+    checkReversePathFilter = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Set networking.firewall.checkReversePath to "loose" when using exit nodes.
+        Required for exit node functionality to work properly.
+      '';
     };
   };
 
-  config = mkIf config.security.firewall.enable {
-    networking.nftables.enable = true;
-    networking.firewall.enable = false;
+  config = mkIf config.networking.tailscale.enable {
+    # Enable Tailscale service
+    services.tailscale = {
+      enable = true;
+      port = config.networking.tailscale.port;
+      interfaceName = config.networking.tailscale.interfaceName;
+      useRoutingFeatures = config.networking.tailscale.useRoutingFeatures;
+    };
 
-    # Enable IP forwarding if forwarding is enabled
-    boot.kernel.sysctl = mkIf config.security.firewall.enableForwarding {
+    # Open firewall port if requested
+    networking.firewall.allowedUDPPorts = mkIf config.networking.tailscale.openFirewall [
+      config.networking.tailscale.port
+    ];
+
+    # Fix reverse path filtering for exit nodes
+    networking.firewall.checkReversePath = mkIf config.networking.tailscale.checkReversePathFilter "loose";
+
+    # Enable IP forwarding for subnet routing and exit nodes
+    boot.kernel.sysctl = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;
     };
 
-    systemd.services.nftables = {
+    # Optional: Auto-connect with authentication key
+    systemd.services.tailscale-autoconnect = mkIf (config.networking.tailscale.authKey != null || config.networking.tailscale.authKeyFile != null) {
+      description = "Automatic connection to Tailscale";
+      after = [ "network-pre.target" "tailscale.service" ];
+      wants = [ "network-pre.target" "tailscale.service" ];
       wantedBy = [ "multi-user.target" ];
+
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = "${pkgs.nftables}/bin/nft -f /etc/nftables.nft";
-        ExecReload = "${pkgs.nftables}/bin/nft -f /etc/nftables.nft";
         RemainAfterExit = true;
+      };
+
+      script = let
+        authKeyArg = if config.networking.tailscale.authKeyFile != null
+          then "$(cat ${config.networking.tailscale.authKeyFile})"
+          else config.networking.tailscale.authKey;
+        extraFlags = concatStringsSep " " config.networking.tailscale.extraUpFlags;
+      in ''
+        # Wait for tailscaled to be ready
+        sleep 2
+
+        # Check if already authenticated
+        status="$(${pkgs.tailscale}/bin/tailscale status -json | ${pkgs.jq}/bin/jq -r .BackendState)"
+
+        if [ "$status" != "Running" ]; then
+          ${pkgs.tailscale}/bin/tailscale up \
+            --auth-key="${authKeyArg}" \
+            ${extraFlags}
+        fi
+      '';
+    };
+
+    # Enable nftables for IPv6 NAT support (if exit node)
+    networking.nftables.enable = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) true;
+
+    # Add NAT rules for subnet routing
+    environment.etc."nftables-tailscale.nft" = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
+      text = ''
+        table ip tailscale_nat {
+          chain postrouting {
+            type nat hook postrouting priority srcnat;
+            policy accept;
+
+            # Masquerade Tailscale traffic going to local networks
+            iifname "${config.networking.tailscale.interfaceName}" oifname != "${config.networking.tailscale.interfaceName}" masquerade
+          }
+        }
+
+        table ip6 tailscale_nat {
+          chain postrouting {
+            type nat hook postrouting priority srcnat;
+            policy accept;
+
+            # Masquerade IPv6 Tailscale traffic
+            iifname "${config.networking.tailscale.interfaceName}" oifname != "${config.networking.tailscale.interfaceName}" masquerade
+          }
+        }
+      '';
+    };
+
+    systemd.services.nftables-tailscale = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
+      description = "Tailscale NAT rules for subnet routing";
+      after = [ "nftables.service" "tailscale.service" ];
+      requires = [ "nftables.service" ];
+      before = [ "multi-user.target" ];
+      wantedBy = [ "multi-user.target" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${pkgs.nftables}/bin/nft -f /etc/nftables-tailscale.nft";
+        ExecReload = "${pkgs.nftables}/bin/nft -f /etc/nftables-tailscale.nft";
       };
     };
 
-    environment.etc."nftables.nft".text = ''
-      flush ruleset
-
-      table inet filter {
-        # ============================================
-        # Sets for dynamic management
-        # ============================================
-        set trusted_ips {
-          type ipv4_addr
-          flags interval
-          ${optionalString (config.security.firewall.trustedIPs != []) 
-            "elements = { ${concatStringsSep ", " config.security.firewall.trustedIPs} }"}
-        }
-
-        # ============================================
-        # INPUT Chain - Traffic destined for this server
-        # ============================================
-        chain input {
-          type filter hook input priority filter;
-          policy drop;
-
-          iif "lo" accept
-          ct state invalid drop
-          ct state established,related accept
-
-          # Trusted IPs - full access
-          ${optionalString (config.security.firewall.trustedIPs != []) 
-            "ip saddr @trusted_ips accept"}
-
-          ip protocol icmp icmp type { echo-request, echo-reply, destination-unreachable, time-exceeded } limit rate 5/second accept
-
-          # SSH with optional rate limiting
-          ${optionalString config.security.firewall.sshRateLimit ''
-            tcp dport ${toString config.security.firewall.sshPort} ct state new limit rate 5/minute burst 10 packets accept
-          ''}
-          ${optionalString (!config.security.firewall.sshRateLimit) ''
-            tcp dport ${toString config.security.firewall.sshPort} ct state new accept
-          ''}
-
-          # Additional INPUT TCP ports
-          ${optionalString (config.security.firewall.allowedInputTCPPorts != []) 
-            "tcp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedInputTCPPorts} } ct state new accept"}
-
-          # Additional INPUT UDP ports
-          ${optionalString (config.security.firewall.allowedInputUDPPorts != []) 
-            "udp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedInputUDPPorts} } accept"}
-
-          # Logging
-          ${if config.security.firewall.logLevel == "all" then ''
-            counter log prefix "INPUT-DROP: " flags all
-          '' else if config.security.firewall.logLevel == "dropped" then ''
-            limit rate 3/minute burst 10 packets log prefix "INPUT-DROP: "
-          '' else ""}
-          
-          drop
-        }
-
-        # ============================================
-        # FORWARD Chain - Traffic passing through this server
-        # ============================================
-        chain forward {
-          type filter hook forward priority filter;
-          ${if config.security.firewall.enableForwarding then ''
-            policy drop;
-
-            # FORWARD TCP ports
-            ${optionalString (config.security.firewall.allowedForwardTCPPorts != []) 
-              "tcp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedForwardTCPPorts} } accept"}
-
-            # FORWARD UDP ports
-            ${optionalString (config.security.firewall.allowedForwardUDPPorts != []) 
-              "udp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedForwardUDPPorts} } accept"}
-
-            ${if config.security.firewall.logLevel == "all" then ''
-              counter log prefix "FORWARD-DROP: "
-            '' else if config.security.firewall.logLevel == "dropped" then ''
-              limit rate 3/minute burst 10 packets log prefix "FORWARD-DROP: "
-            '' else ""}
-            
-            drop
-          '' else ''
-            policy drop;
-            drop
-          ''}
-        }
-
-        # ============================================
-        # OUTPUT Chain - Traffic originating from this server
-        # ============================================
-        chain output {
-          type filter hook output priority filter;
-          ${if config.security.firewall.strictOutput then ''
-            policy drop;
-
-            oif "lo" accept
-            ct state invalid drop
-            ct state established,related accept
-            
-            ip protocol icmp accept
-
-            # OUTPUT TCP ports
-            ${optionalString (config.security.firewall.allowedOutputTCPPorts != []) 
-              "tcp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedOutputTCPPorts} } accept"}
-
-            # OUTPUT UDP ports
-            ${optionalString (config.security.firewall.allowedOutputUDPPorts != []) 
-              "udp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedOutputUDPPorts} } accept"}
-
-            ${if config.security.firewall.logLevel == "all" then ''
-              counter log prefix "OUTPUT-DROP: " flags all
-            '' else if config.security.firewall.logLevel == "dropped" then ''
-              limit rate 3/minute burst 10 packets log prefix "OUTPUT-DROP: "
-            '' else ""}
-            
-            drop
-          '' else ''
-            policy accept;
-          ''}
-        }
-      }
-    '';
-
+    # Install Tailscale package
     environment.systemPackages = with pkgs; [
-      nftables
+      tailscale
     ];
   };
 }

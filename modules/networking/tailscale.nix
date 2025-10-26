@@ -1,4 +1,3 @@
-# tailscale.nix
 { lib, config, pkgs, ... }:
 
 with lib;
@@ -98,12 +97,21 @@ with lib;
     };
 
     # Open firewall port if requested
-    networking.firewall.allowedUDPPorts = mkIf config.networking.tailscale.openFirewall [ 
-      config.networking.tailscale.port 
+    networking.firewall.allowedUDPPorts = mkIf config.networking.tailscale.openFirewall [
+      config.networking.tailscale.port
     ];
 
     # Fix reverse path filtering for exit nodes
     networking.firewall.checkReversePath = mkIf config.networking.tailscale.checkReversePathFilter "loose";
+
+    # Enable IP forwarding for subnet routing and exit nodes
+    boot.kernel.sysctl = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
+      "net.ipv4.ip_forward" = 1;
+      "net.ipv6.conf.all.forwarding" = 1;
+    };
 
     # Optional: Auto-connect with authentication key
     systemd.services.tailscale-autoconnect = mkIf (config.networking.tailscale.authKey != null || config.networking.tailscale.authKeyFile != null) {
@@ -128,7 +136,7 @@ with lib;
 
         # Check if already authenticated
         status="$(${pkgs.tailscale}/bin/tailscale status -json | ${pkgs.jq}/bin/jq -r .BackendState)"
-        
+
         if [ "$status" != "Running" ]; then
           ${pkgs.tailscale}/bin/tailscale up \
             --auth-key="${authKeyArg}" \
@@ -139,9 +147,55 @@ with lib;
 
     # Enable nftables for IPv6 NAT support (if exit node)
     networking.nftables.enable = mkIf (
-      config.networking.tailscale.useRoutingFeatures == "server" || 
+      config.networking.tailscale.useRoutingFeatures == "server" ||
       config.networking.tailscale.useRoutingFeatures == "both"
     ) true;
+
+    # Add NAT rules for subnet routing
+    environment.etc."nftables-tailscale.nft" = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
+      text = ''
+        table ip tailscale_nat {
+          chain postrouting {
+            type nat hook postrouting priority srcnat;
+            policy accept;
+
+            # Masquerade Tailscale traffic going to local networks
+            iifname "${config.networking.tailscale.interfaceName}" oifname != "${config.networking.tailscale.interfaceName}" masquerade
+          }
+        }
+
+        table ip6 tailscale_nat {
+          chain postrouting {
+            type nat hook postrouting priority srcnat;
+            policy accept;
+
+            # Masquerade IPv6 Tailscale traffic
+            iifname "${config.networking.tailscale.interfaceName}" oifname != "${config.networking.tailscale.interfaceName}" masquerade
+          }
+        }
+      '';
+    };
+
+    systemd.services.nftables-tailscale = mkIf (
+      config.networking.tailscale.useRoutingFeatures == "server" ||
+      config.networking.tailscale.useRoutingFeatures == "both"
+    ) {
+      description = "Tailscale NAT rules for subnet routing";
+      after = [ "nftables.service" "tailscale.service" ];
+      requires = [ "nftables.service" ];
+      before = [ "multi-user.target" ];
+      wantedBy = [ "multi-user.target" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${pkgs.nftables}/bin/nft -f /etc/nftables-tailscale.nft";
+        ExecReload = "${pkgs.nftables}/bin/nft -f /etc/nftables-tailscale.nft";
+      };
+    };
 
     # Install Tailscale package
     environment.systemPackages = with pkgs; [

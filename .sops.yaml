@@ -1,0 +1,11 @@
+# .sops.yaml
+keys:
+  - &admin_your_personal_key age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  # Your personal age key
+  - &topaz_key age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq  # Topaz server key from above
+
+creation_rules:
+  - path_regex: secrets/topaz/.*.yaml$
+    key_groups:
+      - age:
+          - *admin_your_personal_key
+          - *topaz_key
