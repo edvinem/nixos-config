@@ -1,8 +1,12 @@
-{ inputs, lib, config, pkgs, ... }:
+{ lib, config, pkgs, inputs, ... }:
 
 with lib;
 
 {
+  imports = [
+    inputs.sops-nix.nixosModules.sops
+  ];
+  
   options.networking.tailscale = {
     enable = mkEnableOption "Enable Tailscale VPN";
 
