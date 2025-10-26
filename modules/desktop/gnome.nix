@@ -42,6 +42,18 @@ with lib;
       description = "Enable Xorg session as fallback";
     };
 
+    useGnomeKeyringSSH = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Use GNOME Keyring for SSH agent (disables programs.ssh.startAgent)";
+    };
+
+    enableFileIndexing = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Enable Tracker/TinySPARQL file indexing (can be resource-intensive)";
+    };
+
     favoriteApps = mkOption {
       type = types.listOf types.str;
       default = [];
@@ -106,15 +118,21 @@ with lib;
       wayland-utils
     ] else []);
 
+    # SSH Agent configuration
+    programs.ssh.startAgent = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) true;
+
     # Enable common GNOME services
     services.gnome = {
       gnome-keyring.enable = true;
       gnome-settings-daemon.enable = true;
       
-      # Optional: Enable tracker for file indexing
-      tracker-miners.enable = mkDefault false;
-      tracker.enable = mkDefault false;
+      # If not using GNOME Keyring for SSH, disable SSH component
+      gnome-keyring.components = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) [ "secrets" "pkcs11" ];
     };
+
+    # File indexing (Tracker/TinySPARQL) - disable by default for performance
+    # Use mkForce to override GNOME's default enabling of this service
+    services.gnome.tinysparql.enable = mkForce config.desktop.gnome.enableFileIndexing;
 
     # Enable GVfs for virtual filesystems (trash, network shares, etc.)
     services.gvfs.enable = true;
