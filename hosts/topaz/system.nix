@@ -73,7 +73,7 @@
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
   networking.tailscale = {
-    enable = true;
+    enable = false;
     useSops = true; 
     useRoutingFeatures = "both";  # Act as exit node + subnet router
     extraUpFlags = [
