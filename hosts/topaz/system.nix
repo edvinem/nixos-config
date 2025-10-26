@@ -23,7 +23,8 @@
 
   ### MISC ###
   programs.zsh.enable = true;
-
+  programs.ssh.startAgent = false; # for gnome-keyring
+  
   ### MODULES ###
   system.core.enable = true;
   system.core.cpuGovernor = "schedutil";
