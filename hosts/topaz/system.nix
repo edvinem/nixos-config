@@ -74,9 +74,10 @@
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
   networking.tailscale = {
-    enable = false;
-    useSops = true; 
-    useRoutingFeatures = "both";  # Act as exit node + subnet router
+    enable = true;
+    useSops = true;
+    sopsFile = ../../secrets/topaz/secrets.yaml;
+    useRoutingFeatures = "both";
     extraUpFlags = [
       "--advertise-exit-node"
       "--advertise-routes=10.10.30.0/24"

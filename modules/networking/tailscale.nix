@@ -1,12 +1,8 @@
-{ lib, config, pkgs, inputs, ... }:
+{ lib, config, pkgs, ... }:
 
 with lib;
 
 {
-  imports = [
-    inputs.sops-nix.nixosModules.sops
-  ];
-  
   options.networking.tailscale = {
     enable = mkEnableOption "Enable Tailscale VPN";
 
@@ -28,7 +24,7 @@ with lib;
       example = "/run/secrets/tailscale-auth";
       description = ''
         Path to file containing authentication key.
-        When using sops-nix, this will be automatically populated.
+        Alternative to using sops.
       '';
     };
 
@@ -38,6 +34,16 @@ with lib;
       description = ''
         Use sops-nix for secret management.
         Requires sops secret named 'tailscale_auth_key'.
+      '';
+    };
+
+    sopsFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      example = literalExpression "../../secrets/hostname/secrets.yaml";
+      description = ''
+        Path to the sops secrets file containing tailscale_auth_key.
+        Only used when useSops = true.
       '';
     };
 
@@ -90,6 +96,18 @@ with lib;
   };
 
   config = mkIf config.networking.tailscale.enable {
+    # Assertions for proper configuration
+    assertions = [
+      {
+        assertion = config.networking.tailscale.useSops -> (config.networking.tailscale.sopsFile != null);
+        message = "networking.tailscale.sopsFile must be set when useSops is enabled";
+      }
+      {
+        assertion = !(config.networking.tailscale.useSops && config.networking.tailscale.authKeyFile != null);
+        message = "Cannot use both useSops and authKeyFile. Choose one method.";
+      }
+    ];
+
     # Enable Tailscale service
     services.tailscale = {
       enable = true;
@@ -101,7 +119,7 @@ with lib;
     # Configure sops secret if using sops
     sops.secrets = mkIf config.networking.tailscale.useSops {
       tailscale_auth_key = {
-        sopsFile = ../../secrets/${config.networking.hostName}/secrets.yaml;
+        sopsFile = config.networking.tailscale.sopsFile;
         mode = "0400";
         owner = "root";
         group = "root";
@@ -126,7 +144,10 @@ with lib;
     };
 
     # Auto-connect with authentication key
-    systemd.services.tailscale-autoconnect = {
+    systemd.services.tailscale-autoconnect = mkIf (
+      config.networking.tailscale.useSops || 
+      config.networking.tailscale.authKeyFile != null
+    ) {
       description = "Automatic connection to Tailscale";
       after = [ "network-pre.target" "tailscale.service" ];
       wants = [ "network-pre.target" "tailscale.service" ];
