@@ -1,9 +1,12 @@
 {
-  inputs = (import ./inputs/core.nix) //
-           (import ./inputs/desktop.nix) //
-           (import ./inputs/dev.nix) //
-           (import ./inputs/security.nix) //
-           (import ./inputs/overlays.nix);
+  inputs = let
+    core = import ./inputs/core.nix;
+    desktop = import ./inputs/desktop.nix;
+    dev = import ./inputs/dev.nix;
+    security = import ./inputs/security.nix;
+    overlays = import ./inputs/overlays.nix;
+  in
+    core // desktop // dev // security // overlays;
 
   outputs = inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
