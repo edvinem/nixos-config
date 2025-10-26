@@ -1,8 +1,6 @@
 {
-  # Only declare core inputs that flake-parts needs
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    inputs = import ./flake-parts/inputs.nix; 
   };
 
   outputs = inputs:
