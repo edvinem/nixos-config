@@ -116,8 +116,6 @@ with lib;
     };
 
     environment.etc."nftables.nft".text = ''
-      # Flush the filter table (ignore errors if table doesn't exist)
-      flush table inet filter
 
       table inet filter {
         # ============================================
