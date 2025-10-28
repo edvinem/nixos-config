@@ -183,6 +183,9 @@ with lib;
             ct state invalid drop
             ct state established,related accept
 
+            iifname "tailscale0" accept
+            oifname "tailscale0" accept
+            
             # FORWARD TCP ports
             ${optionalString (config.security.firewall.allowedForwardTCPPorts != [])
               "tcp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedForwardTCPPorts} } accept"}
