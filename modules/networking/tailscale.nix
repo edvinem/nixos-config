@@ -20,6 +20,16 @@ with lib;
       '';
     };
 
+    enableNAT = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Enable NAT/masquerading for Tailscale traffic.
+        Required for subnet routing and exit nodes to work properly.
+        Disable if you're handling NAT elsewhere or using a different firewall setup.
+      '';
+    };
+
     authKeyFile = mkOption {
       type = types.nullOr types.path;
       default = null;
@@ -108,6 +118,14 @@ with lib;
         assertion = !(config.networking.tailscale.useSops && config.networking.tailscale.authKeyFile != null);
         message = "Cannot use both useSops and authKeyFile. Choose one method.";
       }
+      {
+        assertion = 
+          (config.networking.tailscale.useRoutingFeatures == "server" || 
+           config.networking.tailscale.useRoutingFeatures == "both") -> 
+          config.networking.tailscale.enableNAT || 
+          (builtins.trace "Warning: Routing features enabled but NAT is disabled. Subnet routing may not work." true);
+        message = "";
+      }
     ];
 
     # Enable Tailscale service
@@ -136,11 +154,6 @@ with lib;
 
     # Fix reverse path filtering for exit nodes
     networking.firewall.checkReversePath = mkIf config.networking.tailscale.checkReversePathFilter "loose";
-
-    # REMOVED: IP forwarding sysctl settings
-    # The services.tailscale.useRoutingFeatures option automatically enables
-    # IP forwarding when set to "server" or "both", so manual configuration
-    # is not needed and causes conflicts.
 
     # Auto-connect with authentication key
     systemd.services.tailscale-autoconnect = mkIf (
@@ -177,16 +190,18 @@ with lib;
       '';
     };
 
-    # Enable nftables for IPv6 NAT support (if exit node)
+    # Enable nftables for IPv6 NAT support (only if NAT enabled and routing features enabled)
     networking.nftables.enable = mkIf (
-      config.networking.tailscale.useRoutingFeatures == "server" ||
-      config.networking.tailscale.useRoutingFeatures == "both"
+      config.networking.tailscale.enableNAT &&
+      (config.networking.tailscale.useRoutingFeatures == "server" ||
+       config.networking.tailscale.useRoutingFeatures == "both")
     ) true;
 
-    # Add NAT rules for subnet routing
+    # Add NAT rules for subnet routing (only if enabled)
     environment.etc."nftables-tailscale.nft" = mkIf (
-      config.networking.tailscale.useRoutingFeatures == "server" ||
-      config.networking.tailscale.useRoutingFeatures == "both"
+      config.networking.tailscale.enableNAT &&
+      (config.networking.tailscale.useRoutingFeatures == "server" ||
+       config.networking.tailscale.useRoutingFeatures == "both")
     ) {
       text = ''
         table ip tailscale_nat {
@@ -212,8 +227,9 @@ with lib;
     };
 
     systemd.services.nftables-tailscale = mkIf (
-      config.networking.tailscale.useRoutingFeatures == "server" ||
-      config.networking.tailscale.useRoutingFeatures == "both"
+      config.networking.tailscale.enableNAT &&
+      (config.networking.tailscale.useRoutingFeatures == "server" ||
+       config.networking.tailscale.useRoutingFeatures == "both")
     ) {
       description = "Tailscale NAT rules for subnet routing";
       after = [ "nftables.service" "tailscale.service" ];

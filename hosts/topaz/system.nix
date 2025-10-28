@@ -111,9 +111,8 @@
     enable = true;
     
     # SSH
-    sshPort = 22;                              # Default SSH port
-    sshRateLimit = true;                       # Enable rate limiting (5/min)
-    
+    sshPort = 22;
+    sshRateLimit = true;
     trustedIPs = [];
 
     # INPUT
@@ -126,9 +125,9 @@
     allowedForwardUDPPorts = [];
     
     # OUTPUT
-    strictOutput = false;                      # Allow all 
-    allowedOutputTCPPorts = [ 22 53 80 443 ];
-    allowedOutputUDPPorts = [ 53 123 ];
+    strictOutput = false; # Allow all 
+    allowedOutputTCPPorts = [ 22 53 80 443 ]; # DEF
+    allowedOutputUDPPorts = [ 53 123 ]; # DEF 
 
     logLevel = "dropped"; # Options: "none" | "dropped" | "all"
   };
