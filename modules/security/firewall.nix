@@ -50,7 +50,10 @@ with lib;
     enableForwarding = mkOption {
       type = types.bool;
       default = false;
-      description = "Enable packet forwarding (for router/gateway functionality)";
+      description = ''
+        Enable packet forwarding (for router/gateway functionality).
+        Note: If using Tailscale with routing features, it will handle IP forwarding automatically.
+      '';
     };
 
     allowedForwardTCPPorts = mkOption {
@@ -93,11 +96,11 @@ with lib;
     networking.nftables.enable = true;
     networking.firewall.enable = false;
 
-    # Enable IP forwarding if forwarding is enabled
-    boot.kernel.sysctl = mkIf config.security.firewall.enableForwarding {
-      "net.ipv4.ip_forward" = 1;
-      "net.ipv6.conf.all.forwarding" = 1;
-    };
+    # REMOVED: IP forwarding sysctl settings
+    # Let other modules (like Tailscale) handle IP forwarding to avoid conflicts.
+    # If you need IP forwarding and aren't using Tailscale routing features,
+    # you can manually add this in your host configuration:
+    #   boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkForce 1;
 
     systemd.services.nftables = {
       wantedBy = [ "multi-user.target" ];
@@ -120,12 +123,13 @@ with lib;
         # ============================================
         # Sets for dynamic management
         # ============================================
+        ${optionalString (config.security.firewall.trustedIPs != []) ''
         set trusted_ips {
           type ipv4_addr
           flags interval
-          ${optionalString (config.security.firewall.trustedIPs != [])
-            "elements = { ${concatStringsSep ", " config.security.firewall.trustedIPs} }"}
+          elements = { ${concatStringsSep ", " config.security.firewall.trustedIPs} }
         }
+        ''}
 
         # ============================================
         # INPUT Chain - Traffic destined for this server
@@ -145,10 +149,9 @@ with lib;
           ip protocol icmp icmp type { echo-request, echo-reply, destination-unreachable, time-exceeded } limit rate 5/second accept
 
           # SSH with optional rate limiting
-          ${optionalString config.security.firewall.sshRateLimit ''
+          ${if config.security.firewall.sshRateLimit then ''
             tcp dport ${toString config.security.firewall.sshPort} ct state new limit rate 5/minute burst 10 packets accept
-          ''}
-          ${optionalString (!config.security.firewall.sshRateLimit) ''
+          '' else ''
             tcp dport ${toString config.security.firewall.sshPort} ct state new accept
           ''}
 
