@@ -75,7 +75,7 @@
   networking.deluge.enable = false;
   networking.tailscale = {
     enable = true;
-    useSops = true;
+    useSops = false;
     sopsFile = ../../secrets/topaz/secrets.yaml;
     useRoutingFeatures = "both";
     extraUpFlags = [
