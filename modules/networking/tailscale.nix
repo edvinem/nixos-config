@@ -15,6 +15,8 @@ with lib;
         - client: Use exit nodes and subnet routers
         - server: Act as exit node or subnet router
         - both: Both client and server routing features
+        
+        Note: This automatically enables IP forwarding when needed.
       '';
     };
 
@@ -109,6 +111,7 @@ with lib;
     ];
 
     # Enable Tailscale service
+    # useRoutingFeatures automatically handles IP forwarding - no manual sysctl needed!
     services.tailscale = {
       enable = true;
       port = config.networking.tailscale.port;
@@ -134,14 +137,10 @@ with lib;
     # Fix reverse path filtering for exit nodes
     networking.firewall.checkReversePath = mkIf config.networking.tailscale.checkReversePathFilter "loose";
 
-    # Enable IP forwarding for subnet routing and exit nodes
-    boot.kernel.sysctl = mkIf (
-      config.networking.tailscale.useRoutingFeatures == "server" ||
-      config.networking.tailscale.useRoutingFeatures == "both"
-    ) {
-      "net.ipv4.ip_forward" = 1;
-      "net.ipv6.conf.all.forwarding" = 1;
-    };
+    # REMOVED: IP forwarding sysctl settings
+    # The services.tailscale.useRoutingFeatures option automatically enables
+    # IP forwarding when set to "server" or "both", so manual configuration
+    # is not needed and causes conflicts.
 
     # Auto-connect with authentication key
     systemd.services.tailscale-autoconnect = mkIf (
