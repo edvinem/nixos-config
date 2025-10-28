@@ -78,6 +78,7 @@
     useSops = false;
     sopsFile = ../../secrets/topaz/secrets.yaml;
     useRoutingFeatures = "both";
+    enableNAT = true;
     extraUpFlags = [
       "--advertise-exit-node"
       "--advertise-routes=10.10.30.0/24"
