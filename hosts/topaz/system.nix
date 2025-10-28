@@ -109,18 +109,28 @@
   };
   security.firewall = {
     enable = true;
-    strictOutput = false;
-    sshPort = 22;
-    sshRateLimit = true;
-    trustedIPs = [
-      "100.64.0.0/10"  # Tailscale CGNAT range - trusted network
-    ];
-    allowedInputTCPPorts = [ ];
-    allowedInputUDPPorts = [ ];
-    enableForwarding = true;  # Enable for Tailscale subnet routing
-    allowedForwardTCPPorts = [ ];  # Add specific ports if needed
-    allowedForwardUDPPorts = [ ];  # Add specific ports if needed
-    logLevel = "dropped";
+    
+    # SSH
+    sshPort = 22;                              # Default SSH port
+    sshRateLimit = true;                       # Enable rate limiting (5/min)
+    
+    trustedIPs = [];
+
+    # INPUT
+    allowedInputTCPPorts = [];
+    allowedInputUDPPorts = [ 41641 ]; # Tailscale
+    
+    # FORWARD
+    enableForwarding = false;
+    allowedForwardTCPPorts = [];
+    allowedForwardUDPPorts = [];
+    
+    # OUTPUT
+    strictOutput = false;                      # Allow all 
+    allowedOutputTCPPorts = [ 22 53 80 443 ];
+    allowedOutputUDPPorts = [ 53 123 ];
+
+    logLevel = "dropped"; # Options: "none" | "dropped" | "all"
   };
   security.apparmor.enable = true;
 
