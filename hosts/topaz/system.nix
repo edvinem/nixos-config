@@ -2,7 +2,7 @@
 
 {
   ### TOPAZ ###
-  # Server host. no EFI (grub).
+  # Server host. no EFI.
   # No Desktop.
 
   ### SYSTEM ###

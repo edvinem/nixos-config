@@ -126,8 +126,6 @@ with lib;
       gnome-keyring.enable = true;
       gnome-settings-daemon.enable = true;
       
-      # If not using GNOME Keyring for SSH, disable SSH component
-      gnome-keyring.components = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) [ "secrets" "pkcs11" ];
     };
 
     # File indexing (Tracker/TinySPARQL) - disable by default for performance
