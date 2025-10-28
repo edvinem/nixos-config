@@ -116,8 +116,8 @@ with lib;
     };
 
     environment.etc."nftables.nft".text = ''
-      # Only flush the filter table to preserve NAT rules from other modules
-      flush table inet filter 2>/dev/null
+      # Flush the filter table (ignore errors if table doesn't exist)
+      flush table inet filter
 
       table inet filter {
         # ============================================
