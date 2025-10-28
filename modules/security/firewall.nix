@@ -109,13 +109,14 @@ with lib;
       serviceConfig = {
         Type = "oneshot";
         ExecStart = "${pkgs.nftables}/bin/nft -f /etc/nftables.nft";
-        ExecReload = "${pkgs.nftables}/bin/nft -f /etc/nftables.nft";
-        ExecStop = "${pkgs.nftables}/bin/nft flush ruleset";
+        ExecReload = "${pkgs.bash}/bin/bash -c '${pkgs.nftables}/bin/nft delete table inet filter 2>/dev/null || true; ${pkgs.nftables}/bin/nft -f /etc/nftables.nft'";
+        ExecStop = "${pkgs.nftables}/bin/nft delete table inet filter 2>/dev/null || true";
         RemainAfterExit = true;
       };
     };
 
     environment.etc."nftables.nft".text = ''
+
 
       table inet filter {
         # ============================================
