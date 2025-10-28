@@ -121,7 +121,7 @@
     allowedInputUDPPorts = [ 41641 ]; # Tailscale
     
     # FORWARD
-    enableForwarding = false;
+    enableForwarding = true;  # Tailscale handles routing
     allowedForwardTCPPorts = [];
     allowedForwardUDPPorts = [];
     
