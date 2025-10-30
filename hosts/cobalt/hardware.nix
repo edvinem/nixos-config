@@ -4,12 +4,12 @@
   imports = [ ];
 
   boot.initrd.availableKernelModules = [
-    "ata_piix"
-    "ohci_pci"
-    "ehci_pci"
+    "xhci_pci"
     "ahci"
+    "nvme"
+    "usb_storage"
     "sd_mod"
-    "sr_mod"
+    "rtsx_pci_sdmmc"
   ];
 
   boot.initrd.kernelModules = [ ];
@@ -33,6 +33,6 @@
 
   networking.useDHCP = lib.mkDefault true;
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux"; 
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

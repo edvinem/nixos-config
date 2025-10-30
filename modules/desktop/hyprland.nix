@@ -15,10 +15,10 @@ with lib;
     #  wayland.enable = true;
     #};
     
-    services.displayManager.enable = false; 
+    #services.displayManager.enable = false; 
 
     # Set Hyprland as default session
-    services.displayManager.defaultSession = "hyprland";
+    #services.displayManager.defaultSession = "hyprland";
     
     # Enable xdg portal
     xdg.portal.enable = true;
