@@ -1,6 +1,6 @@
 {
   inputs = {
-    # Core inputs - MUST be declared here, cannot be imported
+    #### IN USE ####
     systems.url = "github:nix-systems/default-linux";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
@@ -15,21 +15,29 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    
-    flake-utils = {
-      url = "github:numtide/flake-utils";
-      inputs.systems.follows = "systems";
-    };
-    
-    nixos-hardware.url = "github:nixos/nixos-hardware";
-    
-    flake-compat = {
-      url = "github:edolstra/flake-compat";
-      flake = false;
-    };
-    
+  
     home-manager = {
       url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
+    vscode-server = {
+      url = "github:nix-community/nixos-vscode-server";
+      inputs.nixpkgs.follows = "nixpkgs-small";
+    };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,157 +57,136 @@
       inputs.nixpkgs.follows = "nixpkgs-small";
     };
 
-    git-hooks = {
-      url = "github:cachix/pre-commit-hooks.nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        flake-compat.follows = "flake-compat";
-      };
-    };
+    ##### NO IN USE #####
+    # rust-overlay = {
+    #   url = "github:oxalica/rust-overlay";
+    #   inputs.nixpkgs.follows = "nixpkgs-small";
+    # };
 
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
+    # nil = {
+    #   url = "github:oxalica/nil";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs-small";
+    #     rust-overlay.follows = "rust-overlay";
+    #   };
+    # };
 
-    nil = {
-      url = "github:oxalica/nil";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        rust-overlay.follows = "rust-overlay";
-      };
-    };
+    # nh = {
+    #   url = "github:viperML/nh";
+    #   inputs.nixpkgs.follows = "nixpkgs-small";
+    # };
 
-    nh = {
-      url = "github:viperML/nh";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
-
-    # GUI inputs
-    nix-gaming.url = "github:fufexan/nix-gaming";
+    # # GUI inputs
+    # nix-gaming.url = "github:fufexan/nix-gaming";
     
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # nixvim = {
+    #   url = "github:nix-community/nixvim";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     
-    neovim-nightly = {
-      url = "github:nix-community/neovim-nightly-overlay";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-      };
-    };
+    # neovim-nightly = {
+    #   url = "github:nix-community/neovim-nightly-overlay";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs-small";
+    #     flake-parts.follows = "flake-parts";
+    #     git-hooks.follows = "git-hooks";
+    #   };
+    # };
 
-    neovim-flake = {
-      url = "github:NotAShelf/nvf";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        flake-utils.follows = "flake-utils";
-        flake-parts.follows = "flake-parts";
-      };
-    };
+    # neovim-flake = {
+    #   url = "github:NotAShelf/nvf";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs-small";
+    #     flake-utils.follows = "flake-utils";
+    #     flake-parts.follows = "flake-parts";
+    #   };
+    # };
 
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
+    # wallpkgs = {
+    #   url = "github:NotAShelf/wallpkgs";
+    #   inputs.nixpkgs.follows = "nixpkgs-small";
+    # };
 
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # ags = {
+    #   url = "github:Aylur/ags";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
-    wallpkgs = {
-      url = "github:NotAShelf/wallpkgs";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
 
-    ags = {
-      url = "github:Aylur/ags";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # agenix = {
+    #   url = "github:ryantm/agenix";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs-small";
+    #     home-manager.follows = "home-manager";
+    #   };
+    # };
 
-    # Security inputs
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # deploy-rs = {
+    #   url = "github:serokell/deploy-rs";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs-small";
+    #     utils.follows = "flake-utils";
+    #     flake-compat.follows = "flake-compat";
+    #   };
+    # };
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # flake-utils = {
+    #   url = "github:numtide/flake-utils";
+    #   inputs.systems.follows = "systems";
+    # };
     
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        home-manager.follows = "home-manager";
-      };
-    };
-
-    deploy-rs = {
-      url = "github:serokell/deploy-rs";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-small";
-        utils.follows = "flake-utils";
-        flake-compat.follows = "flake-compat";
-      };
-    };
-
-    atticd = {
-      url = "github:zhaofengli/attic";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
-
-    vscode-server = {
-      url = "github:nix-community/nixos-vscode-server";
-      inputs.nixpkgs.follows = "nixpkgs-small";
-    };
-
-    # Hyprland inputs
-    hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
+    # nixos-hardware.url = "github:nixos/nixos-hardware";
     
-    xdg-portal-hyprland.url = "github:hyprwm/xdg-desktop-portal-hyprland";
+    # flake-compat = {
+    #   url = "github:edolstra/flake-compat";
+    #   flake = false;
+    # };
+
+    # atticd = {
+    #   url = "github:zhaofengli/attic";
+    #   inputs.nixpkgs.follows = "nixpkgs-small";
+    # };
+
+    #hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     
-    hyprpicker.url = "github:hyprwm/hyprpicker";
+    #xdg-portal-hyprland.url = "github:hyprwm/xdg-desktop-portal-hyprland";
+    
+    #hyprpicker.url = "github:hyprwm/hyprpicker";
 
-    hyprpaper = {
-      url = "github:hyprwm/hyprpaper";
-      inputs = {
-        hyprlang.follows = "hyprland/hyprlang";
-        nixpkgs.follows = "hyprland/nixpkgs";
-        systems.follows = "hyprland/systems";
-      };
-    };
+    # hyprpaper = {
+    #   url = "github:hyprwm/hyprpaper";
+    #   inputs = {
+    #     hyprlang.follows = "hyprland/hyprlang";
+    #     nixpkgs.follows = "hyprland/nixpkgs";
+    #     systems.follows = "hyprland/systems";
+    #   };
+    # };
 
-    hyprland-contrib = {
-      url = "github:hyprwm/contrib";
-      inputs.nixpkgs.follows = "hyprland/nixpkgs";
-    };
+    # hyprland-contrib = {
+    #   url = "github:hyprwm/contrib";
+    #   inputs.nixpkgs.follows = "hyprland/nixpkgs";
+    # };
 
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
+    # hyprland-plugins = {
+    #   url = "github:hyprwm/hyprland-plugins";
+    #   inputs.hyprland.follows = "hyprland";
+    # };
 
-    # Overlay inputs
-    ndg = {
-      url = "github:feel-co/ndg";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs-small";
-      };
-    };
+    # # Overlay inputs
+    # ndg = {
+    #   url = "github:feel-co/ndg";
+    #   inputs = {
+    #     flake-parts.follows = "flake-parts";
+    #     nixpkgs.follows = "nixpkgs-small";
+    #   };
+    # };
 
-    nyxpkgs.url = "github:NotAShelf/nyxpkgs";
+    # nyxpkgs.url = "github:NotAShelf/nyxpkgs";
 
-    wrapper-manager = {
-      url = "github:viperML/wrapper-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # wrapper-manager = {
+    #   url = "github:viperML/wrapper-manager";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs = inputs:
