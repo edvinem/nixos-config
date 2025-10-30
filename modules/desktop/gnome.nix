@@ -44,7 +44,7 @@ with lib;
 
     useGnomeKeyringSSH = mkOption {
       type = types.bool;
-      default = true;
+      default = false;  # Changed to false for better default
       description = "Use GNOME Keyring for SSH agent (disables programs.ssh.startAgent)";
     };
 
@@ -118,14 +118,32 @@ with lib;
       wayland-utils
     ] else []);
 
-    # SSH Agent configuration
+    # SSH Agent configuration - use standard ssh-agent when GNOME Keyring SSH is disabled
     programs.ssh.startAgent = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) true;
 
     # Enable common GNOME services
     services.gnome = {
       gnome-keyring.enable = true;
       gnome-settings-daemon.enable = true;
-      
+    };
+
+    # Configure PAM to control gnome-keyring SSH component
+    security.pam.services = mkIf config.desktop.gnome.useGnomeKeyringSSH {
+      login.enableGnomeKeyring = true;
+      gdm.enableGnomeKeyring = true;
+      gdm-password.enableGnomeKeyring = true;
+    };
+
+    # Explicitly disable gnome-keyring SSH component when not wanted
+    # This prevents it from setting SSH_AUTH_SOCK
+    systemd.user.services."gnome-keyring-ssh" = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) {
+      enable = false;
+    };
+
+    # Alternative: use environment variable to disable SSH component
+    environment.sessionVariables = mkIf (!config.desktop.gnome.useGnomeKeyringSSH) {
+      # Prevent gnome-keyring from starting SSH component
+      GNOME_KEYRING_CONTROL = "";
     };
 
     # File indexing (Tracker/TinySPARQL) - disable by default for performance

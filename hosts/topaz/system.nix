@@ -54,6 +54,7 @@
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
     enableFileIndexing = false;  # Disable for better performance 
+    useGnomeKeyringSSH = false; 
 
     excludePackages = with pkgs; [
       gnome-tour
@@ -76,20 +77,12 @@
   networking.tailscale = {
     enable = true;
     useSops = false;
-    sopsFile = ../../secrets/topaz/secrets.yaml;
     useRoutingFeatures = "both";
     enableNAT = true;
-    extraUpFlags = [
-      "--advertise-exit-node"
-      "--advertise-routes=10.10.30.0/24"
-      "--accept-routes"
-      "--ssh"
-    ];
     openFirewall = true;
-    checkReversePathFilter = true;
   };
   networking.ssh = {
-    enable = false;
+    enable = true;
     port = 22; 
     allowTcpForwarding = true; # Needed for VS Code Remote
     hostKeyType = "ed25519"; # or "rsa" or "both"
