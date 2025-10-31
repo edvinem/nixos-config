@@ -49,7 +49,7 @@
   };
 
   desktop.gnome = {
-    enable = true;
+    enable = false;
     enableGDM = true;
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
@@ -94,7 +94,7 @@
   # };
 
   security.fail2ban = {
-    enable = false;
+    enable = true;
     sshPort = 22;  # Must match
     maxRetry = 3;
     banTime = 3600;  # 1 hour
