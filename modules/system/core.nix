@@ -41,12 +41,13 @@ in {
     # Time
     time.timeZone = "Europe/Stockholm";
 
-    # ⚡ Performance
+    # Performance
     powerManagement.cpuFreqGovernor = config.system.core.cpuGovernor;
 
     # Nix
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nixpkgs.config.allowUnfree = true;
+    networking.networkmanager.enable = true;
 
     # Locale
     i18n.defaultLocale = "sv_SE.UTF-8";
