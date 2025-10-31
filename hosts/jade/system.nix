@@ -32,8 +32,9 @@
     enable = true;
     type = "bios";
     loader = "grub";
+    device = "/dev/sda";
     secureBoot = true;
-    timeout = 0;
+    timeout = 3;
     enableEditor = true;
   };
   system.keyboard.enable = true;

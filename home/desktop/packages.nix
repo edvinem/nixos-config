@@ -5,7 +5,7 @@
     home-manager
     zoxide
     fzf
-    qt6ct
+    qt6Packages.qt6ct
     zsh-powerlevel10k
     wofi
     home-manager
@@ -14,6 +14,6 @@
     helix
     vesktop
     yazi
-    tor-browser-bundle-bin
+    tor-browser
   ];
 }
