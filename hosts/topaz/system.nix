@@ -58,7 +58,6 @@
 
     excludePackages = with pkgs; [
       gnome-tour
-      epiphany        # GNOME Web browser
       geary           # Email client
       gnome-music
       gnome-maps
@@ -84,6 +83,7 @@
   networking.ssh = {
     enable = true;
     port = 22; 
+    passwordAuthentication = true;
     allowTcpForwarding = true; # Needed for VS Code Remote
     hostKeyType = "ed25519"; # or "rsa" or "both"
     allowedUsers = [ "nixuser" ];

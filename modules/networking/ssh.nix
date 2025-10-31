@@ -36,6 +36,16 @@ with lib;
       description = "SSH public keys per user";
     };
 
+    passwordAuthentication = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Allow password authentication.
+        WARNING: This is less secure than key-based authentication.
+        Only enable if absolutely necessary.
+      '';
+    };
+
     allowTcpForwarding = mkOption {
       type = types.bool;
       default = true;  # VS Code needs this
@@ -98,7 +108,7 @@ with lib;
       
       settings = {
         PermitRootLogin = "no";
-        PasswordAuthentication = false;
+        PasswordAuthentication = config.networking.ssh.passwordAuthentication;
         KbdInteractiveAuthentication = false;
         ChallengeResponseAuthentication = false;
         PubkeyAuthentication = true;
@@ -142,6 +152,7 @@ with lib;
         openssh.authorizedKeys.keys = keys;
       }) config.networking.ssh.userKeys)
     ];
+    
     # ============================================
     # SSH Agent (for client-side key management)
     # ============================================
