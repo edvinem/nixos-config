@@ -51,7 +51,7 @@
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = false;
   packages.vm-tools.enable = false;
-  packages.server-tools.enable = false;
+  packages.server-tools.enable = true;
 
   security.fail2ban.enable = false;
   security.apparmor.enable = true;
