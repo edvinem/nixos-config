@@ -58,7 +58,7 @@
       hellwal
       flavours
       nsxiv
-      
+      conntrack
     ];
   };
 }
