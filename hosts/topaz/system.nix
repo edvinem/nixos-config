@@ -49,7 +49,7 @@
   };
 
   desktop.gnome = {
-    enable = false;
+    enable = true;
     enableGDM = true;
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
