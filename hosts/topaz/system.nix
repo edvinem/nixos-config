@@ -54,7 +54,7 @@
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
     enableFileIndexing = false;  # Disable for better performance 
-    # useGnomeKeyringSSH = false; 
+    useGnomeKeyringSSH = true; 
 
     excludePackages = with pkgs; [
       gnome-tour
