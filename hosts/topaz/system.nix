@@ -54,7 +54,7 @@
     enableWayland = true;
     enableXorg = true;  # Keep X11 fallback
     enableFileIndexing = false;  # Disable for better performance 
-    useGnomeKeyringSSH = false; 
+    # useGnomeKeyringSSH = false; 
 
     excludePackages = with pkgs; [
       gnome-tour
@@ -74,24 +74,24 @@
 
   networking.mullvad.enable = true;
   networking.deluge.enable = false;
-  networking.tailscale = {
-    enable = true;
-    useSops = false;
-    useRoutingFeatures = "both";
-    enableNAT = true;
-    openFirewall = true;
-  };
-  networking.ssh = {
-    enable = true;
-    port = 22; 
-    allowTcpForwarding = true; # Needed for VS Code Remote
-    hostKeyType = "ed25519"; # or "rsa" or "both"
-    enableFail2ban = true; 
-    allowedUsers = [ "nixuser" ];
-    userKeys.nixuser = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
-    ];
-  };
+  # networking.tailscale = {
+  #   enable = true;
+  #   useSops = false;
+  #   useRoutingFeatures = "both";
+  #   enableNAT = true;
+  #   openFirewall = true;
+  # };
+  # networking.ssh = {
+  #   enable = true;
+  #   port = 22; 
+  #   allowTcpForwarding = true; # Needed for VS Code Remote
+  #   hostKeyType = "ed25519"; # or "rsa" or "both"
+  #   enableFail2ban = true; 
+  #   allowedUsers = [ "nixuser" ];
+  #   userKeys.nixuser = [
+  #     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
+  #   ];
+  # };
 
   security.fail2ban = {
     enable = true;
