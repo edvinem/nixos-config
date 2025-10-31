@@ -78,7 +78,7 @@
     useSops = false;
     useRoutingFeatures = "both";
     enableNAT = true;
-    openFirewall = true;
+    openFirewall = false;
   };
   networking.ssh = {
     enable = true;
