@@ -106,11 +106,11 @@
     # SSH
     sshPort = 22;
     sshRateLimit = true;
-    trustedIPs = [];
+    trustedInterfaces = [ "tailscale0" ];
 
     # INPUT
     allowedInputTCPPorts = [];
-    allowedInputUDPPorts = [ 41641 ]; # Tailscale
+    allowedInputUDPPorts = []; # Tailscale
     
     # FORWARD
     enableForwarding = true;  # Tailscale handles routing

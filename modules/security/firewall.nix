@@ -24,6 +24,13 @@ with lib;
       description = "Enable SSH connection rate limiting";
     };
 
+    trustedInterfaces = mkOption {
+      type = types.listOf types.str;
+      default = [];
+      example = [ "tailscale0" "lo" ];
+      description = "Network interfaces that have full INPUT access";
+    };
+
     trustedIPs = mkOption {
       type = types.listOf types.str;
       default = [];
@@ -140,6 +147,10 @@ with lib;
           iif "lo" accept
           ct state invalid drop
           ct state established,related accept
+
+          # Trusted interfaces - full access
+          ${optionalString (config.security.firewall.trustedInterfaces != [])
+            "iifname { ${concatStringsSep ", " (map (i: ''"${i}"'') config.security.firewall.trustedInterfaces)} } accept"}
 
           # Trusted IPs - full access
           ${optionalString (config.security.firewall.trustedIPs != [])
