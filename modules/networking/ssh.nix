@@ -18,12 +18,6 @@ with lib;
       description = "Type of SSH host key to generate (ed25519, rsa, or both)";
     };
     
-    enableFail2ban = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Enable fail2ban protection for SSH";
-    };
-    
     allowedUsers = mkOption {
       type = types.listOf types.str;
       default = [];
@@ -143,10 +137,11 @@ with lib;
     # ============================================
     # User Key Management
     # ============================================
-    users.users = mapAttrs (username: keys: {
-      openssh.authorizedKeys.keys = keys;
-    }) config.networking.ssh.userKeys;
-    
+    users.users = mkMerge [
+      (mapAttrs (username: keys: {
+        openssh.authorizedKeys.keys = keys;
+      }) config.networking.ssh.userKeys)
+    ];
     # ============================================
     # SSH Agent (for client-side key management)
     # ============================================
@@ -168,11 +163,6 @@ with lib;
         VisualHostKey yes
       '';
     };
-    
-    # ============================================
-    # Fail2ban Protection
-    # ============================================
-    services.fail2ban.enable = mkIf config.networking.ssh.enableFail2ban true;
     
     # ============================================
     # System Packages
