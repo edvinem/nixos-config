@@ -94,7 +94,7 @@
   # };
 
   security.fail2ban = {
-    enable = true;
+    enable = false;
     sshPort = 22;  # Must match
     maxRetry = 3;
     banTime = 3600;  # 1 hour
