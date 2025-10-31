@@ -16,10 +16,10 @@
     home = "/home/nixuser";
     description = "";
     shell = pkgs.zsh;
-    group = "nixuser";
+    # group = "nixuser";
     extraGroups = [ "wheel" "networkmanager" ];
   };
-  users.groups.nixuser = {};
+  # users.groups.nixuser = {};
 
   ### MISC ###
   programs.zsh.enable = true;
