@@ -40,7 +40,7 @@
   users.groups.mixuser.gid = 1000;
 
   virtualisation.docker = {
-    enable = lib.mkDefault false;
+    enable = true;
     enableOnBoot = true;
     autoPrune.enable = true;
     autoPrune.dates = "weekly";
