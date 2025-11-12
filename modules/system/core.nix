@@ -44,11 +44,12 @@ in {
     # Performance
     powerManagement.cpuFreqGovernor = config.system.core.cpuGovernor;
 
-    # Nix
+    # Misc
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nixpkgs.config.allowUnfree = true;
     networking.networkmanager.enable = true;
-
+    hardware.enableRedistributableFirmware = true;
+    
     # Locale
     i18n.defaultLocale = "sv_SE.UTF-8";
     i18n.extraLocaleSettings = {
