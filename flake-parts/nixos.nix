@@ -31,15 +31,18 @@
       modules = [
         ../hosts/cobalt/hardware.nix
         ../hosts/cobalt/system.nix
-
         inputs.stylix.nixosModules.stylix
         inputs.home-manager.nixosModules.home-manager
+              { nixpkgs.config.allowUnfree = true; }
         {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
-            sharedModules = [ inputs.stylix.homeManagerModules.stylix ];
+            sharedModules = [ 
+              inputs.stylix.homeManagerModules.stylix 
+              inputs.spicetify-nix.homeManagerModules.default
+            ];
             users.elliot = import ../hosts/cobalt/home.nix;
           };
         }

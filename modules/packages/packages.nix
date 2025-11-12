@@ -7,6 +7,7 @@
     environment.systemPackages = with pkgs; [
       redshift
       mediainfo
+      lshw
       ffmpeg
       upower
       wget
@@ -58,6 +59,7 @@
       hellwal
       flavours
       nsxiv
+      pciutils
     ];
   };
 }

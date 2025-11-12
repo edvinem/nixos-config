@@ -28,8 +28,8 @@
     enable = true;
     type = "efi";
     loader = "systemd-boot";
-    secureBoot = true;
-    timeout = 0;
+    secureBoot = false; # FIX THIS BS
+    timeout = 2;
     enableEditor = true;
   };
   system.keyboard.enable = true;
@@ -37,7 +37,6 @@
   system.autoLogin.enable = false;
 
   desktop.hyprland.enable = true;
-  desktop.nvidia.enable = true;
 
   networking.mullvad.enable = true;
   networking.tailscale.enable = true;
@@ -45,7 +44,7 @@
 
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
-  packages.hax-tools.enable = true;
+  packages.hax-tools.enable = false;
   packages.vm-tools.enable = false;
   packages.server-tools.enable = false;
 
@@ -63,9 +62,9 @@
     allowedForwardUDPPorts = [];
     
     # OUTPUT
-    strictOutput = true; 
-    allowedOutputTCPPorts = [ 22 53 80 443 ];
-    allowedOutputUDPPorts = [ 53 ]; 
+    strictOutput = false; 
+    #allowedOutputTCPPorts = [ 22 53 80 443 ];
+    #allowedOutputUDPPorts = [ 53 ]; 
 
     logLevel = "dropped"; # Options: "none" | "dropped" | "all"
   };
