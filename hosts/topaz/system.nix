@@ -56,6 +56,12 @@
     useRoutingFeatures = "both";
     enableNAT = true;
     openFirewall = false;
+    
+    extraUpFlags = [
+      "--advertise-exit-node"
+      "--advertise-routes=10.10.0.0/16" 
+      # "--accept-routes"
+    ];
   };
   networking.ssh = {
     enable = true;
