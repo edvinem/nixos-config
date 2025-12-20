@@ -33,8 +33,8 @@
     type = "bios"; # "efi" or "bios" or "none"
     device = "/dev/sda"; # Required for "bios" type
     loader = "grub"; # "systemd-boot" or "grub" (bios only)
-    secureBoot = true;
-    timeout = 0;  # Autoboot when secure
+    secureBoot = false;
+    timeout = 3;  # Autoboot when secure
     enableEditor = false;
   };
   system.keyboard.enable = true;
