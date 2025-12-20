@@ -70,7 +70,7 @@
     hostKeyType = "ed25519"; # or "rsa" or "both"
     allowedUsers = [ "nixuser" ];
     userKeys.nixuser = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKfMZoktSO9+muYW59Xc5MGIvXJVXDC+MBByKEaGYyu4 windowsuser@raedonhost"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL3Wf4GQse7k0XN4Hwq7qWCwIIsDPeLdk20VdNAJRkhE windowsuser@raedonhost"
     ];
   };
 
