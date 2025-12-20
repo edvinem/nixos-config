@@ -65,7 +65,7 @@
   networking.ssh = {
     enable = true;
     port = 22; 
-    passwordAuthentication = true;
+    passwordAuthentication = false;
     allowTcpForwarding = true; # Needed for VS Code Remote
     hostKeyType = "ed25519"; # or "rsa" or "both"
     allowedUsers = [ "nixuser" ];
