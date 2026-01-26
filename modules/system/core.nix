@@ -24,7 +24,7 @@ in {
           - "powersave"     – always run slow
           - "ondemand"      – scale when needed
           - "conservative"  – like ondemand but slower ramp up
-          - "schedutil"     – modern dynamic scaling (recommended for newer kernels)
+          - "schedutil"     – modern dynamic scaling
       '';
     };
   };
@@ -77,6 +77,12 @@ in {
     };
 
     boot.kernelPackages = kernelPackages;
+    boot.kernelPatches = lib.mkIf
+      (config.system.kernel.flavor == "zen") [{
+        name = "disable-kernel-rust";
+        patch = null;
+        extraConfig = "RUST n";
+      }];
 
   };
 }

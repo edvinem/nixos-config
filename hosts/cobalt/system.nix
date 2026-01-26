@@ -20,7 +20,7 @@
   ### MISC ###
   programs.zsh.enable = true;
   environment.systemPackages = with pkgs; [
-    teams
+    #teams
     blueman
   ];
   #nixpkgs.config.allowUnsupportedSystem = true;
