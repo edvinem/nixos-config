@@ -27,7 +27,7 @@
       # Password attacks
       hashcat
       john
-      hydra
+      # hydra
 
       # Recon
       whatweb

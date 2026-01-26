@@ -14,6 +14,7 @@
     helix
     vesktop
     yazi
+    doublecmd
     tor-browser
   ];
 }

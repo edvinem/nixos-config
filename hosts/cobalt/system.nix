@@ -19,6 +19,12 @@
   
   ### MISC ###
   programs.zsh.enable = true;
+  environment.systemPackages = with pkgs; [
+    teams
+    blueman
+  ];
+  nixpkgs.config.allowUnsupportedSystem = true;
+  hardware.bluetooth.enable = true;
 
   ### MODULES ###
   system.core.enable = true;
