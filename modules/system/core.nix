@@ -76,13 +76,28 @@ in {
       style = "kvantum";
     };
 
-    boot.kernelPackages = kernelPackages;
+    boot.kernelPackages = lib.mkForce (
+      if config.system.kernel.flavor == "zen" then
+        pkgs.linuxPackagesFor (
+          pkgs.linux_zen.override {
+            ignoreConfigErrors = true;
+          }
+        )
+      else if config.system.kernel.flavor == "latest" then
+        pkgs.linuxPackages_latest
+      else if config.system.kernel.flavor == "hardened" then
+        pkgs.linuxPackages_hardened
+      else
+        pkgs.linuxPackages
+    );
+
     boot.kernelPatches = lib.mkIf
       (config.system.kernel.flavor == "zen") [{
         name = "disable-kernel-rust";
         patch = null;
         extraConfig = "RUST n";
       }];
+
 
   };
 }
