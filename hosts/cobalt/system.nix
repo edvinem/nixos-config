@@ -23,7 +23,7 @@
     teams
     blueman
   ];
-  nixpkgs.config.allowUnsupportedSystem = true;
+  #nixpkgs.config.allowUnsupportedSystem = true;
   hardware.bluetooth.enable = true;
 
   ### MODULES ###
@@ -55,6 +55,7 @@
   packages.server-tools.enable = false;
 
   security.fail2ban.enable = false;
+  security.apparmor.enable = true;
   security.firewall = {
     enable = true;
 
@@ -74,7 +75,7 @@
 
     logLevel = "dropped"; # Options: "none" | "dropped" | "all"
   };
-  security.apparmor.enable = true;
+  
   
    imports = [
     ../adef/inputs.nix
