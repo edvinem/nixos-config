@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.networking.wifi-ap;
+  cfg = config.services.wifi-ap;
 in
 {
-  options.networking.wifi-ap = {
+  options.services.wifi-ap = {
     enable = lib.mkEnableOption "WiFi access point with NAT forwarding";
 
     interface = lib.mkOption {
@@ -27,7 +27,7 @@ in
 
     password = lib.mkOption {
       type = lib.types.str;
-      description = "WPA2 password for the access point.";
+      description = "WPA3-SAE password for the access point.";
     };
 
     channel = lib.mkOption {
@@ -111,7 +111,7 @@ in
     };
 
     # hostapd
-    networking.hostapd = {
+    services.hostapd = {
       enable = true;
       radios.${cfg.interface} = {
         countryCode = cfg.countryCode;
@@ -128,14 +128,35 @@ in
       };
     };
 
-    # dnsmasq for DHCP
-    networking.dnsmasq = {
+    # Kea DHCP4 for AP clients
+    services.kea.dhcp4 = {
       enable = true;
       settings = {
-        interface = cfg.interface;
-        bind-interfaces = true;
-        dhcp-range = "${cfg.dhcpRange.start},${cfg.dhcpRange.end},${cfg.dhcpRange.leaseTime}";
+        interfaces-config.interfaces = [ cfg.interface ];
+        subnet4 = [{
+          id = 1;
+          subnet = "${cfg.subnet}.0/24";
+          pools = [{ pool = "${cfg.dhcpRange.start} - ${cfg.dhcpRange.end}"; }];
+          option-data = [
+            { name = "routers";          data = cfg.gatewayAddress; }
+            { name = "domain-name-servers"; data = cfg.gatewayAddress; }
+          ];
+          valid-lifetime = 86400;
+        }];
       };
+    };
+
+    # DNS forwarding for AP clients
+    services.resolved.enable = lib.mkDefault false;
+    services.coredns = {
+      enable = true;
+      config = ''
+        . {
+          bind ${cfg.gatewayAddress}
+          forward . /etc/resolv.conf
+          cache 300
+        }
+      '';
     };
   };
 }
