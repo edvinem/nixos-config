@@ -17,7 +17,7 @@
       tree
       file
       htop
-      neofetch
+      fastfetch
       bottom 
       ripgrep
       fd

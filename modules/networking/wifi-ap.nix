@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.services.wifi-ap;
+  cfg = config.networking.wifi-ap;
 in
 {
-  options.services.wifi-ap = {
+  options.networking.wifi-ap = {
     enable = lib.mkEnableOption "WiFi access point with NAT forwarding";
 
     interface = lib.mkOption {

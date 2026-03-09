@@ -48,35 +48,31 @@
   networking.ssh.enable = false;
   
   networking.wifi-ap = {
-    # Required
     enable = true;
-    password = "min-13-chars-wpa3";   # Use sops-nix/agenix in practice
+    password = "wlp3s0nixap"; # use sops if needed
 
-    # Interfaces
-    interface = "wlan0";              # Default: "wlan0"
-    upstreamInterface = "eth0";       # Default: "eth0"
+    interface = "wlp3s0";
+    upstreamInterface = "enp0s25";
 
-    # AP settings
-    ssid = "FiberShare";              # Default: "NixAP"
-    channel = 36;                     # Default: 36 (5GHz). Use 1-11 for 2.4GHz
-    band = "5g";                      # Default: inferred from channel
-    countryCode = "SE";               # Default: "SE"
+    ssid = "FiberShare";
+    channel = 36;                     # Def: 36 (5GHz). Use 1-11 for 2.4GHz
+    band = "5g";
+    countryCode = "SE";
 
-    # Security
-    wpa3Transition = false;           # Default: false (strict WPA3-SAE only)
-                                      # Set true for older clients without SAE
+    wpa3Transition = false;           # Def: false (strict WPA3-SAE only), set true for older clients without SAE
 
     # Subnet
-    subnet = "192.168.4";             # Default: "192.168.4"
-    gatewayAddress = "192.168.4.1";   # Default: ${subnet}.1
+    subnet = "192.168.4";
+    gatewayAddress = "192.168.4.1";
 
     # DHCP
     dhcpRange = {
-      start = "192.168.4.50";         # Default: ${subnet}.50
-      end = "192.168.4.150";          # Default: ${subnet}.150
-      leaseTime = "24h";              # Default: "24h"
+      start = "192.168.4.50";
+      end = "192.168.4.150";
+      leaseTime = "24h";
     };
   };
+  
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = false;
