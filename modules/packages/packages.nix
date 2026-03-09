@@ -10,6 +10,8 @@
       lshw
       ffmpeg
       upower
+      parted
+      gparted
       wget
       curl
       tree

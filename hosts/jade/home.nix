@@ -10,6 +10,10 @@
     #".config/hypr/hyprcolors.conf".source = lib.mkForce ./dotfiles/hypr/hyprcolors.conf;
   };
 
+  stylix = {
+    image = lib.mkForce ../../wallpapers/field.jpeg;
+  };
+
   imports = [
     # Core
     ../../home/cli/core.nix
@@ -25,7 +29,7 @@
 
     # Options
     ../../home/options/stylix.nix
-   ];
+  ];
 }
 
 

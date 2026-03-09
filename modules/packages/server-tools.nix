@@ -92,7 +92,7 @@ with lib;
       ]
       
       ++ optionals (elem "python" config.packages.server-tools.enableLanguages) [
-        python312
+        python312.out
         python312Packages.pip
         python312Packages.virtualenv
         pipenv

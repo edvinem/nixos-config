@@ -1,0 +1,123 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace !important;
+    font-size: 12px !important;
+    }
+
+    :root {
+        --toolbar-bgcolor: #140e18;
+        --lwt-accent-color: #f48428;
+        --lwt-text-color: #f48428;
+        --chrome-content-separator-color: #140e18;
+
+        --tab-selected-bg: #421c2c;
+        --tab-inactive-bg: #270d23;
+        --tab-hover-bg: #70193b;
+        --tab-text-color: #f48428;
+
+        --urlbar-bg: #140e18;
+        --urlbar-text: #f48428;
+        --autocomplete-bg: #270d23;
+        --autocomplete-text: #f48428;
+
+        --sidebar-bg: #140e18;
+        --context-bg: #270d23;
+        --context-text: #f48428;
+
+        --button-hover-bg: #140e18;
+        --button-active-bg: #70193b;
+        --close-button-fill: #f48428;
+
+        --menubar-bgcolor: #140e18;
+        --menubar-text-color: #f48428;
+        --popup-bgcolor: #140e18;
+        --popup-text-color: #f48428;
+        --highlight-bgcolor: #70193b;
+        --highlight-text-color: #f48428;
+        --disabled-text-color: #f48428;
+    }
+
+    #navigator-toolbox {
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }
+
+    .tabbrowser-tab[selected="true"] .tab-background {
+        background-color: var(--tab-selected-bg) !important;
+    }
+
+    .tabbrowser-tab:not([selected="true"]) .tab-background {
+        background-color: var(--tab-inactive-bg) !important;
+    }
+
+    .tabbrowser-tab:hover .tab-background {
+        background-color: var(--tab-hover-bg) !important;
+    }
+
+    .tab-label {
+        color: var(--tab-text-color) !important;
+    }
+
+    .tab-close-button {
+        fill: var(--close-button-fill) !important;
+    }
+
+    #urlbar {
+        background-color: var(--urlbar-bg) !important;
+        color: var(--urlbar-text) !important;
+    }
+
+    #urlbar .autocomplete-rich-result {
+        background-color: var(--autocomplete-bg) !important;
+        color: var(--autocomplete-text) !important;
+    }
+
+    #sidebar-box {
+        background-color: var(--sidebar-bg) !important;
+        color: var(--tab-text-color) !important;
+    }
+
+    menupopup, popup {
+        background-color: var(--context-bg) !important;
+        color: var(--context-text) !important;
+    }
+
+    toolbarbutton {
+        background: transparent !important;
+        color: var(--tab-text-color) !important;
+    }
+
+    toolbarbutton:hover {
+        background-color: var(--button-hover-bg) !important;
+    }
+
+    toolbarbutton:active {
+        background-color: var(--button-active-bg) !important;
+    }
+
+    .findbar {
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }
+
+    #PersonalToolbar {
+        background-color: var(--toolbar-bgcolor) !important;
+        color: var(--tab-text-color) !important;
+    }
+
+    #navigator-toolbox::after,
+    .tabbrowser-tab::after {
+        border-color: var(--chrome-content-separator-color) !important;
+    }
+
+    scrollbar {
+        -moz-appearance: none !important;
+        background-color: var(--toolbar-bgcolor) !important;
+    }
+
+    scrollbar thumb {
+        background-color: var(--tab-hover-bg) !important;
+    }
+
+    scrollbar thumb:hover {
+        background-color: var(--tab-selected-bg) !important;
+    }

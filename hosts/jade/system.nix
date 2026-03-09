@@ -26,8 +26,8 @@
 
   ### MODULES ###
   system.core.enable = true;
-  system.core.cpuGovernor = "schedutil";
-  system.kernel.flavor = "zen";
+  system.core.cpuGovernor = "ondemand";
+  system.kernel.flavor = "latest";
   system.bootloader = {
     enable = true;
     type = "bios";
@@ -46,7 +46,7 @@
   networking.mullvad.enable = true;
   networking.tailscale.enable = true;
   networking.ssh.enable = false;
-
+  
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = false;
