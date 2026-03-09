@@ -82,6 +82,12 @@ in
       description = "Allow both WPA2 and WPA3 clients (transition mode). If false, strict WPA3-SAE only.";
     };
 
+    dnsServers = lib.mkOption {
+      type = lib.types.str;
+      default = "1.1.1.1, 9.9.9.9";
+      description = "Comma-separated DNS servers handed to AP clients via DHCP.";
+    };
+
     countryCode = lib.mkOption {
       type = lib.types.str;
       default = "SE";
@@ -110,6 +116,9 @@ in
       externalInterface = cfg.upstreamInterface;
     };
 
+    # Allow DHCP on AP interface
+    networking.firewall.interfaces.${cfg.interface}.allowedUDPPorts = [ 67 ];
+
     # hostapd
     services.hostapd = {
       enable = true;
@@ -133,30 +142,24 @@ in
       enable = true;
       settings = {
         interfaces-config.interfaces = [ cfg.interface ];
+        lease-database = {
+          name = "/var/lib/kea/dhcp4.leases";
+          persist = true;
+          type = "memfile";
+        };
+        renew-timer = 1000;
+        rebind-timer = 2000;
+        valid-lifetime = 86400;
         subnet4 = [{
           id = 1;
           subnet = "${cfg.subnet}.0/24";
           pools = [{ pool = "${cfg.dhcpRange.start} - ${cfg.dhcpRange.end}"; }];
           option-data = [
-            { name = "routers";          data = cfg.gatewayAddress; }
-            { name = "domain-name-servers"; data = cfg.gatewayAddress; }
+            { name = "routers";             data = cfg.gatewayAddress; }
+            { name = "domain-name-servers"; data = cfg.dnsServers; }
           ];
-          valid-lifetime = 86400;
         }];
       };
-    };
-
-    # DNS forwarding for AP clients
-    services.resolved.enable = lib.mkDefault false;
-    services.coredns = {
-      enable = true;
-      config = ''
-        . {
-          bind ${cfg.gatewayAddress}
-          forward . /etc/resolv.conf
-          cache 300
-        }
-      '';
     };
   };
 }
