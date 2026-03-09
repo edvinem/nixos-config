@@ -47,6 +47,36 @@
   networking.tailscale.enable = true;
   networking.ssh.enable = false;
   
+  networking.wifi-ap = {
+    # Required
+    enable = true;
+    password = "min-13-chars-wpa3";   # Use sops-nix/agenix in practice
+
+    # Interfaces
+    interface = "wlan0";              # Default: "wlan0"
+    upstreamInterface = "eth0";       # Default: "eth0"
+
+    # AP settings
+    ssid = "FiberShare";              # Default: "NixAP"
+    channel = 36;                     # Default: 36 (5GHz). Use 1-11 for 2.4GHz
+    band = "5g";                      # Default: inferred from channel
+    countryCode = "SE";               # Default: "SE"
+
+    # Security
+    wpa3Transition = false;           # Default: false (strict WPA3-SAE only)
+                                      # Set true for older clients without SAE
+
+    # Subnet
+    subnet = "192.168.4";             # Default: "192.168.4"
+    gatewayAddress = "192.168.4.1";   # Default: ${subnet}.1
+
+    # DHCP
+    dhcpRange = {
+      start = "192.168.4.50";         # Default: ${subnet}.50
+      end = "192.168.4.150";          # Default: ${subnet}.150
+      leaseTime = "24h";              # Default: "24h"
+    };
+  };
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = false;
