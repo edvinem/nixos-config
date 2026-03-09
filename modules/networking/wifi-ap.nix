@@ -1,10 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.services.wifi-ap;
+  cfg = config.networking.wifi-ap;
 in
 {
-  options.services.wifi-ap = {
+  options.networking.wifi-ap = {
     enable = lib.mkEnableOption "WiFi access point with NAT forwarding";
 
     interface = lib.mkOption {
@@ -111,7 +111,7 @@ in
     };
 
     # hostapd
-    services.hostapd = {
+    networking.hostapd = {
       enable = true;
       radios.${cfg.interface} = {
         countryCode = cfg.countryCode;
@@ -129,7 +129,7 @@ in
     };
 
     # dnsmasq for DHCP
-    services.dnsmasq = {
+    networking.dnsmasq = {
       enable = true;
       settings = {
         interface = cfg.interface;
