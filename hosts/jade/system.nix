@@ -54,8 +54,8 @@
     interface = "wlp3s0";
     upstreamInterface = "enp0s25";
 
-    ssid = "FiberShare";
-    channel = 36;                     # Def: 36 (5GHz). Use 1-11 for 2.4GHz
+    ssid = "Jade-AP";
+    channel = 6;
     band = "5g";
     countryCode = "SE";
 
@@ -75,7 +75,7 @@
   
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
-  packages.hax-tools.enable = false;
+  packages.hax-tools.enable = true;
   packages.vm-tools.enable = false;
   packages.server-tools.enable = true;
 
@@ -89,9 +89,10 @@
     allowedInputUDPPorts = [];
     
     # FORWARD
-    enableForwarding = false;
-    allowedForwardTCPPorts = [];
-    allowedForwardUDPPorts = [];
+    enableForwarding = true;
+    forwardPolicy = "accept";
+    #allowedForwardTCPPorts = [ 53 80 443 ];
+    #allowedForwardUDPPorts = [];
     
     # OUTPUT
     strictOutput = true; 

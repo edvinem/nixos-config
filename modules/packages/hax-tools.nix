@@ -5,12 +5,16 @@
 
   config = lib.mkIf config.packages.hax-tools.enable {
     environment.systemPackages = with pkgs; [
+      # For wifi-ap
+      bandwhich
+
       # Network analysis
       nmap
       wireshark
       tcpdump
       netcat
       traceroute
+      wavemon
       masscan
 
       # Wireless attacks

@@ -53,13 +53,23 @@ with lib;
       description = "UDP ports to allow in INPUT chain (services running on this server)";
     };
 
-    # FORWARD ports
+    # FORWARD
     enableForwarding = mkOption {
       type = types.bool;
       default = false;
       description = ''
         Enable packet forwarding (for router/gateway functionality).
         Note: If using Tailscale with routing features, it will handle IP forwarding automatically.
+      '';
+    };
+
+    forwardPolicy = mkOption {
+      type = types.enum [ "drop" "accept" ];
+      default = "drop";
+      description = ''
+        Default FORWARD chain policy.
+        Use "accept" to allow all forwarded traffic (e.g. for a simple NAT AP).
+        Use "drop" to only allow explicitly permitted ports and tailscale.
       '';
     };
 
@@ -189,14 +199,14 @@ with lib;
         chain forward {
           type filter hook forward priority filter;
           ${if config.security.firewall.enableForwarding then ''
-            policy drop;
+            policy ${config.security.firewall.forwardPolicy};
 
             ct state invalid drop
             ct state established,related accept
 
             iifname "tailscale0" accept
             oifname "tailscale0" accept
-            
+
             # FORWARD TCP ports
             ${optionalString (config.security.firewall.allowedForwardTCPPorts != [])
               "tcp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedForwardTCPPorts} } accept"}
@@ -205,13 +215,15 @@ with lib;
             ${optionalString (config.security.firewall.allowedForwardUDPPorts != [])
               "udp dport { ${concatMapStringsSep ", " toString config.security.firewall.allowedForwardUDPPorts} } accept"}
 
-            ${if config.security.firewall.logLevel == "all" then ''
-              counter log prefix "FORWARD-DROP: "
-            '' else if config.security.firewall.logLevel == "dropped" then ''
-              limit rate 3/minute burst 10 packets log prefix "FORWARD-DROP: "
-            '' else ""}
+            ${if config.security.firewall.forwardPolicy == "drop" then
+              if config.security.firewall.logLevel == "all" then ''
+                counter log prefix "FORWARD-DROP: "
+              '' else if config.security.firewall.logLevel == "dropped" then ''
+                limit rate 3/minute burst 10 packets log prefix "FORWARD-DROP: "
+              '' else ""
+            else ""}
 
-            drop
+            ${optionalString (config.security.firewall.forwardPolicy == "drop") "drop"}
           '' else ''
             policy drop;
             drop
