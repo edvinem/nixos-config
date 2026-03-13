@@ -48,7 +48,7 @@
   networking.ssh.enable = false;
   
   networking.wifi-ap = {
-    enable = true;
+    enable = false;
     password = "wlp3s0nixap"; # use sops if needed
 
     interface = "wlp3s0";
@@ -77,7 +77,7 @@
     lidSwitchExternalPower = "lock";
     lidSwitchDocked = "ignore";
   };
-    
+
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = true;
