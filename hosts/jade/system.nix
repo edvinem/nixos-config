@@ -73,6 +73,11 @@
     };
   };
   
+  services.logind = {
+    lidSwitchExternalPower = "lock";
+    lidSwitchDocked = "ignore";
+  };
+    
   packages.packages.enable = true;
   packages.sec-tools.enable = false;
   packages.hax-tools.enable = true;
@@ -84,22 +89,20 @@
   security.firewall = {
     enable = true;
 
-    # INPUT
+    trustedInterfaces = [ "tailscale0" "wlp3s0" ];
+
+    # INPUT is policy drop
     allowedInputTCPPorts = [];
     allowedInputUDPPorts = [];
-    
+
     # FORWARD
     enableForwarding = true;
     forwardPolicy = "accept";
-    #allowedForwardTCPPorts = [ 53 80 443 ];
-    #allowedForwardUDPPorts = [];
-    
-    # OUTPUT
-    strictOutput = true; 
-    allowedOutputTCPPorts = [ 22 53 80 443 ];
-    allowedOutputUDPPorts = [ 53 ]; 
 
-    logLevel = "dropped"; # Options: "none" | "dropped" | "all"
+    # OUTPUT
+    strictOutput = false;
+
+    logLevel = "dropped";
   };
   
    imports = [

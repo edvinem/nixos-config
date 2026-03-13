@@ -14,6 +14,14 @@
     image = lib.mkForce ../../wallpapers/field.jpeg;
   };
 
+  services.hypridle.settings.listeners = lib.mkForce [
+    {
+      timeout = 300;
+      on-timeout = "bash -c 'if [ \"$(cat /sys/class/power_supply/AC/online)\" = \"1\" ]; then exit 0; fi; hyprctl dispatch dpms off'";
+      on-resume = "hyprctl dispatch dpms on";
+    }
+  ];
+
   imports = [
     # Core
     ../../home/cli/core.nix
