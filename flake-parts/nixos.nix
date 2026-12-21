@@ -16,7 +16,7 @@
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
-              inputs.stylix.homeManagerModules.stylix 
+              (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
               inputs.spicetify-nix.homeManagerModules.default
             ];
             users.elliot = import ../hosts/onyx/home.nix;
@@ -40,7 +40,7 @@
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
-              inputs.stylix.homeManagerModules.stylix 
+              (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
               inputs.spicetify-nix.homeManagerModules.default
             ];
             users.elliot = import ../hosts/cobalt/home.nix;
@@ -83,7 +83,7 @@
             useUserPackages = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
-              inputs.stylix.homeManagerModules.stylix 
+              (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
               inputs.spicetify-nix.homeManagerModules.default
             ];
             users.elliot = import ../hosts/jade/home.nix;

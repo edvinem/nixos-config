@@ -3,7 +3,7 @@
 {
   programs.rofi = {
     enable = true;
-    extraConfig = {
+    settings = {  # was extraConfig (renamed in Home Manager)
       modi = "drun,window,run";
       icon-theme = "Papirus-Dark";
       show-icons = true;
@@ -38,6 +38,7 @@
 
   programs.yazi = {
     enable = true;
+    shellWrapperName = "yy";  # HM default changed to "y" for stateVersion >= 26.05
     settings = {
       yazi = {
         ratio = [

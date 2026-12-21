@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, options, lib, pkgs, ... }:
 
 {
   #home.file.".mozilla/firefox/profiles.ini" = {
@@ -42,7 +42,10 @@
   };
 
 
-  stylix = {
+  stylix = lib.optionalAttrs (options.stylix ? overlays) {
+    # stylix overlays clash with home-manager.useGlobalPkgs
+    overlays.enable = false;
+  } // {
     enable = true;
     autoEnable = true;
     enableReleaseChecks = true;

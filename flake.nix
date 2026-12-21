@@ -8,7 +8,6 @@
     stylix = {
       url = "github:danth/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
     
     flake-parts = {
@@ -33,7 +32,6 @@
     
     vscode-server = {
       url = "github:nix-community/nixos-vscode-server";
-      inputs.nixpkgs.follows = "nixpkgs-small";
     };
 
     spicetify-nix = {

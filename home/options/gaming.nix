@@ -22,7 +22,7 @@
     # rpcs3          # PS3
     # dolphin-emu    # GameCube/Wii
     
-    wineWowPackages.stable
+    (pkgs.wineWow64Packages or pkgs.wineWowPackages).stable
     winetricks
     # nvtop
   ];

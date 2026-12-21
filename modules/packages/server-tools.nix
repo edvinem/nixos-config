@@ -98,9 +98,9 @@ with lib;
       
       ++ optionals (elem "nodejs" config.packages.server-tools.enableLanguages) [
         nodejs_22
-        nodePackages.npm
-        nodePackages.yarn
-        nodePackages.pnpm
+        # npm ships with nodejs; nodePackages.* was removed from nixpkgs
+        yarn
+        pnpm
       ]
       
       ++ optionals (elem "rust" config.packages.server-tools.enableLanguages) [

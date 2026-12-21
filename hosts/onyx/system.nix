@@ -29,6 +29,18 @@
   ### MODULES ###
   desktop.hyprland.enable = true;
   desktop.nvidia.enable = false;
+  desktop.qol.enable = true;          # hyprlock PAM, fonts, nh, nix-ld, zram, mounts
+
+  ### LOCAL AI ###  → http://127.0.0.1:8080 (Open WebUI), `oterm`, `ollama run <model>`
+  ai.local = {
+    enable = true;
+    acceleration = "rocm";            # AMD GPU. Try "vulkan" if ROCm won't detect the card
+    # rocmOverrideGfx = "11.0.0";     # only for cards ROCm doesn't list (see module docs)
+    models = [
+      "qwen3:8b"                      # general chat/coding, fits 8 GB VRAM
+      "nomic-embed-text"              # embeddings for Open WebUI document chat (RAG)
+    ];
+  };
 
   system.core.enable = true;
   system.core.cpuGovernor = "schedutil";

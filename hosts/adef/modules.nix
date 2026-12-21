@@ -5,6 +5,10 @@
     ../../modules/desktop/hyprland.nix
     ../../modules/desktop/nvidia.nix
     ../../modules/desktop/gnome.nix
+    ../../modules/desktop/qol.nix
+
+    # AI
+    ../../modules/ai/local-ai.nix
 
     # System
     ../../modules/system/core.nix
