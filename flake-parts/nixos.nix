@@ -14,6 +14,10 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            # Move pre-existing files aside (e.g. a hyprland.conf Hyprland wrote itself)
+            # instead of aborting the whole activation with "would be clobbered".
+            backupFileExtension = "hm-backup";
+            overwriteBackup = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
               (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
@@ -38,6 +42,10 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            # Move pre-existing files aside (e.g. a hyprland.conf Hyprland wrote itself)
+            # instead of aborting the whole activation with "would be clobbered".
+            backupFileExtension = "hm-backup";
+            overwriteBackup = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
               (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
@@ -60,6 +68,10 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            # Move pre-existing files aside (e.g. a hyprland.conf Hyprland wrote itself)
+            # instead of aborting the whole activation with "would be clobbered".
+            backupFileExtension = "hm-backup";
+            overwriteBackup = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [];
             users.nixuser = import ../hosts/topaz/home.nix;
@@ -81,6 +93,10 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            # Move pre-existing files aside (e.g. a hyprland.conf Hyprland wrote itself)
+            # instead of aborting the whole activation with "would be clobbered".
+            backupFileExtension = "hm-backup";
+            overwriteBackup = true;
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ 
               (inputs.stylix.homeModules.stylix or inputs.stylix.homeManagerModules.stylix) 
