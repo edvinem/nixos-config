@@ -75,6 +75,13 @@ in
       default = 11434;
     };
 
+    openaiBaseUrl = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "http://127.0.0.1:9292/v1";
+      description = "OpenAI-compatible server whose models Open WebUI also offers (e.g. ai.gateway).";
+    };
+
     webui = {
       enable = mkOption {
         type = types.bool;
@@ -119,10 +126,13 @@ in
       environment = {
         OLLAMA_BASE_URL = "http://127.0.0.1:${toString cfg.ollamaPort}";
         WEBUI_AUTH = if isLocalOnly then "False" else "True";
-        ENABLE_OPENAI_API = "False";
+        ENABLE_OPENAI_API = if cfg.openaiBaseUrl != null then "True" else "False";
         ANONYMIZED_TELEMETRY = "False";
         DO_NOT_TRACK = "True";
         SCARF_NO_ANALYTICS = "True";
+      } // optionalAttrs (cfg.openaiBaseUrl != null) {
+        OPENAI_API_BASE_URL = cfg.openaiBaseUrl;
+        OPENAI_API_KEY = "none";
       };
     };
 

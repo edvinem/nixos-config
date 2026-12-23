@@ -4,7 +4,7 @@
   ### ONYX ###
   # Main Desktop. UEFI
   # 3 Monitor Hyprland
-  # Currently AMD
+  # AMD CPU (iGPU unused) + NVIDIA RTX 3090
 
   ### SYSTEM ###
   networking.hostName = "onyx";
@@ -28,18 +28,28 @@
 
   ### MODULES ###
   desktop.hyprland.enable = true;
-  desktop.nvidia.enable = false;
+  desktop.nvidia.enable = true;       # RTX 3090, open kernel modules
   desktop.qol.enable = true;          # hyprlock PAM, fonts, nh, nix-ld, zram, mounts
 
-  ### LOCAL AI ###  → http://127.0.0.1:8080 (Open WebUI), `oterm`, `ollama run <model>`
+  ### LOCAL AI ###
+  # The 3090 belongs to the gateway: llama-swap runs one big model at a time.
+  # First run: ai-secrets-import, ai-models-fetch, dsh-web (see README.md)
+  ai.gateway = {
+    enable = true;
+    seppia.enable = true;             # Qwen4 with 512K context, beta engine
+    windowsModels = {                 # Flash-Next, read-only from the Windows NVMe
+      enable = true;
+      uuid = "E064355364352DA2";
+    };
+  };
+
+  # Open WebUI (http://127.0.0.1:8080) as a front end for the gateway.
+  # Ollama stays on the CPU, for embeddings only, so it never takes VRAM.
   ai.local = {
     enable = true;
-    acceleration = "rocm";            # AMD GPU. Try "vulkan" if ROCm won't detect the card
-    # rocmOverrideGfx = "11.0.0";     # only for cards ROCm doesn't list (see module docs)
-    models = [
-      "qwen3:8b"                      # general chat/coding, fits 8 GB VRAM
-      "nomic-embed-text"              # embeddings for Open WebUI document chat (RAG)
-    ];
+    acceleration = "cpu";
+    openaiBaseUrl = "http://127.0.0.1:9292/v1";
+    models = [ "nomic-embed-text" ];  # embeddings for Open WebUI document chat (RAG)
   };
 
   system.core.enable = true;

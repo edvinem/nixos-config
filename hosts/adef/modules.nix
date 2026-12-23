@@ -9,6 +9,7 @@
 
     # AI
     ../../modules/ai/local-ai.nix
+    ../../modules/ai/llm-gateway.nix
 
     # System
     ../../modules/system/core.nix

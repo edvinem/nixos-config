@@ -11,21 +11,29 @@ let
   cfg = config.theme;
   c = config.lib.stylix.colors;
   ai = attrByPath [ "ai" "local" ] { enable = false; } osConfig;
+  gateway = attrByPath [ "ai" "gateway" ] { enable = false; } osConfig;
   webui = "http://127.0.0.1:${toString (ai.webui.port or 8080)}";
+  # Loaded-model query: llama-swap when the gateway is on, else Ollama
+  aiName = if gateway.enable then "llama-swap" else "Ollama";
+  aiQuery =
+    if gateway.enable
+    then "http://127.0.0.1:${toString gateway.port}/running"
+    else "http://127.0.0.1:${toString (ai.ollamaPort or 11434)}/api/ps";
+  aiFilter = if gateway.enable then ".running[0].model // empty" else ".models[0].name // empty";
 
   aiStatus = pkgs.writeShellApplication {
     name = "waybar-ai-status";
     runtimeInputs = with pkgs; [ curl jq ];
     text = ''
-      if ! out=$(curl -sf --max-time 1 http://127.0.0.1:${toString (ai.ollamaPort or 11434)}/api/ps); then
-        printf '%s\n' '{"text":"󰚩","class":"offline","tooltip":"Ollama offline"}'
+      if ! out=$(curl -sf --max-time 1 ${aiQuery}); then
+        printf '%s\n' '{"text":"󰚩","class":"offline","tooltip":"${aiName} offline"}'
         exit 0
       fi
-      model=$(printf '%s' "$out" | jq -r '.models[0].name // empty')
+      model=$(printf '%s' "$out" | jq -r '${aiFilter}')
       if [ -n "$model" ]; then
         jq -cn --arg m "$model" '{text: ("󰚩 " + $m), class: "active", tooltip: ("Loaded: " + $m + "\nClick: Open WebUI · Right-click: oterm")}'
       else
-        printf '%s\n' '{"text":"󰚩","class":"idle","tooltip":"Ollama idle\nClick: Open WebUI · Right-click: oterm"}'
+        printf '%s\n' '{"text":"󰚩","class":"idle","tooltip":"${aiName} idle\nClick: Open WebUI · Right-click: oterm"}'
       fi
     '';
   };

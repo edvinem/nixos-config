@@ -1,9 +1,9 @@
 ### ONYX ###
 
 * Main desktop. UEFI, systemd-boot
-* AMD CPU + GPU, 3 monitors (DP-2 1440p@144 main, DP-3, HDMI-A-1 rotated)
+* AMD CPU + NVIDIA RTX 3090, 3 monitors (DP-2 1440p@144 main, DP-3, HDMI-A-1 rotated)
 * Hyprland, started from tty1 autologin (zsh `profileExtra`)
-* Local AI stack (Ollama + Open WebUI)
+* Local AI stack (llama-swap + llama.cpp/seppia/Strata, LiteLLM, SearXNG, Open WebUI)
 
 ## Rebuild
 
@@ -21,7 +21,8 @@ nh os switch -u         # + update inputs
 | `home.nix` | Home-manager imports + `desktop.hyprQol` / `theme` toggles |
 | `dotfiles/hypr/hyprmonitor.lua` | Monitor layout (ONYX only) |
 | `../../modules/desktop/qol.nix` | System QoL: hyprlock PAM, fonts, nh, nix-ld, zram, gvfs/udisks |
-| `../../modules/ai/local-ai.nix` | Ollama + Open WebUI + oterm |
+| `../../modules/ai/llm-gateway.nix` | llama-swap, LiteLLM, SearXNG, dsh, Strata |
+| `../../modules/ai/local-ai.nix` | Open WebUI, Ollama (embeddings), oterm |
 | `../../home/desktop/hypr-qol.nix` | Hyprland QoL layer (look, binds, lock, idle, notifications…) |
 | `../../home/theme/` | Theme: stylix presets, live switcher, waybar, rofi, borders, OSD |
 
@@ -127,14 +128,36 @@ waybar/rofi/notifications are on.
 
 ## Local AI
 
-* Open WebUI: http://127.0.0.1:8080 (no login, localhost only)
-* Ollama API: http://127.0.0.1:11434 (`ollama run qwen3:8b`, `ollama list`)
-* Terminal client: `oterm`
+Everything listens on localhost only. The RTX 3090 runs one big model at a time;
+asking for another model swaps it in (this replaces `switch-model.bat`).
 
-Models listed in `ai.local.models` are pulled automatically after boot.
-ROCm is used. If the GPU isn't picked up (`journalctl -u ollama | grep -i gpu`):
-1. find your gfx id: `nix shell nixpkgs#rocmPackages.rocminfo -c rocminfo | grep gfx`
-2. set `ai.local.rocmOverrideGfx` (e.g. `"11.0.0"` for RDNA3, `"10.3.0"` for RDNA2),
-   or switch to `acceleration = "vulkan"`.
+| Port | What |
+|---|---|
+| 8080 | Open WebUI |
+| 4000 | LiteLLM, used by dsh (needs `LITELLM_API_KEY`) |
+| 9292 | llama-swap, OpenAI API without a key; `/ui` shows logs and loaded models |
+| 8085 | SearXNG |
+| 11434 | Ollama, CPU only, embeddings |
 
-GPU load: `amdgpu_top`.
+First run, after the reboot into the NVIDIA driver:
+
+```sh
+nvidia-smi
+ai-secrets-import                          # keys from ~/AI/deploy-dsh.bat → ~/.config/ai
+sudo systemctl restart searx-init searx litellm
+ai-models-fetch                            # Qwen4-35B-A3B + seppia drafter, 35 GB, resumable
+dsh-web
+```
+
+| Model | Engine | Context | Files |
+|---|---|---|---|
+| `qwen4-35b-a3b` (default) | llama.cpp, MTP drafting | 256K | `/srv/ai/models` |
+| `qwen4-35b-a3b-seppia` | seppia (beta), DFlash2 drafting, text only | 512K | `/srv/ai/models` |
+| `qwen3.8-flash-next-iq2_xs`, `-iq3_xxs` | Strata | 128K | Windows NVMe, read-only |
+| `qwen3.8-flash-next-uncensored` | llama.cpp | 32K | Windows NVMe, read-only |
+
+To change the context, set `ai.gateway.qwen4Context` or `ai.gateway.seppia.context`,
+and the matching `contextWindow` in `~/.dsh/profiles/web/cordis.patch.yml`.
+
+Logs: `journalctl -u llama-swap -f`, and `/var/cache/llama-swap/strata-*.log`.
+GPU load: `nvtop`. Options: `../../modules/ai/llm-gateway.nix`.
