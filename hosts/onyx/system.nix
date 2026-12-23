@@ -73,7 +73,7 @@
   networking.deluge.enable = true;
   networking.ssh.enable = false;
   networking.tailscale = {
-    enable = true;
+    enable = false;
     useRoutingFeatures = "client";  # or "server", "both"
     authKeyFile = "/run/secrets/tailscale-auth";
     extraUpFlags = [ 
