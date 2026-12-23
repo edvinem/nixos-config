@@ -126,6 +126,12 @@ The old `dotfiles/waybar/*` is not used on ONYX.
 Window shadows, an inner glow in the stylix accent colour, and blurred
 waybar/rofi/notifications are on.
 
+## TrueNAS
+
+`/mnt/nas/media` (read-write), `/mnt/nas/pictures` and `/mnt/nas/resources` (read-only),
+over NFSv4 from 10.10.100.100. They mount when opened and unmount after 10 idle minutes.
+Add or change shares in `networking.truenas.shares` in `system.nix`.
+
 ## Local AI
 
 Everything listens on localhost only. The RTX 3090 runs one big model at a time;

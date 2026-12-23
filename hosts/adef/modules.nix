@@ -24,6 +24,7 @@
     ../../modules/networking/ssh.nix
     ../../modules/networking/deluge.nix
     ../../modules/networking/tailscale.nix
+    ../../modules/networking/truenas.nix
     ../../modules/networking/wifi-ap.nix
     
     # Security

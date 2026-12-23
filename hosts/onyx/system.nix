@@ -72,6 +72,16 @@
   networking.mullvad.enable = true;
   networking.deluge.enable = true;
   networking.ssh.enable = false;
+  networking.truenas = {              # /mnt/nas/<share>, mounted on first use
+    enable = true;
+    host = "10.10.100.100";
+    shares = {
+      media = "rw";
+      pictures = "ro";                # Immich library: change it through Immich
+      resources = "ro";               # scripts that the containers run
+      # Left out on purpose: appdata (live container data) and backups
+    };
+  };
   networking.tailscale = {
     enable = false;
     useRoutingFeatures = "client";  # or "server", "both"
