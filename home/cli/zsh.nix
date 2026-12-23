@@ -14,8 +14,8 @@
 
     profileExtra = ''
       # Autostart Hyprland only on tty1 and only if not already running
-      if [[ -z $DISPLAY && $(tty) == /dev/tty1 && -x "$(command -v Hyprland)" ]]; then
-        exec Hyprland
+      if [[ -z $DISPLAY && $(tty) == /dev/tty1 && -x "$(command -v start-hyprland)" ]]; then
+        exec start-hyprland
       fi
     '';
 

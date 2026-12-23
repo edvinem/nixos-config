@@ -41,8 +41,7 @@ hl.config({
     },
 
     dwindle = {
-        preserve_split       = true,
-        special_scale_factor = 0.8,
+        preserve_split = true,
     },
 
     master = {
@@ -89,6 +88,13 @@ hl.config({
     },
 
     xwayland = { force_zero_scaling = true },
+})
+
+-- Special workspaces: large outer gaps, so windows cover about 80% of the screen
+-- (replaces the deprecated dwindle.special_scale_factor)
+hl.workspace_rule({
+    workspace = "s[true]",
+    gaps_out  = { top = 120, right = 220, bottom = 120, left = 220 },
 })
 
 -- ANIMATIONS
