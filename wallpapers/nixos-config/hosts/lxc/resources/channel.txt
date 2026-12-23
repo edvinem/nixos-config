@@ -1,0 +1,8 @@
+# Add nixos unstable channel
+nix-channel --add https://nixos.org/channels/nixos-unstable nixos
+
+# Update the channel (downloads nixpkgs)
+nix-channel --update
+
+# Verify it's there
+ls -la /nix/var/nix/profiles/per-user/root/channels/

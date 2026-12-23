@@ -19,24 +19,22 @@ nh os switch -u         # + update inputs
 |---|---|
 | `system.nix` | Host toggles: `desktop.*`, `system.*`, `networking.*`, `ai.local`, … |
 | `home.nix` | Home-manager imports + `desktop.hyprQol` / `theme` toggles |
-| `dotfiles/hypr/hyprmonitor.conf` | Monitor layout (ONYX only) |
-| `dotfiles/hypr/hyprstart.conf` | Your own extra `exec-once` lines |
+| `dotfiles/hypr/hyprmonitor.lua` | Monitor layout (ONYX only) |
 | `../../modules/desktop/qol.nix` | System QoL: hyprlock PAM, fonts, nh, nix-ld, zram, gvfs/udisks |
 | `../../modules/ai/local-ai.nix` | Ollama + Open WebUI + oterm |
 | `../../home/desktop/hypr-qol.nix` | Hyprland QoL layer (look, binds, lock, idle, notifications…) |
 | `../../home/theme/` | Theme: stylix presets, live switcher, waybar, rofi, borders, OSD |
 
-The shared `dotfiles/hypr/hyprland.conf` + `keybinds.conf` are still the base.
-On ONYX, `~/.config/hypr/hyprland.conf` is a generated wrapper:
+Hyprland 0.57 dropped `hyprland.conf` and only reads `~/.config/hypr/hyprland.lua`.
+On ONYX that file is generated from three parts, in this order (last wins):
 
-```
-source = <shared hyprland.conf, minus keys Hyprland ≥0.55 rejects>
-source = ~/.config/hypr/qol.conf      # generated from hypr-qol.nix, loaded last
-```
+1. `dotfiles/hypr/hyprland.lua` (shared settings + keybinds)
+2. `hosts/onyx/dotfiles/hypr/hyprmonitor.lua` (monitors)
+3. the QoL layer in `home/desktop/hypr-qol.nix`
 
 ## Keybinds added by the QoL layer
 
-Everything in `keybinds.conf` is unchanged. These are new:
+The base keybinds are in `dotfiles/hypr/hyprland.lua`. These are new:
 
 | Keys | Action |
 |---|---|

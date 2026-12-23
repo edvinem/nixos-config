@@ -1,0 +1,112 @@
+{ config, pkgs, ... }: 
+
+{
+  ### JADE ###
+  # Old laptop, no EFI.
+  # Hyprland, No nvidia.
+
+  ### SYSTEM ###
+  networking.hostName = "jade";
+  system.stateVersion = "25.11";
+  system.nixos.tags = [ "jade-init" ];
+
+  ### USER ###
+  users.users.elliot = {
+    isNormalUser = true;
+    home = "/home/elliot";
+    description = "";
+    shell = pkgs.zsh;
+    group = "elliot";
+    extraGroups = [ "wheel" "networkmanager" ];
+  };
+  users.groups.elliot = {};
+  
+  ### MISC ###
+  programs.zsh.enable = true;
+
+  ### MODULES ###
+  system.core.enable = true;
+  system.core.cpuGovernor = "ondemand";
+  system.kernel.flavor = "latest";
+  system.bootloader = {
+    enable = true;
+    type = "bios";
+    loader = "grub";
+    device = "/dev/sda";
+    secureBoot = true;
+    timeout = 3;
+    enableEditor = true;
+  };
+  system.keyboard.enable = true;
+  system.sound.enable = true;
+  system.autoLogin.enable = false;
+
+  desktop.hyprland.enable = true;
+
+  networking.mullvad.enable = true;
+  networking.tailscale.enable = true;
+  networking.ssh.enable = false;
+  
+  networking.wifi-ap = {
+    enable = false;
+    password = "wlp3s0nixap"; # use sops if needed
+
+    interface = "wlp3s0";
+    upstreamInterface = "enp0s25";
+
+    ssid = "Jade-AP";
+    channel = 6;
+    band = "5g";
+    countryCode = "SE";
+
+    wpa3Transition = false;           # Def: false (strict WPA3-SAE only), set true for older clients without SAE
+
+    # Subnet
+    subnet = "192.168.4";
+    gatewayAddress = "192.168.4.1";
+
+    # DHCP
+    dhcpRange = {
+      start = "192.168.4.50";
+      end = "192.168.4.150";
+      leaseTime = "24h";
+    };
+  };
+  
+  services.logind = {
+    lidSwitchExternalPower = "lock";
+    lidSwitchDocked = "ignore";
+  };
+
+  packages.packages.enable = true;
+  packages.sec-tools.enable = false;
+  packages.hax-tools.enable = true;
+  packages.vm-tools.enable = false;
+  packages.server-tools.enable = true;
+
+  security.fail2ban.enable = false;
+  security.apparmor.enable = true;
+  security.firewall = {
+    enable = true;
+
+    trustedInterfaces = [ "tailscale0" "wlp3s0" ];
+
+    # INPUT is policy drop
+    allowedInputTCPPorts = [];
+    allowedInputUDPPorts = [];
+
+    # FORWARD
+    enableForwarding = true;
+    forwardPolicy = "accept";
+
+    # OUTPUT
+    strictOutput = false;
+
+    logLevel = "dropped";
+  };
+  
+   imports = [
+    ../adef/inputs.nix
+    ../adef/modules.nix
+  ];
+}

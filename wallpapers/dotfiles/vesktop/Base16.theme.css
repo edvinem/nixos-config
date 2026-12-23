@@ -1,0 +1,19 @@
+/*
+ * Base16 Vesktop Theme
+ */
+:root {
+    --background-primary: 3f3c4b;
+    --background-secondary: 3f3c4b;
+    --background-tertiary: 3f3c4b;
+    --channeltextarea-background: 3f3c4b;
+
+    --text-normal: 737788;
+    --text-muted: dca7de;
+
+    --interactive-normal: d8aece;
+    --interactive-hover: dca7de;
+
+    --status-danger: a281b2;
+    --status-warning: b288c0;
+    --status-positive: c1a1c3;
+}

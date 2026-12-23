@@ -1,0 +1,142 @@
+### ONYX ###
+
+* Main desktop. UEFI, systemd-boot
+* AMD CPU + GPU, 3 monitors (DP-2 1440p@144 main, DP-3, HDMI-A-1 rotated)
+* Hyprland, started from tty1 autologin (zsh `profileExtra`)
+* Local AI stack (Ollama + Open WebUI)
+
+## Rebuild
+
+```sh
+nh os switch            # flake path is preset to ~/nixos-config
+nh os switch -u         # + update inputs
+# plain: sudo nixos-rebuild switch --flake ~/nixos-config#onyx
+```
+
+## Layout
+
+| File | What |
+|---|---|
+| `system.nix` | Host toggles: `desktop.*`, `system.*`, `networking.*`, `ai.local`, … |
+| `home.nix` | Home-manager imports + `desktop.hyprQol` / `theme` toggles |
+| `dotfiles/hypr/hyprmonitor.conf` | Monitor layout (ONYX only) |
+| `dotfiles/hypr/hyprstart.conf` | Your own extra `exec-once` lines |
+| `../../modules/desktop/qol.nix` | System QoL: hyprlock PAM, fonts, nh, nix-ld, zram, gvfs/udisks |
+| `../../modules/ai/local-ai.nix` | Ollama + Open WebUI + oterm |
+| `../../home/desktop/hypr-qol.nix` | Hyprland QoL layer (look, binds, lock, idle, notifications…) |
+| `../../home/theme/` | Theme: stylix presets, live switcher, waybar, rofi, borders, OSD |
+
+The shared `dotfiles/hypr/hyprland.conf` + `keybinds.conf` are still the base.
+On ONYX, `~/.config/hypr/hyprland.conf` is a generated wrapper:
+
+```
+source = <shared hyprland.conf, minus keys Hyprland ≥0.55 rejects>
+source = ~/.config/hypr/qol.conf      # generated from hypr-qol.nix, loaded last
+```
+
+## Keybinds added by the QoL layer
+
+Everything in `keybinds.conf` is unchanged. These are new:
+
+| Keys | Action |
+|---|---|
+| `SUPER W` / `SUPER SHIFT W` | Wallpaper picker (thumbnail grid) / random wallpaper |
+| `SUPER L` | Lock |
+| `SUPER SHIFT V` | Clipboard history |
+| `SUPER .` | Emoji picker |
+| `SUPER SHIFT C` | Colour picker → clipboard |
+| `SUPER N` | Notification centre |
+| `SUPER SHIFT N` | Night light toggle (also automatic 21:00–07:00) |
+| `SUPER T` | Toggle floating |
+| `SUPER Z` / `SUPER SHIFT Z` | Scratchpad / send window to scratchpad |
+| `Print` / `SHIFT Print` | Region / full screenshot → `~/Screenshots` + clipboard |
+| `SUPER Print` | Region screenshot → annotate (satty) |
+| `SUPER SHIFT R` | Start/stop screen recording → `~/Recordings` |
+| `SUPER A` / `SUPER SHIFT A` | AI chat in terminal (oterm) / Open WebUI in browser |
+| `SUPER SHIFT T` | Theme picker |
+| `SUPER Escape` | Power menu (lock / logout / suspend / reboot / shutdown) |
+| Media / volume / Caps Lock keys | With on-screen display (swayosd) |
+
+## Wallpapers
+
+Drop images or GIFs in `~/nixos-config/wallpapers`, then press `SUPER W`.
+Uses `awww` (the successor to swww): animated transitions and GIF wallpapers,
+and the last pick is restored on login.
+
+```sh
+wall                 # picker
+wall random
+wall set ~/Pictures/foo.png
+```
+
+For auto-rotation, set `desktop.hyprQol.rotateMinutes = 30;` in `home.nix`.
+Wallpapers alone don't recolour anything; themes (below) do.
+
+## Theme
+
+Everything is coloured from one base16 scheme through stylix: GTK/Qt, kitty,
+Firefox, VS Code, Hyprland borders (an animated rotating gradient), waybar,
+rofi, the lock screen, notifications and the volume OSD. No colours are
+hard-coded anywhere else.
+
+Built-in presets (each with a matching wallpaper):
+`purple-bomb` (default), `catppuccin`, `tokyo-night`, `rose-pine`, `gruvbox`, `nord`, `kanagawa`.
+
+**Switch live, no rebuild:** `SUPER SHIFT T`, the 󰏘 button in waybar, or
+
+```sh
+theme                # picker with wallpaper previews + colour swatches
+theme set nord
+theme list
+```
+
+Every preset is pre-built as a Home Manager specialisation, so switching takes
+a couple of seconds. Your pick survives reboots and rebuilds (it is re-applied
+at login). Already-open GTK/Qt apps pick up the new colours when restarted.
+kitty, waybar, Hyprland, notifications and the OSD update immediately.
+
+The default after a rebuild is `theme.preset` in `home.nix`. Changing it
+resets any live pick. To add your own preset:
+
+```nix
+theme.presets.dracula = {
+  scheme = "${pkgs.base16-schemes}/share/themes/dracula.yaml";   # ~300 available
+  wallpaper = ../../wallpapers/vader.png;
+};
+```
+
+If rebuilds feel slow, offer fewer presets:
+`theme.switcher.presets = [ "purple-bomb" "nord" ];`
+(or `theme.switcher.enable = false;` to turn live switching off).
+
+## Bar
+
+Waybar has three floating glass islands, started with the session:
+launcher · workspaces · media | clock (hover for a calendar) |
+AI model status · CPU · temperature (Ryzen k10temp) · RAM · volume · network ·
+tray · theme · notifications · power.
+Click actions: volume → mixer, AI → Open WebUI (right-click: oterm),
+launcher right-click → wallpapers.
+The old `dotfiles/waybar/*` is not used on ONYX.
+
+## Look
+
+`desktop.hyprQol.blurVariant` picks Hyprland's blur style:
+`acrylic` (default), `frost`, `prism` and `haze` are static;
+`aurora`, `water`, `drops` and `ripple` are animated and use more GPU.
+Window shadows, an inner glow in the stylix accent colour, and blurred
+waybar/rofi/notifications are on.
+
+## Local AI
+
+* Open WebUI: http://127.0.0.1:8080 (no login, localhost only)
+* Ollama API: http://127.0.0.1:11434 (`ollama run qwen3:8b`, `ollama list`)
+* Terminal client: `oterm`
+
+Models listed in `ai.local.models` are pulled automatically after boot.
+ROCm is used. If the GPU isn't picked up (`journalctl -u ollama | grep -i gpu`):
+1. find your gfx id: `nix shell nixpkgs#rocmPackages.rocminfo -c rocminfo | grep gfx`
+2. set `ai.local.rocmOverrideGfx` (e.g. `"11.0.0"` for RDNA3, `"10.3.0"` for RDNA2),
+   or switch to `acceleration = "vulkan"`.
+
+GPU load: `amdgpu_top`.

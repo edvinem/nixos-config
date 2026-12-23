@@ -33,6 +33,7 @@
   # Hyprland QoL layer, see home/desktop/hypr-qol.nix for the keybind cheat sheet
   desktop.hyprQol = {
     enable = true;
+    monitorConfig = ./dotfiles/hypr/hyprmonitor.lua;
     blurVariant = "acrylic";   # also: frost, prism, haze | animated: aurora, water, drops…
     rotateMinutes = 0;         # e.g. 30 = new random wallpaper every 30 min
   };

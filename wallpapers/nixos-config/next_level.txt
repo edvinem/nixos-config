@@ -1,0 +1,6 @@
+
+🧠 Bonus: dynamic overlays for more power?
+
+If you want to dynamically layer dotfiles and configs per host without duplication, you can even factor out common parts into a shared Nix function.
+
+Let me know if you want that setup too — it’s the next-level dotfiles layering game.

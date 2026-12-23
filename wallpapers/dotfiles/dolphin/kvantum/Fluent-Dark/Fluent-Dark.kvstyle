@@ -1,0 +1,3 @@
+QMainWindow, QWidget, QFrame {
+  background-color: rgba(30,30,30,180);
+}

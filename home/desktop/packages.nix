@@ -16,5 +16,7 @@
     yazi
     doublecmd
     tor-browser
+    kdePackages.dolphin
+    spotify
   ];
 }

@@ -1,0 +1,14 @@
+[General]
+TerminalApplication=alacritty
+TerminalService=Alacritty.desktop
+
+[Colors:View]
+BackgroundNormal=30,30,30
+[Icons]
+Theme=Papirus-Dark
+
+[Toolbar style]
+ToolButtonStyle=IconOnly
+
+[WM]
+activeBackground=45,45,45
