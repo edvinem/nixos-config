@@ -54,9 +54,9 @@
       alias home='cd ~'
       alias wifi='nmtui'
       alias rm='rm -rf'
-      alias htop='htop -tU'
+      alias htop='htop -t -U'
       alias rsync='rsync -ravxHAXR'
-      alias htop='htop -tU'
+      alias htop='htop -t -U'
       alias hm="nix run github:nix-community/home-manager --"
     '';
   };

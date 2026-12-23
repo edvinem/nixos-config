@@ -1,7 +1,7 @@
 ### ONYX ###
 
 * Main desktop. UEFI, systemd-boot
-* AMD CPU + NVIDIA RTX 3090, 3 monitors (DP-2 1440p@144 main, DP-3, HDMI-A-1 rotated)
+* AMD CPU + NVIDIA RTX 3090, 2 monitors (DP-2 1440p@144 main, HDMI-A-1 1080p on the left)
 * Hyprland, started from tty1 autologin (zsh `profileExtra`)
 * Local AI stack (llama-swap + llama.cpp/seppia/Strata, LiteLLM, SearXNG, Open WebUI)
 
@@ -155,6 +155,57 @@ dsh-web
 | `qwen4-35b-a3b-seppia` | seppia (beta), DFlash2 drafting, text only | 512K | `/srv/ai/models` |
 | `qwen3.8-flash-next-iq2_xs`, `-iq3_xxs` | Strata | 128K | Windows NVMe, read-only |
 | `qwen3.8-flash-next-uncensored` | llama.cpp | 32K | Windows NVMe, read-only |
+
+Measured on this machine (short coding answer, 23 Dec 2026):
+
+| Model | Tokens/s | Load |
+|---|---|---|
+| `qwen4-35b-a3b-seppia` | 334 | 34 s with the file cached, minutes after a boot |
+| `qwen3.8-flash-next-iq2_xs` | 110 | 47 s |
+| `qwen4-35b-a3b` | 90 | 5.5 min, first load from the hard disk |
+| `qwen3.8-flash-next-iq3_xxs` | 83 | 98 s |
+| Qwen4 through `strata launch` | 15 | 3 min |
+
+### Everyday use
+
+The services start at boot and a model loads when something asks for it.
+
+```sh
+dsh-web                                        # coding agent
+xdg-open http://127.0.0.1:8080                 # Open WebUI (SUPER SHIFT A)
+xdg-open http://127.0.0.1:9292/ui              # loaded model, logs, unload button
+xdg-open http://127.0.0.1:8085                 # SearXNG
+curl -X POST 127.0.0.1:9292/api/models/unload  # free the VRAM, e.g. before a game
+systemctl status llama-swap litellm searx open-webui ollama
+```
+
+From a script, without a key (llama-swap) or with one (LiteLLM):
+
+```sh
+curl 127.0.0.1:9292/v1/chat/completions -H 'content-type: application/json' \
+  -d '{"model":"qwen4-35b-a3b-seppia","messages":[{"role":"user","content":"Hi"}]}'
+
+( set -a; . ~/.config/ai/dsh.env
+  curl 127.0.0.1:4000/v1/chat/completions -H "Authorization: Bearer $LITELLM_API_KEY" \
+    -H 'content-type: application/json' \
+    -d '{"model":"Qwen4-35B-A3B-seppia","messages":[{"role":"user","content":"Hi"}]}' )
+
+curl '127.0.0.1:8085/search?q=nixos&format=json'
+```
+
+### Qwen4 on Strata, by hand
+
+Not in llama-swap, so unload the other model first. The first run downloads an engine
+and writes about 20 GB of prepared files to `--data-dir`.
+
+```sh
+curl -X POST 127.0.0.1:9292/api/models/unload
+strata launch --model-path /srv/ai/models/qwen4-35b-a3b/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
+  --context 256k --vision off --port 8090 --data-dir /srv/ai/strata --no-tui
+strata launch --stop
+```
+
+seppia does not support Qwen3.8-Flash-Next.
 
 To change the context, set `ai.gateway.qwen4Context` or `ai.gateway.seppia.context`,
 and the matching `contextWindow` in `~/.dsh/profiles/web/cordis.patch.yml`.

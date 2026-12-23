@@ -25,6 +25,13 @@ let
   strata = pkgs.callPackage ./strata.nix { };
   seppia = pkgs.callPackage ./seppia.nix { };
 
+  # `strata launch` etc. for use by hand. Its downloaded engine needs the NVIDIA driver's libraries.
+  strataCli = pkgs.writeShellScriptBin "strata" ''
+    export NIX_LD=/run/current-system/sw/share/nix-ld/lib/ld.so
+    export NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib:/run/opengl-driver/lib
+    exec ${strata}/control/bin/strata "$@"
+  '';
+
   qwen4Dir = "${cfg.modelDir}/qwen4-35b-a3b";
   dflashDir = "${cfg.modelDir}/qwen4-35b-a3b-dflash2";
   strataData = "${cfg.windowsAiDir}/Strata-data";
@@ -207,9 +214,29 @@ let
     '';
   };
 
+  # dsh needs the official Node build: its node-addon-require-builtin inspects Node's machine
+  # code and stops with "Unsupported/no-getter" on the one from nixpkgs.
+  nodeOfficial = pkgs.stdenv.mkDerivation rec {
+    pname = "nodejs-official";
+    version = "24.22.3";
+    src = pkgs.fetchurl {
+      url = "https://nodejs.org/dist/v${version}/node-v${version}-linux-x64.tar.xz";
+      sha256 = "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb";
+    };
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+    dontConfigure = true;
+    dontBuild = true;
+    dontStrip = true;
+    installPhase = ''
+      mkdir -p $out
+      cp -r bin lib $out/
+    '';
+  };
+
   dshWeb = pkgs.writeShellApplication {
     name = "dsh-web";
-    runtimeInputs = with pkgs; [ nodejs_24 uv curl openssh ];
+    runtimeInputs = [ nodeOfficial ] ++ (with pkgs; [ uv curl openssh ]);
     text = ''
       # deploy-dsh.bat. Extra arguments go to `dsh web`.
       env_file=${secretsDir}/dsh.env
@@ -326,8 +353,8 @@ in
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = config.programs.nix-ld.enable || !cfg.windowsModels.enable;
-        message = "ai.gateway.windowsModels runs Strata's prebuilt binaries and needs programs.nix-ld.enable.";
+        assertion = config.programs.nix-ld.enable;
+        message = "ai.gateway runs Strata's prebuilt binaries and needs programs.nix-ld.enable.";
       }
     ];
 
@@ -338,6 +365,7 @@ in
       dshWeb
       modelsFetch
       secretsImport
+      strataCli
       pkgs.nvtop
     ] ++ optional cfg.seppia.enable seppia;
 

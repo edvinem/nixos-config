@@ -26,17 +26,25 @@ in
   };
 
   config = mkIf cfg.enable {
-    services.xserver.enable = true;
+    # Selects the driver, also for Wayland. Leave services.xserver.enable alone: it brings in
+    # LightDM, which replaces the tty1 autologin and cannot start without the card (Hyper-V).
     services.xserver.videoDrivers = [ "nvidia" ];
 
+    # Only when the driver found a card. The same disk also boots as a Hyper-V VM, where these
+    # would point Hyprland at a GPU that is not there.
+    environment.extraInit = ''
+      if [ -e /proc/driver/nvidia/version ]; then
+        export __GLX_VENDOR_LIBRARY_NAME=nvidia
+        export LIBVA_DRIVER_NAME=nvidia
+        export GBM_BACKEND=nvidia-drm
+        export XDG_SESSION_TYPE=wayland
+        export __GL_GSYNC_ALLOWED=0
+        export __GL_VRR_ALLOWED=0
+      fi
+    '';
+
     environment.variables = {
-      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-      LIBVA_DRIVER_NAME = "nvidia";
       WLR_NO_HARDWARE_CURSORS = "1";
-      XDG_SESSION_TYPE = "wayland";
-      GBM_BACKEND = "nvidia-drm";
-      __GL_GSYNC_ALLOWED = "0";
-      __GL_VRR_ALLOWED = "0";
       WLR_RENDERER_ALLOW_SOFTWARE = "1";
     };
 
