@@ -5,7 +5,7 @@
 
   config = lib.mkIf config.packages.packages.enable {
     environment.systemPackages = with pkgs; [
-      redshift
+      gammastep # redshift removed from nixpkgs (unmaintained); gammastep is the fork
       mediainfo
       lshw
       ffmpeg
