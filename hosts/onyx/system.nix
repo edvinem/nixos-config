@@ -95,6 +95,9 @@
 
   security.fail2ban.enable = false;
   security.firewall.enable = true;
+  # llama-swap (OpenAI-compatible model router) for the AI control plane on VLAN 200.
+  # Router-side rules limit which VLANs can reach it; see homelab-ai PHASE5 proposal.
+  security.firewall.allowedInputTCPPorts = [ 9292 ];
   security.apparmor.enable = true;
 
   packages.packages.enable = true;

@@ -382,7 +382,7 @@ in
 
     services.llama-swap = {
       enable = true;
-      listenAddress = "127.0.0.1";
+      listenAddress = "0.0.0.0"; # exposed to AI control plane (VLAN 200); revert to 127.0.0.1 when dedicated AI server lands
       port = cfg.port;
       settings = {
         healthCheckTimeout = 900; # first load from a hard disk takes minutes
