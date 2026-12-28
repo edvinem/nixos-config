@@ -38,5 +38,6 @@
     ../../modules/packages/hax-tools.nix
     ../../modules/packages/vm-tools.nix
     ../../modules/packages/server-tools.nix
+    ../../modules/packages/nixpkgs-workarounds.nix
   ];
 }
