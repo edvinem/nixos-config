@@ -93,6 +93,17 @@
     ];
   };
 
+  # Workaround: nixpkgs pythonMetadataCheckPhase fails for deluge-gtk 2.2.0
+  # (upstream dist-info name is "deluge", derivation pname is "deluge-gtk").
+  # Drop once upstream fixes the package.
+  nixpkgs.overlays = [
+    (final: prev: {
+      deluge-gtk = prev.deluge-gtk.overridePythonAttrs (_: {
+        dontCheckPythonMetadata = true;
+      });
+    })
+  ];
+
   security.fail2ban.enable = false;
   security.firewall.enable = true;
   # llama-swap (OpenAI-compatible model router) for the AI control plane on VLAN 200.
